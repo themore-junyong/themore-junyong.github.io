@@ -4,5 +4,6 @@ User-agent: *
 Allow: /
 Disallow: /attendance/
 Disallow: /dues/
+Disallow: /tools/
 
 Sitemap: https://themore-junyong.github.io/sitemap.xml
