@@ -191,11 +191,129 @@ const LEVELS = [
    q:'우리 반(팀)에서 "같이 묶었을 때" 더 잘 되는 일은 뭐가 있을까요?',
    star:['정전된 밤, 손전등 하나로 네 명이 17분 안에 다리를 건너야 하는 상황','가장 느린 사람이 있어도 제한 시간 안에 모두 건너기','"빠른 사람이 계속 왕복"하면 19분임을 계산해 보고, 느린 두 명을 한 번에 보내는 방법으로 바꿈','정확히 17분 만에 모두 도착']
   }
+ },
+ /* ───── 심화 4~7단계: 1~3단계와 같은 원리(제약 조건·배 정원·노 젓는 사람·시간)를 한 겹씩 더함. 최소 수는 아래 풀이기가 직접 계산 ───── */
+ {
+  id:'mentor', no:4, stars:4, title:'멘토와 멘티', tag:'심화 · 짝 조건 추적하기', mode:'boat', cap:2, cast:'🧑‍🏫🧑‍🏫🧑‍🏫🙋🙋🙋',
+  people:[
+   {id:'MA',name:'멘토 A',e:'🧑‍🏫',k:'A'},{id:'MB',name:'멘토 B',e:'🧑‍🏫',k:'B'},{id:'MC',name:'멘토 C',e:'🧑‍🏫',k:'C'},
+   {id:'tA',name:'멘티 a',e:'🙋',k:'A'},{id:'tB',name:'멘티 b',e:'🙋',k:'B'},{id:'tC',name:'멘티 c',e:'🙋',k:'C'}],
+  rules:'멘토 3명과 각자의 멘티 3명(A-a, B-b, C-c). 배에는 <b>최대 2명</b>, 누구나 저을 수 있지만 <b>빈 배는 못 가요</b>. <b>자기 멘토가 없는 곳에서 다른 멘토와 같이 있으면</b> 그 멘티는 스카우트당해요. 기슭에서도, <b>배 안에서도</b>요!',
+  short:'멘토 3·멘티 3. 내 멘토 없이 다른 멘토와 같이 있으면 스카우트!',
+  canMove(sub){ if(!sub.length) return '빈 배는 못 가요!'; return this.check(sub.map(p=>p.id)) ? '배 안에서 스카우트가 일어나요! 짝을 다시 골라 보세요.' : null; },
+  check(side){
+    const M=side.filter(id=>id[0]==='M').map(id=>id[1]);
+    if(!M.length) return null;
+    const t=side.find(id=>id[0]==='t' && !M.includes(id[1]));
+    return t ? `멘티 ${t[1].toLowerCase()}가 자기 멘토 없이 다른 멘토와 남았어요… 스카우트당했어요! 💼` : null;
+  },
+  lesson:{
+   title:'사람마다 다른 조건을 끝까지 추적하라',
+   body:'2단계는 "몇 명이냐"만 세면 됐지만, 이번엔 <b>누가 누구의 짝인지</b>까지 기억해야 했어요. 숫자만 보면 막히고, 관계를 보면 풀립니다. 실제 일도 그래요. 같은 "신입 3명"이라도 담당자가 누구냐에 따라 맡길 수 있는 일이 다르죠. <b>조건이 사람마다 다를 땐 표로 적어 두고 한 수마다 확인</b>하는 게 실수를 막는 방법입니다.',
+   q:'팀 과제에서 "누가 누구와 짝이냐"를 놓쳐서 꼬였던 적이 있나요?',
+   star:['멘토 3명과 멘티 3명을 2인승 배 하나로 옮겨야 하는 상황','어느 순간에도 멘티가 자기 멘토 없이 다른 멘토와 남지 않게 하기','짝 관계를 표로 적고, 멘티끼리 먼저 보낸 뒤 멘토를 짝지어 옮기는 순서를 설계','11번 만에 한 명도 스카우트당하지 않고 모두 도착']
+  }
+ },
+ {
+  id:'bridge5', no:5, stars:4, title:'한밤의 다리 · 다섯 명', tag:'심화 · 계산으로 증명하기', mode:'bridge', cap:2, limit:29, cast:'⚡🙂🚶🐢👨‍🏫🔦',
+  people:[
+   {id:'a',name:'민준(육상부)',e:'⚡',t:1},{id:'b',name:'서연',e:'🙂',t:3},{id:'c',name:'지호',e:'🚶',t:6},{id:'d',name:'도윤(공구가방)',e:'🐢',t:8},{id:'e',name:'담임쌤(무릎)',e:'👨‍🏫',t:12}],
+  rules:'3단계와 같은 다리, 이번엔 <b>다섯 명</b>(1·3·6·8·12분)이에요. 다리엔 <b>한 번에 2명까지</b>, 손전등 <b>1개</b>를 꼭 들고 건너고, 둘이 가면 <b>느린 사람 속도</b>. 제한 시간은 딱 <b>29분</b>!',
+  short:'1·3·6·8·12분 다섯 명, 손전등 1개, 제한 29분.',
+  canMove(sub){ return sub.length ? null : '손전등은 혼자 못 걸어가요!'; },
+  check(){ return null; },
+  lesson:{
+   title:'좋은 방법도 "언제 쓰느냐"가 있다',
+   body:'3단계의 비법(느린 두 명 같이 보내기)을 <b>모든 곳에 쓰면</b> 오히려 시간이 늘어요. 이번 정답은 <b>8분·12분만 같이</b> 보내고, 6분 지호는 민준이가 데려다주는 것. 민준이가 다 데려다주면 32분, 비법을 두 번 쓰면 30분 넘게 걸리죠. 배운 방법을 그대로 반복하지 말고, <b>상황마다 계산해서 고르는 것</b>이 진짜 문제해결입니다.',
+   q:'예전에 잘 통한 방법이 새 상황에선 안 통했던 경험이 있나요?',
+   star:['손전등 하나로 다섯 명이 29분 안에 다리를 건너야 하는 상황','가장 느린 두 사람이 있어도 제한 시간 안에 모두 건너기','"빠른 사람 왕복"과 "느린 두 명 묶기"를 각각 계산해 비교하고, 가장 느린 두 명만 묶는 조합을 선택','정확히 29분 만에 모두 도착']
+  }
+ },
+ {
+  id:'rower', no:6, stars:5, title:'노 젓는 사람은 둘뿐', tag:'심화 · 핵심 인력이 병목일 때', mode:'boat', cap:2, cast:'🧑‍🎓🧑‍🎓🧑‍🎓😜😜😜🚣',
+  people:[
+   {id:'m1',name:'모범생 A(노)',e:'🧑‍🎓',k:'m',row:1},{id:'m2',name:'모범생 B',e:'🧑‍🎓',k:'m'},{id:'m3',name:'모범생 C',e:'🧑‍🎓',k:'m'},
+   {id:'j1',name:'장난꾸러기 1(노)',e:'😜',k:'j',row:1},{id:'j2',name:'장난꾸러기 2',e:'😜',k:'j'},{id:'j3',name:'장난꾸러기 3',e:'😜',k:'j'}],
+  rules:'2단계와 같아요. 배에는 <b>최대 2명</b>, 어느 기슭이든 <b>장난꾸러기가 모범생보다 많아지면</b> 모범생이 끌려가요(모범생 0명이면 괜찮음). 단, <b>노를 저을 줄 아는 사람은 모범생 A와 장난꾸러기 1뿐</b>! 배에는 둘 중 한 명이 꼭 타야 해요.',
+  short:'2단계 + 노 젓는 사람은 모범생 A·장난꾸러기 1 둘뿐.',
+  canMove(sub){ if(!sub.length) return '빈 배는 못 가요!'; return sub.some(p=>p.row) ? null : '노 젓는 사람이 없어요! 모범생 A나 장난꾸러기 1이 꼭 타야 해요.'; },
+  check(side){
+    const m=side.filter(id=>id[0]==='m').length, j=side.filter(id=>id[0]==='j').length;
+    if(m>0 && j>m) return `장난꾸러기 ${j}명 vs 모범생 ${m}명… 모범생이 PC방으로 끌려갔어요! 🎮`;
+    return null;
+  },
+  lesson:{
+   title:'병목을 찾으면 순서가 보인다',
+   body:'규칙 하나(노 젓는 사람 2명)만 더했는데 11번이 <b>13번</b>으로 늘었죠. 노 젓는 사람이 늘 배와 함께 움직여야 해서, 이 두 사람이 <b>병목</b>이 됐기 때문이에요. 회사에서도 "그 일을 할 줄 아는 사람"이 적으면 전체 일정이 그 사람에게 묶여요. 문제를 풀 땐 <b>가장 자유롭지 못한 사람(자원)부터 동선을 짜는 것</b>이 요령입니다.',
+   q:'우리 팀(반)에서 "이 사람 없으면 일이 멈추는" 역할은 뭘까요? 어떻게 나눌 수 있을까요?',
+   star:['노를 저을 줄 아는 사람이 둘뿐인 상황에서 6명을 옮겨야 하는 과제','인원 규칙을 지키면서 모두 건너기','노 젓는 두 사람을 병목으로 보고, 두 사람의 왕복 동선부터 먼저 설계','13번 만에 규칙 위반 없이 모두 도착']
+  }
+ },
+ /* 7·8단계: 준용 원작 '강건너기 게임'(문곡고 PPT) 규칙 그대로 → 패거리를 셋으로 늘린 확장판 */
+ {
+  id:'hunter', no:7, stars:5, title:'사냥꾼과 두 두목 (원작)', tag:'최종 · 규칙 세 개 동시에', mode:'boat', cap:2, cast:'🏹🐕🗡️🗡️🗡️🏴‍☠️🏴‍☠️🏴‍☠️',
+  people:[
+   {id:'H',name:'사냥꾼(노)',e:'🏹',row:1},{id:'D',name:'개',e:'🐕',dog:1},
+   {id:'Sb',name:'산적두목(노)',e:'🗡️',g:'S',boss:1,row:1},{id:'S1',name:'산적 1',e:'🧔',g:'S'},{id:'S2',name:'산적 2',e:'🧔',g:'S'},
+   {id:'Pb',name:'해적두목(노)',e:'🏴‍☠️',g:'P',boss:1,row:1},{id:'P1',name:'해적 1',e:'🦜',g:'P'},{id:'P2',name:'해적 2',e:'🦜',g:'P'}],
+  rules:'① <b>사냥꾼·산적두목·해적두목</b>만 배를 몰 수 있어요. ② <b>사냥꾼이 없으면 개가 사람을 물어요</b>(개 혼자는 괜찮음). ③ <b>산적두목이 없으면 해적두목이 산적들을</b> 강에 빠뜨려요. ④ <b>해적두목이 없으면 산적두목이 해적들을</b> 빠뜨려요. 배에는 <b>개 포함 2명</b>, 돌아올 때도 누군가 몰고 와야 해요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'사냥꾼·개·산적두목+산적2·해적두목+해적2. 배 2명, 규칙 4개.',
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 사냥꾼이나 두목이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 사고가 나요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'복잡한 문제는 "제일 까다로운 것"부터 묶는다',
+   body:'규칙이 네 개, 사람이 여덟이면 머릿속으로만은 못 풀어요. 푼 팀은 대부분 <b>①규칙을 종이에 적고</b>, <b>②제일 까다로운 개를 사냥꾼에게 붙여 두는 것</b>부터 정했을 거예요. 그다음 두 두목이 <b>같이 움직이는 시간</b>을 찾았고요. 복잡한 일은 <b>가장 위험한 변수를 먼저 묶어 두면</b> 나머지가 단순해집니다. 17번이라는 긴 풀이를 끝까지 간 끈기도 실력이에요.',
+   q:'지금 내 앞의 복잡한 문제(진로·과제·일)에서 "제일 까다로운 변수" 하나는 무엇인가요?',
+   star:['서로 다른 규칙 4개가 걸린 8명을 2인승 배 하나로 옮겨야 하는 상황','어느 순간에도 아무도 다치지 않게 모두 건너기','규칙을 표로 정리하고, 가장 위험한 개를 사냥꾼과 묶어 둔 뒤 두 두목의 동선을 설계','17번 만에 규칙 위반 없이 모두 도착']
+  }
+ },
+ {
+  id:'gang3', no:8, stars:5, title:'세 패거리 대작전', tag:'끝판왕 · 원작 확장판', mode:'boat', cap:3, cast:'🏹🐕🗡️🏴‍☠️🥷 ×3',
+  people:[
+   {id:'H',name:'사냥꾼(노)',e:'🏹',row:1},{id:'D',name:'개',e:'🐕',dog:1},
+   {id:'Sb',name:'산적두목(노)',e:'🗡️',g:'S',boss:1,row:1},{id:'S1',name:'산적 1',e:'🧔',g:'S'},{id:'S2',name:'산적 2',e:'🧔',g:'S'},{id:'S3',name:'산적 3',e:'🧔',g:'S'},
+   {id:'Pb',name:'해적두목(노)',e:'🏴‍☠️',g:'P',boss:1,row:1},{id:'P1',name:'해적 1',e:'🦜',g:'P'},{id:'P2',name:'해적 2',e:'🦜',g:'P'},{id:'P3',name:'해적 3',e:'🦜',g:'P'},
+   {id:'Tb',name:'도적두목(노)',e:'🥷',g:'T',boss:1,row:1},{id:'T1',name:'도적 1',e:'🦹',g:'T'},{id:'T2',name:'도적 2',e:'🦹',g:'T'},{id:'T3',name:'도적 3',e:'🦹',g:'T'}],
+  rules:'원작에 <b>도적 패거리</b>가 끼었어요. 패거리마다 부하가 <b>3명</b>, 배는 <b>3명</b>까지. ① 사냥꾼과 두목 셋만 배를 몰아요. ② <b>사냥꾼이 없으면 개가 사람을 물어요</b>. ③ <b>자기 두목이 없는 곳에 다른 두목이 있으면</b> 그 부하들은 강에 빠져요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'원작 + 도적 패거리. 14명, 배 3명, 부하는 자기 두목 없으면 위험.',
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 사냥꾼이나 두목이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 사고가 나요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'규모가 커져도 원리는 같다',
+   body:'사람이 14명으로 늘었지만, 원작에서 배운 원리 두 가지면 풀려요. <b>개는 사냥꾼에게 붙인다</b>, <b>부하는 자기 두목과 묶어 옮기거나 두목이 아무도 없는 곳에 둔다</b>. 일의 규모가 커져도 당황하지 않는 사람은 <b>작은 문제에서 찾은 원리를 큰 문제에 그대로 가져가는</b> 사람입니다. 그리고 14명을 움직이려면 팀 안에서 <b>기록 담당·규칙 확인 담당</b>을 나눠야 했을 거예요. 그게 협업이죠.',
+   q:'작은 일에서 배운 방법을 더 큰 일에 그대로 써서 성공한 경험이 있나요?',
+   star:['14명, 규칙 3개, 3인승 배 하나로 모두 옮겨야 하는 상황','어느 순간에도 아무도 다치거나 빠지지 않게 모두 건너기','원작에서 찾은 원리(개는 사냥꾼과, 부하는 자기 두목과)를 확장하고 팀원끼리 기록·확인 역할을 나눔','17번 만에 규칙 위반 없이 모두 도착']
+  }
  }
 ];
 LEVELS.forEach(L=>L.people.forEach((p,i)=>p.i=i));
+/* 원작형 규칙: 사냥꾼 없으면 개가 사람을 묾 / 자기 두목 없는 곳에 다른 두목이 있으면 부하가 빠짐 */
+function gangCheck(L,side){
+  const P=side.map(id=>L.people.find(p=>p.id===id));
+  if(P.some(p=>p.dog) && !side.includes('H') && P.some(p=>!p.dog)) return '사냥꾼이 없는 틈에 개가 사람을 물었어요! 🐕💥';
+  const bosses=P.filter(p=>p.boss).map(p=>p.g);
+  const m=P.find(p=>p.g && !p.boss && !bosses.includes(p.g) && bosses.length);
+  if(m){const who=L.people.find(p=>p.boss&&p.g===bosses[0]).name.replace('(노)',''); return `${m.name}의 두목이 없는 틈에 ${who}이 ${m.name}을(를) 강에 빠뜨렸어요! 🌊`;}
+  return null;
+}
 
 /* ───── 풀이기(힌트·최소 횟수용) ───── */
+function bfs(L,pos,boat){ // 사람 14명(8단계)도 빠르게: 큐를 인덱스로 읽음
+  const key=(p,b)=>p.join('')+b, seen=new Set([key(pos,boat)]), q=[{p:pos,b:boat,d:0,f:null}];
+  for(let h=0;h<q.length;h++){const cur=q[h];
+    if(cur.p.every(v=>v===1)) return {cost:cur.d,first:cur.f};
+    for(const mv of legalMoves(L,cur.p,cur.b)){const k=key(mv.np,1-cur.b); if(seen.has(k)) continue; seen.add(k); q.push({p:mv.np,b:1-cur.b,d:cur.d+1,f:cur.f||mv.sub});}
+  }
+  return null;
+}
 function subsets(arr,max){
   const out=[]; const n=arr.length;
   for(let m=1;m<(1<<n);m++){const s=[];for(let k=0;k<n;k++) if(m&(1<<k)) s.push(arr[k]); if(s.length<=max) out.push(s);}
@@ -214,7 +332,8 @@ function legalMoves(L,pos,boat){
   }
   return res;
 }
-function solve(L,pos,boat){ // 다익스트라: 지금 상태에서 남은 최소 비용과 첫 수
+function solve(L,pos,boat){ // 배(1번=1수)는 너비우선, 다리(시간)는 다익스트라
+  if(L.mode!=='bridge') return bfs(L,pos,boat);
   const key=(p,b)=>p.join('')+b;
   const dist=new Map(); const first=new Map();
   let q=[{p:pos,b:boat,d:0,f:null}]; dist.set(key(pos,boat),0);
@@ -263,7 +382,7 @@ function home(){
   app.innerHTML=`
   <header class="hero">
     <h1>문제해결 <em>강건너기</em></h1>
-    <p>규칙을 지키며 모두를 건너편으로. 막히면 되돌아가도 괜찮아요.</p>
+    <p>규칙을 지키며 모두를 건너편으로. 막히면 되돌아가도 괜찮아요. 4단계부터는 심화편이에요.</p>
   </header>
   <section class="levels">
     ${LEVELS.map(L=>`
@@ -272,7 +391,7 @@ function home(){
       <h3>${esc(L.title)}</h3>
       <div class="cast" aria-hidden="true">${L.cast}</div>
       <p class="rule">${esc(L.short)}</p>
-      <div class="row"><span class="stars">${'★'.repeat(L.no)}${'☆'.repeat(3-L.no)}</span><span class="tag">${L.mode==='bridge'?`최단 ${L.best}분`:`최소 ${L.best}번 이동`}</span></div>
+      <div class="row"><span class="stars">${'★'.repeat(L.stars||L.no)}${'☆'.repeat(Math.max(0,5-(L.stars||L.no)))}</span><span class="tag">${L.mode==='bridge'?`최단 ${L.best}분`:`최소 ${L.best}번 이동`}</span></div>
     </button>`).join('')}
   </section>
   <p class="tip"><button class="btn" id="hostBtn">🖥 진행자 화면 (정답 풀이 보기)</button></p>
