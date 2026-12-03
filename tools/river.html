@@ -37,6 +37,7 @@ button:focus-visible,.token:focus-visible{outline:3px solid var(--accent);outlin
 .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05}
 .hero h1 em{font-style:normal;color:var(--water)}
 .hero p{margin:0;color:var(--ink-soft);font-family:var(--f-soft);font-size:clamp(1rem,2vw,1.2rem)}
+.jobh{margin:26px 0 6px;font-size:1.5rem}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .lv{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;text-align:left;color:var(--ink);
   display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
@@ -191,11 +192,189 @@ const LEVELS = [
    q:'우리 반(팀)에서 "같이 묶었을 때" 더 잘 되는 일은 뭐가 있을까요?',
    star:['정전된 밤, 손전등 하나로 네 명이 17분 안에 다리를 건너야 하는 상황','가장 느린 사람이 있어도 제한 시간 안에 모두 건너기','"빠른 사람이 계속 왕복"하면 19분임을 계산해 보고, 느린 두 명을 한 번에 보내는 방법으로 바꿈','정확히 17분 만에 모두 도착']
   }
+ },
+ /* ───── 심화 4~7단계: 1~3단계와 같은 원리(제약 조건·배 정원·노 젓는 사람·시간)를 한 겹씩 더함. 최소 수는 아래 풀이기가 직접 계산 ───── */
+ {
+  id:'mentor', no:4, stars:4, title:'멘토와 멘티', tag:'심화 · 짝 조건 추적하기', mode:'boat', cap:2, cast:'🧑‍🏫🧑‍🏫🧑‍🏫🙋🙋🙋',
+  people:[
+   {id:'MA',name:'멘토 A',e:'🧑‍🏫',k:'A'},{id:'MB',name:'멘토 B',e:'🧑‍🏫',k:'B'},{id:'MC',name:'멘토 C',e:'🧑‍🏫',k:'C'},
+   {id:'tA',name:'멘티 a',e:'🙋',k:'A'},{id:'tB',name:'멘티 b',e:'🙋',k:'B'},{id:'tC',name:'멘티 c',e:'🙋',k:'C'}],
+  rules:'멘토 3명과 각자의 멘티 3명(A-a, B-b, C-c). 배에는 <b>최대 2명</b>, 누구나 저을 수 있지만 <b>빈 배는 못 가요</b>. <b>자기 멘토가 없는 곳에서 다른 멘토와 같이 있으면</b> 그 멘티는 스카우트당해요. 기슭에서도, <b>배 안에서도</b>요!',
+  short:'멘토 3·멘티 3. 내 멘토 없이 다른 멘토와 같이 있으면 스카우트!',
+  canMove(sub){ if(!sub.length) return '빈 배는 못 가요!'; return this.check(sub.map(p=>p.id)) ? '배 안에서 스카우트가 일어나요! 짝을 다시 골라 보세요.' : null; },
+  check(side){
+    const M=side.filter(id=>id[0]==='M').map(id=>id[1]);
+    if(!M.length) return null;
+    const t=side.find(id=>id[0]==='t' && !M.includes(id[1]));
+    return t ? `멘티 ${t[1].toLowerCase()}가 자기 멘토 없이 다른 멘토와 남았어요… 스카우트당했어요! 💼` : null;
+  },
+  lesson:{
+   title:'사람마다 다른 조건을 끝까지 추적하라',
+   body:'2단계는 "몇 명이냐"만 세면 됐지만, 이번엔 <b>누가 누구의 짝인지</b>까지 기억해야 했어요. 숫자만 보면 막히고, 관계를 보면 풀립니다. 실제 일도 그래요. 같은 "신입 3명"이라도 담당자가 누구냐에 따라 맡길 수 있는 일이 다르죠. <b>조건이 사람마다 다를 땐 표로 적어 두고 한 수마다 확인</b>하는 게 실수를 막는 방법입니다.',
+   q:'팀 과제에서 "누가 누구와 짝이냐"를 놓쳐서 꼬였던 적이 있나요?',
+   star:['멘토 3명과 멘티 3명을 2인승 배 하나로 옮겨야 하는 상황','어느 순간에도 멘티가 자기 멘토 없이 다른 멘토와 남지 않게 하기','짝 관계를 표로 적고, 멘티끼리 먼저 보낸 뒤 멘토를 짝지어 옮기는 순서를 설계','11번 만에 한 명도 스카우트당하지 않고 모두 도착']
+  }
+ },
+ {
+  id:'bridge5', no:5, stars:4, title:'한밤의 다리 · 다섯 명', tag:'심화 · 계산으로 증명하기', mode:'bridge', cap:2, limit:29, cast:'⚡🙂🚶🐢👨‍🏫🔦',
+  people:[
+   {id:'a',name:'민준(육상부)',e:'⚡',t:1},{id:'b',name:'서연',e:'🙂',t:3},{id:'c',name:'지호',e:'🚶',t:6},{id:'d',name:'도윤(공구가방)',e:'🐢',t:8},{id:'e',name:'담임쌤(무릎)',e:'👨‍🏫',t:12}],
+  rules:'3단계와 같은 다리, 이번엔 <b>다섯 명</b>(1·3·6·8·12분)이에요. 다리엔 <b>한 번에 2명까지</b>, 손전등 <b>1개</b>를 꼭 들고 건너고, 둘이 가면 <b>느린 사람 속도</b>. 제한 시간은 딱 <b>29분</b>!',
+  short:'1·3·6·8·12분 다섯 명, 손전등 1개, 제한 29분.',
+  canMove(sub){ return sub.length ? null : '손전등은 혼자 못 걸어가요!'; },
+  check(){ return null; },
+  lesson:{
+   title:'좋은 방법도 "언제 쓰느냐"가 있다',
+   body:'3단계의 비법(느린 두 명 같이 보내기)을 <b>모든 곳에 쓰면</b> 오히려 시간이 늘어요. 이번 정답은 <b>8분·12분만 같이</b> 보내고, 6분 지호는 민준이가 데려다주는 것. 민준이가 다 데려다주면 32분, 비법을 두 번 쓰면 30분 넘게 걸리죠. 배운 방법을 그대로 반복하지 말고, <b>상황마다 계산해서 고르는 것</b>이 진짜 문제해결입니다.',
+   q:'예전에 잘 통한 방법이 새 상황에선 안 통했던 경험이 있나요?',
+   star:['손전등 하나로 다섯 명이 29분 안에 다리를 건너야 하는 상황','가장 느린 두 사람이 있어도 제한 시간 안에 모두 건너기','"빠른 사람 왕복"과 "느린 두 명 묶기"를 각각 계산해 비교하고, 가장 느린 두 명만 묶는 조합을 선택','정확히 29분 만에 모두 도착']
+  }
+ },
+ {
+  id:'rower', no:6, stars:5, title:'노 젓는 사람은 둘뿐', tag:'심화 · 핵심 인력이 병목일 때', mode:'boat', cap:2, cast:'🧑‍🎓🧑‍🎓🧑‍🎓😜😜😜🚣',
+  people:[
+   {id:'m1',name:'모범생 A(노)',e:'🧑‍🎓',k:'m',row:1},{id:'m2',name:'모범생 B',e:'🧑‍🎓',k:'m'},{id:'m3',name:'모범생 C',e:'🧑‍🎓',k:'m'},
+   {id:'j1',name:'장난꾸러기 1(노)',e:'😜',k:'j',row:1},{id:'j2',name:'장난꾸러기 2',e:'😜',k:'j'},{id:'j3',name:'장난꾸러기 3',e:'😜',k:'j'}],
+  rules:'2단계와 같아요. 배에는 <b>최대 2명</b>, 어느 기슭이든 <b>장난꾸러기가 모범생보다 많아지면</b> 모범생이 끌려가요(모범생 0명이면 괜찮음). 단, <b>노를 저을 줄 아는 사람은 모범생 A와 장난꾸러기 1뿐</b>! 배에는 둘 중 한 명이 꼭 타야 해요.',
+  short:'2단계 + 노 젓는 사람은 모범생 A·장난꾸러기 1 둘뿐.',
+  canMove(sub){ if(!sub.length) return '빈 배는 못 가요!'; return sub.some(p=>p.row) ? null : '노 젓는 사람이 없어요! 모범생 A나 장난꾸러기 1이 꼭 타야 해요.'; },
+  check(side){
+    const m=side.filter(id=>id[0]==='m').length, j=side.filter(id=>id[0]==='j').length;
+    if(m>0 && j>m) return `장난꾸러기 ${j}명 vs 모범생 ${m}명… 모범생이 PC방으로 끌려갔어요! 🎮`;
+    return null;
+  },
+  lesson:{
+   title:'병목을 찾으면 순서가 보인다',
+   body:'규칙 하나(노 젓는 사람 2명)만 더했는데 11번이 <b>13번</b>으로 늘었죠. 노 젓는 사람이 늘 배와 함께 움직여야 해서, 이 두 사람이 <b>병목</b>이 됐기 때문이에요. 회사에서도 "그 일을 할 줄 아는 사람"이 적으면 전체 일정이 그 사람에게 묶여요. 문제를 풀 땐 <b>가장 자유롭지 못한 사람(자원)부터 동선을 짜는 것</b>이 요령입니다.',
+   q:'우리 팀(반)에서 "이 사람 없으면 일이 멈추는" 역할은 뭘까요? 어떻게 나눌 수 있을까요?',
+   star:['노를 저을 줄 아는 사람이 둘뿐인 상황에서 6명을 옮겨야 하는 과제','인원 규칙을 지키면서 모두 건너기','노 젓는 두 사람을 병목으로 보고, 두 사람의 왕복 동선부터 먼저 설계','13번 만에 규칙 위반 없이 모두 도착']
+  }
+ },
+ /* 7·8단계: 준용 원작 '강건너기 게임'(문곡고 PPT) 규칙 그대로 → 패거리를 셋으로 늘린 확장판 */
+ {
+  id:'hunter', no:7, stars:5, title:'사냥꾼과 두 두목 (원작)', tag:'최종 · 규칙 세 개 동시에', mode:'boat', cap:2, cast:'🏹🐕🗡️🗡️🗡️🏴‍☠️🏴‍☠️🏴‍☠️',
+  people:[
+   {id:'H',name:'사냥꾼(노)',e:'🏹',row:1},{id:'D',name:'개',e:'🐕',dog:1},
+   {id:'Sb',name:'산적두목(노)',e:'🗡️',g:'S',boss:1,row:1},{id:'S1',name:'산적 1',e:'🧔',g:'S'},{id:'S2',name:'산적 2',e:'🧔',g:'S'},
+   {id:'Pb',name:'해적두목(노)',e:'🏴‍☠️',g:'P',boss:1,row:1},{id:'P1',name:'해적 1',e:'🦜',g:'P'},{id:'P2',name:'해적 2',e:'🦜',g:'P'}],
+  rules:'① <b>사냥꾼·산적두목·해적두목</b>만 배를 몰 수 있어요. ② <b>사냥꾼이 없으면 개가 사람을 물어요</b>(개 혼자는 괜찮음). ③ <b>산적두목이 없으면 해적두목이 산적들을</b> 강에 빠뜨려요. ④ <b>해적두목이 없으면 산적두목이 해적들을</b> 빠뜨려요. 배에는 <b>개 포함 2명</b>, 돌아올 때도 누군가 몰고 와야 해요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'사냥꾼·개·산적두목+산적2·해적두목+해적2. 배 2명, 규칙 4개.',
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 사냥꾼이나 두목이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 사고가 나요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'복잡한 문제는 "제일 까다로운 것"부터 묶는다',
+   body:'규칙이 네 개, 사람이 여덟이면 머릿속으로만은 못 풀어요. 푼 팀은 대부분 <b>①규칙을 종이에 적고</b>, <b>②제일 까다로운 개를 사냥꾼에게 붙여 두는 것</b>부터 정했을 거예요. 그다음 두 두목이 <b>같이 움직이는 시간</b>을 찾았고요. 복잡한 일은 <b>가장 위험한 변수를 먼저 묶어 두면</b> 나머지가 단순해집니다. 17번이라는 긴 풀이를 끝까지 간 끈기도 실력이에요.',
+   q:'지금 내 앞의 복잡한 문제(진로·과제·일)에서 "제일 까다로운 변수" 하나는 무엇인가요?',
+   star:['서로 다른 규칙 4개가 걸린 8명을 2인승 배 하나로 옮겨야 하는 상황','어느 순간에도 아무도 다치지 않게 모두 건너기','규칙을 표로 정리하고, 가장 위험한 개를 사냥꾼과 묶어 둔 뒤 두 두목의 동선을 설계','17번 만에 규칙 위반 없이 모두 도착']
+  }
+ },
+ {
+  id:'gang3', no:8, stars:5, title:'세 패거리 대작전', tag:'끝판왕 · 원작 확장판', mode:'boat', cap:3, cast:'🏹🐕🗡️🏴‍☠️🥷 ×3',
+  people:[
+   {id:'H',name:'사냥꾼(노)',e:'🏹',row:1},{id:'D',name:'개',e:'🐕',dog:1},
+   {id:'Sb',name:'산적두목(노)',e:'🗡️',g:'S',boss:1,row:1},{id:'S1',name:'산적 1',e:'🧔',g:'S'},{id:'S2',name:'산적 2',e:'🧔',g:'S'},{id:'S3',name:'산적 3',e:'🧔',g:'S'},
+   {id:'Pb',name:'해적두목(노)',e:'🏴‍☠️',g:'P',boss:1,row:1},{id:'P1',name:'해적 1',e:'🦜',g:'P'},{id:'P2',name:'해적 2',e:'🦜',g:'P'},{id:'P3',name:'해적 3',e:'🦜',g:'P'},
+   {id:'Tb',name:'도적두목(노)',e:'🥷',g:'T',boss:1,row:1},{id:'T1',name:'도적 1',e:'🦹',g:'T'},{id:'T2',name:'도적 2',e:'🦹',g:'T'},{id:'T3',name:'도적 3',e:'🦹',g:'T'}],
+  rules:'원작에 <b>도적 패거리</b>가 끼었어요. 패거리마다 부하가 <b>3명</b>, 배는 <b>3명</b>까지. ① 사냥꾼과 두목 셋만 배를 몰아요. ② <b>사냥꾼이 없으면 개가 사람을 물어요</b>. ③ <b>자기 두목이 없는 곳에 다른 두목이 있으면</b> 그 부하들은 강에 빠져요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'원작 + 도적 패거리. 14명, 배 3명, 부하는 자기 두목 없으면 위험.',
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 사냥꾼이나 두목이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 사고가 나요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'규모가 커져도 원리는 같다',
+   body:'사람이 14명으로 늘었지만, 원작에서 배운 원리 두 가지면 풀려요. <b>개는 사냥꾼에게 붙인다</b>, <b>부하는 자기 두목과 묶어 옮기거나 두목이 아무도 없는 곳에 둔다</b>. 일의 규모가 커져도 당황하지 않는 사람은 <b>작은 문제에서 찾은 원리를 큰 문제에 그대로 가져가는</b> 사람입니다. 그리고 14명을 움직이려면 팀 안에서 <b>기록 담당·규칙 확인 담당</b>을 나눠야 했을 거예요. 그게 협업이죠.',
+   q:'작은 일에서 배운 방법을 더 큰 일에 그대로 써서 성공한 경험이 있나요?',
+   star:['14명, 규칙 3개, 3인승 배 하나로 모두 옮겨야 하는 상황','어느 순간에도 아무도 다치거나 빠지지 않게 모두 건너기','원작에서 찾은 원리(개는 사냥꾼과, 부하는 자기 두목과)를 확장하고 팀원끼리 기록·확인 역할을 나눔','17번 만에 규칙 위반 없이 모두 도착']
+  }
+ }
+,
+ /* 취업 강의용 한 판짜리 3종: 원작(7단계)과 규칙·정답 같고 이름만 바꿈. 단계 아님 → river.html?set=job 으로 열면 이것만 보임 */
+ {
+  id:'job-site', no:0, job:'현장실습 편', stars:5, title:'현장실습장 가는 길', tag:'취업 강의용 · 안전과 지휘 체계', mode:'boat', cap:2, cast:'🦺🚜👷🧑‍🔧🧑‍🔧👷‍♀️🧑‍🏭🧑‍🏭',
+  people:[{id:'H',name:'안전관리자(노)',e:'🦺',row:1},{id:'D',name:'지게차',e:'🚜',dog:1},{id:'Sb',name:'A업체 반장(노)',e:'👷',g:'S',boss:1,row:1},{id:'S1',name:'A업체 실습생 1',e:'🧑‍🔧',g:'S'},{id:'S2',name:'A업체 실습생 2',e:'🧑‍🔧',g:'S'},{id:'Pb',name:'B업체 반장(노)',e:'👷‍♀️',g:'P',boss:1,row:1},{id:'P1',name:'B업체 실습생 1',e:'🧑‍🏭',g:'P'},{id:'P2',name:'B업체 실습생 2',e:'🧑‍🏭',g:'P'}],
+  rules:'실습장이 강 건너편에 있어요. ① <b>안전관리자와 두 반장</b>만 배를 몰 수 있어요. ② <b>안전관리자가 없을 때 지게차가 사람과 같이 있으면</b> 사고가 나요(지게차만 세워 두는 건 괜찮음). ③ <b>자기 반장이 없을 때 다른 업체 반장이 있으면</b> 그 반장이 실습생을 데려가 자기 일을 시켜요. 배에는 <b>지게차 포함 2개</b>, 돌아올 때도 누군가 몰고 와야 해요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'안전관리자·지게차·반장 2명·실습생 4명. 배 2명, 최소 17번.',
+  msgDog:'안전관리자가 없는 틈에 지게차 옆에 있던 사람이 다쳤어요! 🚜💥', msgGang:(m,who)=>`${m.name}의 반장이 없는 틈에 ${who}이 ${m.name}을(를) 데려가 일을 시켰어요! 🔧`,
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 노(노 젓기) 표시가 있는 사람이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 규칙이 깨져요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'안전은 순서, 지시는 내 담당자에게',
+   body:'현장에서 제일 위험한 건 <b>장비</b>예요. 그래서 지게차는 늘 안전관리자와 붙여 두고 움직였죠. 그리고 실습생은 <b>자기 담당 반장의 지시</b>를 받아야 해요. 다른 반장이 시키는 일을 그냥 하다 사고가 나면 아무도 책임지지 못합니다. 돌아가는 것처럼 보여도 <b>순서를 지키는 것이 가장 빠른 길</b>이에요.',
+   q:'실습이나 아르바이트에서 "누구 지시를 따라야 하지?" 헷갈렸던 적이 있나요? 그땐 어떻게 해야 할까요?',
+   star:['실습장으로 8명과 장비를 2인승 배로 옮겨야 하는 상황', '사고나 지휘 혼선 없이 모두 이동하기', '위험한 장비를 안전관리자와 묶고, 반장 둘이 함께 움직이는 순서를 설계', '17번 만에 사고 없이 모두 도착']
+  }
+ },
+ {
+  id:'job-fair', no:0, job:'채용박람회 편', stars:5, title:'채용박람회 대이동', tag:'취업 강의용 · 약속과 신뢰', mode:'boat', cap:2, cast:'🧑‍💼🕴️👨‍💼🙋‍♂️🙋‍♂️👩‍💼🙋‍♀️🙋‍♀️',
+  people:[{id:'H',name:'운영팀장(노)',e:'🧑‍💼',row:1},{id:'D',name:'헤드헌터',e:'🕴️',dog:1},{id:'Sb',name:'A사 인사팀장(노)',e:'👨‍💼',g:'S',boss:1,row:1},{id:'S1',name:'A사 합격자 1',e:'🙋‍♂️',g:'S'},{id:'S2',name:'A사 합격자 2',e:'🙋‍♂️',g:'S'},{id:'Pb',name:'B사 인사팀장(노)',e:'👩‍💼',g:'P',boss:1,row:1},{id:'P1',name:'B사 합격자 1',e:'🙋‍♀️',g:'P'},{id:'P2',name:'B사 합격자 2',e:'🙋‍♀️',g:'P'}],
+  rules:'박람회 본관이 강 건너편이에요. ① <b>운영팀장과 두 인사팀장</b>만 배를 몰 수 있어요. ② <b>운영팀장이 없을 때 헤드헌터가 누군가와 같이 있으면</b> 이직 제안으로 흔들어 놔요(헤드헌터 혼자는 괜찮음). ③ <b>자기 회사 인사팀장이 없을 때 다른 회사 인사팀장이 있으면</b> 그 합격자를 스카우트해 가요. 배에는 <b>최대 2명</b>, 돌아올 때도 누군가 몰고 와야 해요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'운영팀장·헤드헌터·인사팀장 2명·합격자 4명. 배 2명, 최소 17번.',
+  msgDog:'운영팀장이 없는 틈에 헤드헌터가 이직 제안을 했어요! 🕴️📞', msgGang:(m,who)=>`${m.name}의 인사팀장이 없는 틈에 ${who}이 ${m.name}을(를) 스카우트했어요! 💼`,
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 노(노 젓기) 표시가 있는 사람이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 규칙이 깨져요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'합격은 약속이다',
+   body:'이 게임에서 합격자는 늘 <b>자기 회사 담당자</b> 곁에 있거나, 아무 회사도 없는 곳에 있어야 안전했어요. 실제 취업도 비슷해요. 합격 후 더 좋아 보이는 제안이 와도 <b>먼저 약속한 회사와 연락선을 지키고</b>, 바꿀 땐 정식으로 알리는 것이 신뢰입니다. 그리고 복잡할수록 <b>제일 흔드는 변수(헤드헌터)를 먼저 관리</b>하면 길이 보여요.',
+   q:'합격 후에 더 좋은 제안이 오면 어떻게 하는 게 맞을까요?',
+   star:['두 회사 합격자와 담당자, 헤드헌터를 2인승 배로 옮겨야 하는 상황', '아무도 스카우트되거나 흔들리지 않게 모두 이동하기', '헤드헌터를 운영팀장과 묶고, 인사팀장 둘이 함께 움직이는 순서를 설계', '17번 만에 규칙 위반 없이 모두 도착']
+  }
+ },
+ {
+  id:'job-intro', no:0, job:'신입 연수 편', stars:5, title:'신입 연수원 가는 길', tag:'취업 강의용 · 보안과 보고 체계', mode:'boat', cap:2, cast:'👮📁👨‍💼🧑‍💼🧑‍💼👩‍💻🧑‍💻🧑‍💻',
+  people:[{id:'H',name:'보안 담당(노)',e:'👮',row:1},{id:'D',name:'기밀 서류',e:'📁',dog:1},{id:'Sb',name:'영업팀장(노)',e:'👨‍💼',g:'S',boss:1,row:1},{id:'S1',name:'영업팀 신입 1',e:'🧑‍💼',g:'S'},{id:'S2',name:'영업팀 신입 2',e:'🧑‍💼',g:'S'},{id:'Pb',name:'개발팀장(노)',e:'👩‍💻',g:'P',boss:1,row:1},{id:'P1',name:'개발팀 신입 1',e:'🧑‍💻',g:'P'},{id:'P2',name:'개발팀 신입 2',e:'🧑‍💻',g:'P'}],
+  rules:'연수원이 강 건너편이에요. ① <b>보안 담당과 두 팀장</b>만 배를 몰 수 있어요. ② <b>보안 담당이 없을 때 기밀 서류가 사람과 같이 있으면</b> 유출돼요(서류만 따로 두는 건 괜찮음). ③ <b>자기 팀장이 없을 때 다른 팀장이 있으면</b> 그 팀장이 신입을 데려가 자기 팀 일을 시켜요. 배에는 <b>서류 포함 2개</b>, 돌아올 때도 누군가 몰고 와야 해요. 기슭과 <b>배 안</b> 모두 적용!',
+  short:'보안 담당·기밀 서류·팀장 2명·신입 4명. 배 2명, 최소 17번.',
+  msgDog:'보안 담당이 없는 틈에 기밀 서류가 유출됐어요! 📁💨', msgGang:(m,who)=>`${m.name}의 팀장이 없는 틈에 ${who}이 ${m.name}을(를) 데려가 일을 시켰어요! 📋`,
+  canMove(sub){
+    if(!sub.length) return '빈 배는 못 가요!';
+    if(!sub.some(p=>p.row)) return '배를 몰 사람이 없어요! 노(노 젓기) 표시가 있는 사람이 꼭 타야 해요.';
+    return this.check(sub.map(p=>p.id)) ? '배 안에서 규칙이 깨져요! 짝을 다시 골라 보세요.' : null;
+  },
+  check(side,L){ return gangCheck(L||this, side); },
+  lesson:{
+   title:'정보는 담당자와, 일은 내 팀장에게',
+   body:'회사에서 가장 조심할 건 <b>정보</b>예요. 기밀 서류는 늘 보안 담당과 함께 움직였죠. 그리고 신입은 <b>자기 팀장에게 보고하고 지시를 받는 것</b>이 기본이에요. 다른 팀 일을 몰래 떠맡으면 내 팀 일이 멈춥니다. 복잡한 일일수록 <b>가장 위험한 것부터 담당자에게 묶어 두는 습관</b>이 사고를 막아요.',
+   q:'회사에서 "이건 밖에 말하면 안 된다"는 정보에는 어떤 것들이 있을까요?',
+   star:['기밀 서류와 두 팀 신입을 2인승 배로 옮겨야 하는 상황', '정보 유출이나 업무 혼선 없이 모두 이동하기', '기밀 서류를 보안 담당과 묶고, 팀장 둘이 함께 움직이는 순서를 설계', '17번 만에 규칙 위반 없이 모두 도착']
+  }
  }
 ];
 LEVELS.forEach(L=>L.people.forEach((p,i)=>p.i=i));
+const lab=L=>L.job?L.job:L.no+'단계';
+/* 원작형 규칙: 사냥꾼 없으면 개가 사람을 묾 / 자기 두목 없는 곳에 다른 두목이 있으면 부하가 빠짐 */
+function gangCheck(L,side){
+  const P=side.map(id=>L.people.find(p=>p.id===id));
+  if(P.some(p=>p.dog) && !side.includes('H') && P.some(p=>!p.dog)) return L.msgDog||'사냥꾼이 없는 틈에 개가 사람을 물었어요! 🐕💥';
+  const bosses=P.filter(p=>p.boss).map(p=>p.g);
+  const m=P.find(p=>p.g && !p.boss && !bosses.includes(p.g) && bosses.length);
+  if(m){const who=L.people.find(p=>p.boss&&p.g===bosses[0]).name.replace('(노)',''); return L.msgGang?L.msgGang(m,who):`${m.name}의 두목이 없는 틈에 ${who}이 ${m.name}을(를) 강에 빠뜨렸어요! 🌊`;}
+  return null;
+}
 
 /* ───── 풀이기(힌트·최소 횟수용) ───── */
+function bfs(L,pos,boat){ // 사람 14명(8단계)도 빠르게: 큐를 인덱스로 읽음
+  const key=(p,b)=>p.join('')+b, seen=new Set([key(pos,boat)]), q=[{p:pos,b:boat,d:0,f:null}];
+  for(let h=0;h<q.length;h++){const cur=q[h];
+    if(cur.p.every(v=>v===1)) return {cost:cur.d,first:cur.f};
+    for(const mv of legalMoves(L,cur.p,cur.b)){const k=key(mv.np,1-cur.b); if(seen.has(k)) continue; seen.add(k); q.push({p:mv.np,b:1-cur.b,d:cur.d+1,f:cur.f||mv.sub});}
+  }
+  return null;
+}
 function subsets(arr,max){
   const out=[]; const n=arr.length;
   for(let m=1;m<(1<<n);m++){const s=[];for(let k=0;k<n;k++) if(m&(1<<k)) s.push(arr[k]); if(s.length<=max) out.push(s);}
@@ -214,7 +393,8 @@ function legalMoves(L,pos,boat){
   }
   return res;
 }
-function solve(L,pos,boat){ // 다익스트라: 지금 상태에서 남은 최소 비용과 첫 수
+function solve(L,pos,boat){ // 배(1번=1수)는 너비우선, 다리(시간)는 다익스트라
+  if(L.mode!=='bridge') return bfs(L,pos,boat);
   const key=(p,b)=>p.join('')+b;
   const dist=new Map(); const first=new Map();
   let q=[{p:pos,b:boat,d:0,f:null}]; dist.set(key(pos,boat),0);
@@ -257,24 +437,27 @@ let sent=null;
 let G=null, timer=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+const JOB=/[?&]set=job/.test(location.search);
+const CARD=L=>`
+    <button class="lv" data-lv="${LEVELS.indexOf(L)}" id="lv-${L.id}">
+      <div class="row"><span class="tag">${L.job?esc(L.job):`단계 ${L.no}`} · ${esc(L.tag)}</span>${cleared[L.id]?`<span class="clear">✔ 클리어</span>`:''}</div>
+      <h3>${esc(L.title)}</h3>
+      <div class="cast" aria-hidden="true">${L.cast}</div>
+      <p class="rule">${esc(L.short)}</p>
+      <div class="row"><span class="stars">${'★'.repeat(L.stars||L.no)}${'☆'.repeat(Math.max(0,5-(L.stars||L.no)))}</span><span class="tag">${L.mode==='bridge'?`최단 ${L.best}분`:`최소 ${L.best}번 이동`}</span></div>
+    </button>`;
 function home(){
   clearInterval(timer); G=null;
   if(STU){app.innerHTML='<div class="stubar">👀 선생님이 단계를 고르면 여기서 바로 풀 수 있어요</div>';return}
   app.innerHTML=`
   <header class="hero">
     <h1>문제해결 <em>강건너기</em></h1>
-    <p>규칙을 지키며 모두를 건너편으로. 막히면 되돌아가도 괜찮아요.</p>
+    <p>규칙을 지키며 모두를 건너편으로. 막히면 되돌아가도 괜찮아요. 4단계부터는 심화편이에요.</p>
   </header>
-  <section class="levels">
-    ${LEVELS.map(L=>`
-    <button class="lv" data-lv="${L.no-1}" id="lv-${L.id}">
-      <div class="row"><span class="tag">단계 ${L.no} · ${esc(L.tag)}</span>${cleared[L.id]?`<span class="clear">✔ 클리어</span>`:''}</div>
-      <h3>${esc(L.title)}</h3>
-      <div class="cast" aria-hidden="true">${L.cast}</div>
-      <p class="rule">${esc(L.short)}</p>
-      <div class="row"><span class="stars">${'★'.repeat(L.no)}${'☆'.repeat(3-L.no)}</span><span class="tag">${L.mode==='bridge'?`최단 ${L.best}분`:`최소 ${L.best}번 이동`}</span></div>
-    </button>`).join('')}
-  </section>
+  ${JOB?'':`<section class="levels">${LEVELS.filter(L=>!L.job).map(L=>CARD(L)).join('')}</section>`}
+  <h2 class="jobh">💼 취업 강의용 · 한 판으로 끝내는 세 가지 버전</h2>
+  <p class="tip">원작(7단계)과 규칙·정답이 같고 이름만 바꿨어요. 강의 대상에 맞는 버전 하나만 골라 쓰세요. 최소 17번.</p>
+  <section class="levels">${LEVELS.filter(L=>L.job).map(L=>CARD(L)).join('')}</section>
   <p class="tip"><button class="btn" id="hostBtn">🖥 진행자 화면 (정답 풀이 보기)</button></p>
   <p class="tip"><b>진행 팁</b> · 빔프로젝터에 띄우고 팀마다 돌아가며 "다음 수"를 외치게 하세요. 틀리면 <b>한 수 되돌리기</b>로 다시. 성공하면 나오는 <b>교훈</b>과 <b>자소서 STAR 문장</b>으로 정리하고 다음 단계로 넘어가면 됩니다. 휴대폰에서도 돼요.</p>`;
   app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{sfx.pick();start(+b.dataset.lv)});
@@ -306,7 +489,7 @@ function draw(){
   const timeLeft = bridge ? L.limit-G.time : 0;
   app.innerHTML=`
   <div class="bar">
-    <h2>${L.no}단계 · ${esc(L.title)}</h2>
+    <h2>${esc(lab(L))} · ${esc(L.title)}</h2>
     <div class="stats">
       <span class="stat"><small>이동</small>${G.moves}번</span>
       ${bridge?`<span class="stat ${timeLeft<=3?'warn':''}"><small>걸린 시간</small>${G.time} / ${L.limit}분</span>`
@@ -426,7 +609,7 @@ function win(){
     TM_ROOM.answer(SQ,'ok|'+score+'|'+secs).then(ok=>{if(ok){sent=rec+' · '+fmt(secs);const t=document.getElementById('sentNote');if(t)t.textContent='✔ 선생님 화면에 기록을 보냈어요 ('+sent+')'}})}
   const perfect = score===L.best;
   const S=['S 상황','T 과제','A 행동','R 결과'];
-  const next=LEVELS[G.li+1];
+  const next=G.L.job?null:LEVELS.find((x,i)=>i>G.li&&!x.job);
   const o=overlay(`
     <div class="big" aria-hidden="true">🎉</div>
     <h2 class="ok">성공! ${L.mode==='bridge'?`${G.time}분`:`${G.moves}번`} 만에 건넜어요</h2>
@@ -482,21 +665,21 @@ function askRiver(){if(!window.TM_SYNC||!TM_SYNC.on||HOST)return;const id=rq();
 if(window.TM_SYNC&&TM_SYNC.on&&TM_SYNC.teams&&!HOST){const rt=()=>TM_SYNC.teams(T=>{RT=T||[];const b=document.getElementById('stuR');if(b)b.innerHTML=stuR()});rt();setInterval(rt,20000)}
 function stuPub(){if(!window.TM_SYNC||!TM_SYNC.on||HOST)return;askRiver();
   if(!G){RA=[];TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',big:'단계를 고르는 중…',sub:'선생님이 단계를 고르면 내 폰으로 직접 풀어요'});return}
-  TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:G.L.no+'단계',q:G.L.title,play:'river.html?stu=1&lv='+G.li+'&q='+rq()});return;
+  TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:lab(G.L),q:G.L.title,play:'river.html?stu=1&lv='+G.li+'&q='+rq()});return;
   const L=G.L,side=k=>L.people.filter(p=>G.pos[p.i]===k).map(p=>p.e+' '+p.name);
-  TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:L.no+'단계',q:L.title,sub:L.short,
+  TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:lab(L),q:L.title,sub:L.short,
     groups:[{n:'🏝 출발쪽'+(G.boat===0?' ⛵':''),c:'#8e4ec6',m:side(0)},{n:'🏁 도착쪽'+(G.boat===1?' ⛵':''),c:'#2e9e5b',m:side(1)}],
     note:'이동 '+G.moves+'번'+(L.mode==='bridge'?' · 걸린 시간 '+G.time+' / '+L.limit+'분':' · 최소 '+L.best+'번'),reveal:G.over?'🎉 성공! 앞 화면에서 교훈을 같이 읽어요':null})}
 function pub(){stuPub();if(!BC||HOST)return;
   if(!G){BC.postMessage({s:{home:1}});return}
   const L=G.L,pa=path(L,G.pos,G.boat);
-  BC.postMessage({s:{title:L.title,no:L.no,mode:L.mode,limit:L.limit,best:L.best,moves:G.moves,time:G.time,over:G.over,path:pa,late:L.mode==='bridge'&&pa&&G.time+pa.reduce((a,x)=>a+x.t,0)>L.limit}})}
+  BC.postMessage({s:{title:L.title,no:lab(L),mode:L.mode,limit:L.limit,best:L.best,moves:G.moves,time:G.time,over:G.over,path:pa,late:L.mode==='bridge'&&pa&&G.time+pa.reduce((a,x)=>a+x.t,0)>L.limit}})}
 {const d0=draw,h0=home;draw=function(){d0.apply(this,arguments);pub()};home=function(){h0.apply(this,arguments);pub()}}
 let HS=null;
 function hostDraw(){const s=HS;
   let h='<header class="hero"><h1>🖥 진행자 화면 <em>강건너기</em></h1><p>'+(s?'✔ 빔 창과 연결됨':'빔 창을 찾는 중… 강건너기 창이 열려 있어야 해요')+' · 이 창은 학생에게 보이지 않는 노트북 화면에 두세요.</p></header>';
   if(!s||s.home){app.innerHTML=h+'<p class="tip">빔 창에서 단계를 고르면 여기에 정답 풀이가 나와요.</p>';return}
-  h+='<section class="tip"><h3>단계 '+s.no+' · '+esc(s.title)+'</h3><p>지금 '+(s.mode==='bridge'?s.time+'분 사용 (제한 '+s.limit+'분)':s.moves+'번 이동')+' · 최단 '+(s.mode==='bridge'?s.best+'분':s.best+'번')+'</p>';
+  h+='<section class="tip"><h3>'+s.no+' · '+esc(s.title)+'</h3><p>지금 '+(s.mode==='bridge'?s.time+'분 사용 (제한 '+s.limit+'분)':s.moves+'번 이동')+' · 최단 '+(s.mode==='bridge'?s.best+'분':s.best+'번')+'</p>';
   if(s.over)h+='<p><b>성공! 빔 화면에서 교훈을 함께 읽어 주세요.</b></p>';
   else if(!s.path||s.late)h+='<p><b style="color:#c8432f">지금 상태로는 성공이 어려워요.</b> 빔 창에서 ↩ 되돌리기를 하게 하세요.</p>';
   else h+='<p><b>지금 상태에서 남은 정답 풀이</b> (가장 짧은 길 하나예요. 학생이 다른 수를 외쳐도 규칙만 맞으면 괜찮아요)</p><ol style="font-size:1.2rem;line-height:1.8">'+s.path.map(x=>'<li>'+esc(x.names)+' <b>'+x.dir+'</b>'+(x.t?' ('+x.t+'분)':'')+'</li>').join('')+'</ol>';
