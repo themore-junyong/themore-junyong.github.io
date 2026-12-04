@@ -514,7 +514,7 @@ function draw(){
   <div class="controls">
     <button class="btn go" id="go" ${G.sel.length&&!G.busy?'':'disabled'}>${bridge?'🔦 건너기':'⛵ 출발!'}</button>
     <button class="btn" id="undo" ${G.hist.length&&!G.busy?'':'disabled'}>↩ 한 수 되돌리기</button>
-    <button class="btn" id="hint">💡 힌트</button>
+    ${STU?'':'<button class="btn" id="hint">💡 힌트</button>'}
     <button class="btn" id="reset">처음부터</button>
     ${STU?'':'<button class="btn" id="home">단계 고르기</button>'}
     <button class="btn" id="snd" aria-pressed="${sound}">${sound?'🔊':'🔇'}</button>
@@ -522,7 +522,7 @@ function draw(){
   app.querySelectorAll('.token.can').forEach(b=>b.onclick=()=>toggle(+b.dataset.p));
   document.getElementById('go').onclick=go;
   document.getElementById('undo').onclick=undo;
-  document.getElementById('hint').onclick=hint;
+  if(!STU)document.getElementById('hint').onclick=hint; /* 학생 폰(?stu=1)은 힌트 없음: 강사 빔·진행자 화면에서만 */
   document.getElementById('reset').onclick=()=>start(G.li);
   if(!STU)document.getElementById('home').onclick=home;
   document.getElementById('snd').onclick=()=>{sound=!sound;draw()};
