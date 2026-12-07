@@ -496,7 +496,8 @@ REAL.gate = () => {
     <button class="btn ${isKakaoUA ? 'pri' : ''}" data-real="mail">로그인 링크 받기</button>
     <span class="mu sm">가입하면 <a href="../privacy.html">개인정보 처리방침</a>에 동의하는 것으로 봐요.</span></div>
     <a class="btn" href="../try/">먼저 체험판 써 보기</a> <a class="btn" style="text-decoration:none;color:inherit" href="../guide/">사용설명서</a>`;
-  if (!profileLoaded) return '<p class="mu">불러오는 중…</p>';
+  // 컴퓨터가 잠들었다 깨는 등으로 연결이 멈추면 '불러오는 중'에서 안 넘어감 → 8초 뒤 다시 불러오기 버튼을 보여 줌
+  if (!profileLoaded) return '<style>@keyframes ksrShow{to{opacity:1}}</style><p class="mu">불러오는 중…</p><p class="mu sm" style="opacity:0;animation:ksrShow .3s 8s forwards">오래 걸리면 <button class="btn sm" onclick="location.reload()">다시 불러오기</button></p>';
   if (PEND) return `<div class="card"><h2>${esc(PEND.name)} 직원으로 합류할까요?</h2>
     <span class="mu sm">${esc(auth.currentUser.email || '')}로 로그인했어요. 합류하면 이 업체의 공고·강사·공지·서류를 같이 보고 고칠 수 있어요. 업체 정보와 직원 관리는 대표만 해요.</span>
     <label class="f">내 이름 (공지에 '작성: 이름'으로 보여요)<input id="sName" value="${esc((me && me.name) || auth.currentUser.displayName || '')}" autocomplete="name"></label>
