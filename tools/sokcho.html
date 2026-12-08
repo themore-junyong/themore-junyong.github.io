@@ -93,7 +93,7 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
 @media print{nav,.bar,.saved,.stat,#acts{display:none!important} section{display:flex!important;break-before:page} .card{break-inside:avoid}}
 </style></head><body>
 <nav id="nav">
-  <a href="#t0">시작</a><a href="#t1">1교시</a><a href="#t2">2교시</a><a href="#t3">3교시</a><a href="#t4">4교시</a><a href="#t5">끝·모아 보기</a>
+  <a href="#t0">시작</a><a href="#t1">1교시</a><a href="#t2">2교시</a><a href="#t3">3교시</a><a href="#t4">4교시</a><a href="#t5">끝·모아 보기</a><a href="#t6">예비·알리기</a>
 </nav>
 <main class="wrap">
 
@@ -330,6 +330,60 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
   <p class="help">힘든 마음이 오래가면 혼자 버티지 마세요. 자활센터 담당 선생님께 먼저 말씀하셔도 되고, 24시간 자살예방상담전화 <a href="tel:109">109</a>, 정신건강위기상담 <a href="tel:15770199">1577-0199</a>에서 이야기를 들어 줍니다.</p>
 </section>
 
+<!-- 예비 · 유레카 한 사람 (마케팅) -->
+<section id="t6">
+  <h2>예비 · 유레카 한 사람</h2>
+  <div class="core">마케팅은 여러 사람에게 알리는 것이 아니라, 우리를 찾으면 <b>"유레카!"를 외칠 한 사람</b>을 찾는 것입니다. 그리고 <b>입소문의 법칙</b>: 사람은 유용한 정보를 알게 되면 자랑하고 싶어 합니다. 그 한 사람이 열 사람을 데려옵니다.</div>
+  <div class="card">
+    <h3>① 우리의 '유레카 한 사람'</h3>
+    <div class="ex" data-ex="1"></div>
+    <label>누가? (한 사람으로)<input type="text" data-k="e1" placeholder="공사 현장 소장님"></label>
+    <label>언제, 무엇 때문에 골치?<input type="text" data-k="e2" placeholder="점심 12시에 30명 밥 챙기기"></label>
+    <label>우리를 만나면 왜 "유레카!"?<input type="text" data-k="e3" placeholder="12시 정각에 30개가 현장까지 옴"></label>
+    <label>그 사람을 어디 가면 만나나?<input type="text" data-k="e4" placeholder="속초 ○○동 공사 현장 사무실"></label>
+  </div>
+  <div class="card">
+    <h3>② 입소문 나게 하기</h3>
+    <div class="tip"><span>사람은 <b>쓸모 있는 정보</b>와 <b>자랑할 거리</b>를 나눕니다 (조나 버거 『컨테이저스』). 손님이 옮기기 쉬운 한 줄과 자랑할 이야기를 드리세요.</span></div>
+    <label>말하기 쉬운 한 줄<input type="text" data-k="e5" placeholder="12시 정각에 오는 도시락"></label>
+    <label>자랑할 이야기 (누가, 어떻게 만드나 · 작은 덤)<input type="text" data-k="e6" placeholder="속초 어머니들이 아침 6시에 지은 밥, 국 한 컵 덤"></label>
+  </div>
+  <div class="card">
+    <h3>③ 광고비의 함정 · 우리 그릇 재기</h3>
+    <div class="tip"><span>광고는 <b>우리 그릇만큼 빨리 채워 줄 뿐</b>, 그릇보다 많이 담아 주지 않습니다. 100명 그릇에 120명을 모으면 20명은 빠져나갑니다. 늦고 틀린 주문은 나쁜 소문이 됩니다. 성장은 <b>그릇을 키우는 것</b>입니다.</span></div>
+    <label>우리가 하루(한 주)에 해낼 수 있는 최대<input type="text" inputmode="numeric" data-k="g1" placeholder="도시락 하루 50개"></label>
+    <label>지금 실제로 하는 양<input type="text" inputmode="numeric" data-k="g2" placeholder="하루 30개"></label>
+    <div class="out" id="o13"></div>
+    <label>그릇을 키우려면? (사람 · 시간 · 장비 · 서비스 하나 더)<input type="text" data-k="g3" placeholder="오후 반 2명 더, 국 서비스 추가"></label>
+  </div>
+  <div class="card">
+    <h3>④ 우리 사업단 인터넷 진열대</h3>
+    <label>검색 이름 (손님이 칠 말로)<input type="text" data-k="e7" placeholder="속초 회사 도시락"></label>
+    <b>사진은 무엇을 찍을까?</b>
+    <div class="chips" data-many="e8"><button>만드는 손</button><button>완성품 하나 크게</button><button>손님이 받는 장면</button><button>전·후 비교</button><button>들고 있는 손</button></div>
+    <p class="soft">밝은 창가 낮 빛에서 · 하나만 크게 · 손이 보이게</p>
+    <label>누가 만드나<input type="text" data-k="e9" placeholder="속초지역자활센터 미쁜한끼 어머니들이"></label>
+    <label>손님에게 뭐가 좋은가<input type="text" data-k="e10" placeholder="12시 정각에 따뜻하게 도착합니다"></label>
+    <label>가격 · 주문 방법<input type="text" data-k="e11" placeholder="한 개 ○천 원 · 10개부터 · 카톡이나 전화로"></label>
+    <b>우리 알리기 첫 계단</b>
+    <div class="chips" data-one="e12"><button>카톡 프로필</button><button>단톡방·밴드</button><button>당근 동네 가게</button><button>지도에 가게 등록</button><button>인스타·짧은 영상</button><button>인터넷 판매(센터와)</button></div>
+  </div>
+  <div class="card">
+    <h3>자동 완성 · 그대로 복사해서 쓰세요</h3>
+    <b>유레카 한 사람에게 보낼 첫 카톡</b>
+    <div class="out" id="o10"></div><button class="mini" data-copy="o10">📋 복사</button>
+    <b>카톡 · 밴드 · 당근에 올릴 글</b>
+    <div class="out" id="o11"></div><button class="mini" data-copy="o11">📋 복사</button>
+    <b>리뷰 · 소개 부탁 한마디</b>
+    <div class="out" id="o12"></div>
+  </div>
+  <div class="card">
+    <h3>계속 팔려면 꼭 알아 둘 것</h3>
+    <div class="tip"><span>· 인터넷으로 계속 팔면 사업자등록 + 통신판매업 신고</span><span>· 먹는 것은 식품 허가와 표시부터 확인</span><span>· 손님 연락처는 단톡방에 함부로 올리지 않기</span><span>· 대가(돈·할인)를 주고 받은 후기는 그 사실을 밝혀야 합니다(공정위 지침)</span><span>· 어디서 무엇부터? 센터 선생님께 먼저</span></div>
+  </div>
+  <p class="motto">많이 알리기보다 유레카 한 사람을 찾고, 그릇만큼 채우고, 그릇을 키웁니다</p>
+</section>
+
 <!-- 끝 -->
 <section id="t5">
   <h2>끝 · 오늘의 질문 다시</h2>
@@ -424,7 +478,7 @@ document.querySelectorAll('[data-one],[data-many]').forEach(function(box){
   paint()});
 
 // 탭
-var tabs=['t0','t1','t2','t3','t4','t5'];
+var tabs=['t0','t1','t2','t3','t4','t5','t6'];
 function cur(){var h=location.hash.slice(1);return tabs.indexOf(h)>=0?h:'t0'}
 function show(){var c=cur();tabs.forEach(function(t){$(t).classList.toggle('on',t===c)});
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});
@@ -508,6 +562,18 @@ function live(){
   $('o7').textContent=tp==null?'':tp<=3?'요즘 많이 힘드시군요. 혼자 버티지 마세요. 오늘 쉬는 시간에 담당 선생님께 한마디만 해 주셔도 됩니다. 아래 109, 1577-0199도 24시간 들어 줍니다.':tp<=6?'버티고 계시네요. 오늘 배우는 세 질문과 한숨 호흡이 그 버팀을 조금 가볍게 해 줄 겁니다.':'좋은 때입니다. 이 힘을 옆 사람에게 나눠 줄 차례입니다. 오늘 "고맙습니다" 한마디 해 보세요.';
   // 약속 카드
   $('o8').textContent=(v('p1')||v('p2'))?'나는\n'+or('p1','언제')+',\n'+or('p2','이렇게 하겠습니다'):'';
+  // 예비 · 광고비의 함정
+  var n1=parseInt((v('g1').match(/\d+/)||[])[0],10),n2=parseInt((v('g2').match(/\d+/)||[])[0],10);
+  $('o13').textContent=(n1&&!isNaN(n2))?(n2>=n1?'그릇이 꽉 찼습니다. 지금은 광고보다 그릇 키우기가 먼저입니다. 더 받으면 늦고 틀린 주문이 나쁜 소문이 됩니다.':'남은 그릇 = '+(n1-n2)+' (최대 '+n1+' − 지금 '+n2+')\n알리기와 광고는 딱 이만큼을 채우는 데까지. 그 위로는 그릇부터 키웁니다.'):'';
+  // 예비 · 유레카 한 사람
+  var tm=t||'○○';
+  $('o10').textContent=(v('e1')||v('e3'))?'안녕하세요, '+or('e1','사장님')+'. 속초지역자활센터 '+tm+' 사업단 ○○○입니다.\n'+
+   (v('e2')?'혹시 '+v('e2')+' 때문에 번거로우시지 않으세요?\n':'')+(v('e3')?'저희가 '+v('e3')+' 해 드릴 수 있습니다.\n':'')+
+   (v('e6')?v('e6')+'.\n':'')+'처음엔 작게 한 번 맡겨 보시고 정하셔도 됩니다. 편하실 때 답 주세요. 감사합니다.':'';
+  var head=v('e5')||v('e7');
+  $('o11').textContent=(head||v('e9')||v('e10'))?(head?'['+head+']\n':'')+(v('e9')?v('e9')+' 직접 만듭니다.\n':'')+(v('e10')?v('e10')+'\n':'')+(v('e6')?v('e6')+'\n':'')+(v('e11')?v('e11')+'\n':'')+
+   '#속초'+(t?' #'+t.replace(/\s/g,''):'')+(v('e7')?' #'+v('e7').replace(/\s/g,''):''):'';
+  $('o12').textContent='"'+(v('e5')?v('e5')+', ':'')+'괜찮으셨으면 사진 한 장, 한 줄 남겨 주시면 저희에게 큰 힘이 됩니다. 필요한 분 계시면 이 명함 하나 전해 주세요."';
   // 세 문장
   var three=[];if(v('buy'))three.push('① 손님은 '+jo2(v('buy'),'을','를')+' 삽니다.');var go=v('v1')||(bi?v('n'+bi+'a'):'');if(go)three.push('② 나는 '+go+'부터 찾아갑니다'+(v('v2')?' ('+v('v2')+')':'')+'.');
   if(v('p1')||v('p2'))three.push('③ '+or('p1','언제')+', '+or('p2','이렇게 하겠습니다'));
