@@ -54,6 +54,8 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
 .bingo input{text-align:center;padding:6px;font-size:1.1rem}
 .private{background:#fff6dc;color:#5a4300;border-radius:4px;padding:10px 14px;font-weight:700}
 @media (prefers-color-scheme: dark){.private{background:#3a3115;color:#ffe3a1}}
+.tip{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:.98rem;display:flex;flex-direction:column;gap:4px}
+.tip .o{color:var(--ok);font-weight:700}.tip .x{color:#c8432f;font-weight:700}
 .help{font-size:.95rem;border:1px dashed var(--line);border-radius:4px;padding:12px 14px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
 .bar button{flex:1 1 0;max-width:340px;border:0;border-radius:4px;padding:12px;font-weight:900;font-size:1.05rem;background:var(--blue-soft);color:var(--ink)}
@@ -101,6 +103,13 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
   <div class="card">
     <h3>① 손님 불편 인터뷰</h3>
     <p class="soft">옆 분이 "돈 내고라도 맡기고 싶은 일"을 말하면 끝까지 묻기 · 3분씩 역할 바꾸기. 흐린 글씨는 예시(펜션 사장님)입니다.</p>
+    <div class="tip"><b>잘 묻는 법</b>
+      <span><span class="o">✔</span> "지난번엔 어떻게 하셨어요?" · 지난번에 <b>실제로 한 일</b>을 묻습니다</span>
+      <span><span class="o">✔</span> "지금 그 일에 돈이나 시간을 얼마나 쓰세요?"</span>
+      <span><span class="o">✔</span> "제가 안 물어본 것 중에 할 말 있으세요?"</span>
+      <span><span class="x">✕</span> "이런 거 있으면 쓰시겠어요?" · 예의상 "네"만 나옵니다</span>
+      <span><span class="x">✕</span> "제 생각 어때요?" · 칭찬만 돌아옵니다. 내 생각은 맨 마지막에 짧게</span>
+    </div>
     <b>손님 ①</b>
     <label>맡기고 싶은 일<input type="text" data-k="i1a" aria-label="손님 ① 맡기고 싶은 일" placeholder="객실 이불 빨래"></label>
     <label>언제 불편한가요?<input type="text" data-k="i1b" aria-label="손님 ① 언제 불편한가요?" placeholder="토요일 11시 퇴실 ~ 3시 입실 사이"></label>
@@ -137,12 +146,14 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
   <div class="card">
     <h3>② 새 손님 후보 분석</h3>
     <p class="soft">후보 예: 회사·사무실 · 펜션·숙소 · 리조트·호텔 · 관광버스·여행사 · 행사 담당자 · 학교·기관 · 시장 상인 · 혼자 사는 어르신 · 맞벌이 가정</p>
+    <div class="tip"><span><b>경쟁은 같은 일 하는 곳만이 아닙니다.</b> 손님이 지금 쓰는 다른 방법(사장님이 직접 하기, 편의점 도시락)도 경쟁입니다. 그것보다 나은 점 하나를 찾으면 됩니다.</span></div>
     <div id="cands"></div>
   </div>
   <div class="card">
     <h3>③ 실제로 찾아가기 계획</h3>
     <label>제일 먼저 찾아갈 곳<input type="text" data-k="v1"></label>
-    <label>누가 · 언제까지<input type="text" data-k="v2"></label>
+    <label>누가 · 언제까지<input type="text" data-k="v2" placeholder="김○○ 반장님 · 이번 주 금요일까지"></label>
+    <label>됐는지 어떻게 알까?<input type="text" data-k="v6" placeholder="펜션 3곳 전화, 관심 있는 곳 수 적기"></label>
     <b>어떻게</b>
     <div class="chips" data-one="v3"><button>전화</button><button>방문</button><button>문자</button></div>
     <label>그 손님이 망설일 이유와 내 대답<textarea data-k="v4"></textarea></label>
