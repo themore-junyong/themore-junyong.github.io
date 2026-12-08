@@ -102,7 +102,7 @@ button{cursor:pointer}
 <script src="brand.js?v=2"></script></head><body>
 <div class="wrap" id="app"><p class="soft">불러오는 중…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="room.js?v=235"></script>
+<script src="room.js?v=236"></script>
 <script>/* 학생: 강사가 다른 활동으로 화면을 바꾸면 따라감 */if(!/[?&]host/.test(location.search))TM_ROOM.watch(true)</script>
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
@@ -122,14 +122,21 @@ const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}ca
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 async function boot(){
-  const { initializeApp } = await import(`${G}/firebase-app.js`);
+  /* 학생: 수업 방(room.js)과 같은 익명 계정 하나만 씀. 예전엔 room.js용 + 이 화면용으로 학생 1명당 익명 계정을 2개 만들었음
+     → Firebase는 같은 IP(학교 와이파이 하나)에서 새 익명 계정을 1시간에 100개까지만 만들어 줘서, 반 2개만 지나도 뒤에 들어온 학생은 접속이 막혔음 */
+  if(!HOST&&window.TM_ROOM&&TM_ROOM.fb){const b=await TM_ROOM.fb();F=b.F;db=b.db;me=b.uid;return}
+  const { initializeApp, getApps } = await import(`${G}/firebase-app.js`);
   const A=await import(`${G}/firebase-auth.js`), D=await import(`${G}/firebase-firestore.js`), Fn=await import(`${G}/firebase-functions.js`);
-  const fa=initializeApp(firebaseConfig), auth=A.getAuth(fa);
+  const fa=getApps().find(x=>x.name==='[DEFAULT]')||initializeApp(firebaseConfig), auth=A.getAuth(fa); // 다시 연결하기를 눌러도 앱이 겹치지 않게
   await auth.authStateReady(); if(!auth.currentUser)await A.signInAnonymously(auth);
   me=auth.currentUser.uid; db=D.getFirestore(fa); F=D;
   call=(name,data)=>Fn.httpsCallable(Fn.getFunctions(fa,'asia-northeast3'),name,{timeout:20000})(data).then(r=>r.data);
 }
-const msg=e=>(e&&e.message&&!/^(internal|INTERNAL)$/.test(e.message))?(/permission|insufficient/i.test(e.message)?'지금은 보낼 수 없어요 (질문이 마감됐거나 방이 끝났어요)':e.message):'연결이 끊겼어요. 다시 눌러 주세요';
+const msg=e=>{const t=((e&&e.code)||'')+' '+((e&&e.message)||'');
+  if(/too-many-requests|network|offline|unavailable|timeout|fetch/i.test(t)&&window.TM_ROOM&&TM_ROOM.why)return TM_ROOM.why(e);
+  return (e&&e.message&&!/^(internal|INTERNAL)$/.test(e.message))?(/permission|insufficient/i.test(e.message)?'지금은 보낼 수 없어요 (질문이 마감됐거나 방이 끝났어요)':e.message):'연결이 끊겼어요. 다시 눌러 주세요'};
+/* 답 저장: 연결이 멈춰 있으면 8초 뒤 다시 붙여서 보냄(room.js write). room.js가 없으면 그냥 저장 */
+const put=(ref,data)=>window.TM_ROOM&&TM_ROOM.write?TM_ROOM.write({F,db},ref,data):F.setDoc(ref,data);
 
 /* ================= 학생 ================= */
 const ST={pin:(P.get('r')||'').replace(/\D/g,'').slice(0,4),nick:lsGet('live-nick',''),room:null,mine:{},note:'',joined:false,unsub:null,draft:''};
@@ -161,11 +168,11 @@ function stuRender(){
   }else if(q.type==='map'){
     const L=mapParse(mine), b=ST.br!=null&&ST.br<q.opts.length?ST.br:null;
     h+='<p class="soft">① 가지를 고르고 ② 떠오르는 단어를 써서 보내요. 여러 개 보낼 수 있어요.</p><div class="br">'+q.opts.map((o,i)=>'<button data-br="'+i+'" style="--c:'+MC[i%8]+'" aria-pressed="'+(b===i)+'"'+(q.open?'':' disabled')+'><span style="color:'+MC[i%8]+'">●</span> '+esc(o)+'</button>').join('')+'</div>'+
-      '<div class="f"><input id="txt" maxlength="12" placeholder="'+(b==null?'먼저 위에서 가지를 골라요':esc(q.opts[b])+' → 단어 하나')+'" value="'+esc(ST.draft)+'"'+(q.open&&b!=null?'':' disabled')+'></div><button class="btn pri" data-a="mapAdd"'+(q.open&&b!=null?'':' disabled')+'>붙이기</button>';
+      '<div class="f"><input id="txt" maxlength="12" placeholder="'+(b==null?'먼저 위에서 가지를 골라요':esc(q.opts[b])+' → 단어 하나')+'" value="'+esc(ST.draft)+'"'+(q.open&&b!=null?'':' disabled')+'></div><button class="btn pri" data-a="mapAdd"'+(q.open&&b!=null&&!ST.busy?'':' disabled')+'>'+(ST.busy?'보내는 중…':'붙이기')+'</button>';
     if(L.length)h+='<div class="mine">'+L.map(([i,w],k)=>'<span><b style="color:'+MC[i%8]+'">'+esc(q.opts[i]||'')+'</b> '+esc(w)+(q.open?'<button data-rm="'+k+'" title="빼기">✕</button>':'')+'</span>').join('')+'</div>';
   }else{
     const ph=q.type==='word'?'단어로 짧게 (쉼표로 3개까지)':'한 줄로 (익명이에요)';
-    h+='<div class="f"><input id="txt" maxlength="'+(q.type==='word'?40:80)+'" placeholder="'+ph+'" value="'+esc(ST.draft)+'"'+(q.open?'':' disabled')+'></div><button class="btn pri" data-a="send"'+(q.open?'':' disabled')+'>'+(mine?'고쳐 보내기':'보내기')+'</button>';
+    h+='<div class="f"><input id="txt" maxlength="'+(q.type==='word'?40:80)+'" placeholder="'+ph+'" value="'+esc(ST.draft)+'"'+(q.open?'':' disabled')+'></div><button class="btn pri" data-a="send"'+(q.open&&!ST.busy?'':' disabled')+'>'+(ST.busy?'보내는 중…':mine?'고쳐 보내기':'보내기')+'</button>';
     if(mine)h+='<p class="note ok">보냈어요: '+esc(mine)+'</p>';
   }
   if(!q.open&&!q.reveal)h+='<p class="note">마감됐어요. 선생님 화면을 봐 주세요.</p>';
@@ -225,22 +232,25 @@ function mapAdd(){
   ST.draft='';send(v);
 }
 async function send(v){
-  const q=ST.room&&ST.room.q;if(!q||!q.open)return;
-  ST.note='';
+  const q=ST.room&&ST.room.q;if(!q||!q.open||ST.busy)return;
+  ST.note='';ST.busy=true;stuKeep(); // 여러 번 눌러 저장이 겹치지 않게 + 보내는 중인 게 보이게
+  try{await send2(q,v)}finally{ST.busy=false}
+  stuKeep();
+}
+async function send2(q,v){
   try{
-    await F.setDoc(F.doc(db,'rooms',ST.pin,'ans',q.id+'_'+me),{q:q.id,v,nick:ST.nick||'익명',t:F.serverTimestamp()});
+    await put(F.doc(db,'rooms',ST.pin,'ans',q.id+'_'+me),{q:q.id,v,nick:(ST.nick||'익명').slice(0,12),t:F.serverTimestamp()});
     ST.mine[q.id]=v;lsSet('live-mine-'+ST.pin,ST.mine);
   }catch(e){
     const nw=await resync(true);
-    if(nw){ST.note='선생님이 새 질문을 띄웠어요. 아래 칸에 다시 써서 보내 주세요';return stuRender()}
+    if(nw){ST.note='선생님이 새 질문을 띄웠어요. 아래 칸에 다시 써서 보내 주세요';return}
     const c=ST.room&&ST.room.q;
     if(c&&c.id===q.id&&c.open){ // 같은 질문이 아직 열려 있음 = 잠깐 끊긴 것 → 한 번 더 보내 봄
-      try{await F.setDoc(F.doc(db,'rooms',ST.pin,'ans',q.id+'_'+me),{q:q.id,v,nick:ST.nick||'익명',t:F.serverTimestamp()});
-        ST.mine[q.id]=v;lsSet('live-mine-'+ST.pin,ST.mine);return stuRender()}catch(e2){e=e2}
+      try{await put(F.doc(db,'rooms',ST.pin,'ans',q.id+'_'+me),{q:q.id,v,nick:(ST.nick||'익명').slice(0,12),t:F.serverTimestamp()});
+        ST.mine[q.id]=v;lsSet('live-mine-'+ST.pin,ST.mine);return}catch(e2){e=e2}
     }
     ST.note=msg(e);
   }
-  stuRender();
 }
 
 /* ================= 강사 ================= */
@@ -487,12 +497,19 @@ app.addEventListener('click',e=>{
   if(b.dataset.a==='send'){const t=(document.getElementById('txt').value||'').trim();if(t){ST.draft=t;send(t)}}
 });
 app.addEventListener('input',e=>{if(e.target.id==='txt')ST.draft=e.target.value});
-app.addEventListener('keydown',e=>{if(!HOST&&e.target.id==='txt'&&e.key==='Enter'){const q=ST.room&&ST.room.q;if(q&&q.type==='map')mapAdd();else{const t=e.target.value.trim();if(t){ST.draft=t;send(t)}}}});
-boot().then(()=>{
+app.addEventListener('keydown',e=>{if(!HOST&&e.target.id==='txt'&&e.key==='Enter'){
+  if(e.isComposing||e.keyCode===229)return; /* 한글 조합 중 Enter: 마지막 글자가 빠지거나 두 번 보내지는 문제 → 조합이 끝난 뒤 Enter만 보냄 */
+  const q=ST.room&&ST.room.q;if(q&&q.type==='map')mapAdd();else{const t=e.target.value.trim();if(t){ST.draft=t;send(t)}}}});
+let bootN=0;
+function start(){boot().then(()=>{
   if(HOST){if(H.pin)watchRoom();applySet();hostRender();myLoad().then(hostRender)}
   else{ // 수업 방에 들어와 있는 학생(강사가 화면을 넘겨줌)은 번호·이름 다시 안 넣고 바로 참여
     const rs=window.TM_ROOM&&TM_ROOM.get();
     if(rs&&(!ST.pin||ST.pin===rs.pin)){ST.pin=rs.pin;ST.nick=rs.nick;join()}else stuRender()}
-}).catch(e=>{app.innerHTML='<p class="note bad">연결이 안 돼요. 새로 고침해 주세요. ('+esc(e.message)+')</p>'});
+}).catch(e=>{ /* 접속 실패: 죽은 화면 대신 이유 + 다시 시도 버튼, 처음 두 번은 5초 뒤 저절로 다시 */
+  bootN++;app.innerHTML='<div class="card"><p class="note bad">'+esc(msg(e))+'</p><button class="btn pri" id="reboot">다시 연결하기</button></div>';
+  document.getElementById('reboot').onclick=()=>{app.innerHTML='<p class="soft">연결하는 중…</p>';start()};
+  if(bootN<3)setTimeout(()=>{if(document.getElementById('reboot'))start()},5000)})}
+start();
 </script>
 </body></html>
