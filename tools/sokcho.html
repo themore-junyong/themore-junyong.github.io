@@ -68,6 +68,15 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
 .hes details{border:1px solid var(--line);border-radius:4px;padding:8px 12px;background:var(--field)}
 .hes summary{font-weight:700;cursor:pointer}
 @media (prefers-color-scheme: dark){.ex{background:#2e2914;border-color:#5a4c1c}.ex b.t{color:#ffd164}}
+.chk .q{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk .q:last-child{border-bottom:0}
+.chk .q span{font-weight:700}
+.chk .chips button{flex:1 1 0;min-width:0;border-radius:4px;padding:8px 4px;font-size:.9rem;text-align:center}
+.res{display:flex;flex-direction:column;gap:8px}
+.res .r{display:grid;grid-template-columns:8em 1fr 2.5em;gap:8px;align-items:center;font-weight:700}
+.res i{display:block;height:14px;border-radius:2px;background:var(--blue)}
+.res i.low{background:#e0913a}
+.lvl{font-size:1.2rem;font-weight:900}
 .help{font-size:.95rem;border:1px dashed var(--line);border-radius:4px;padding:12px 14px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
 .bar button{flex:1 1 0;max-width:340px;border:0;border-radius:4px;padding:12px;font-weight:900;font-size:1.05rem;background:var(--blue-soft);color:var(--ink)}
@@ -84,7 +93,7 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
 @media print{nav,.bar,.saved,.stat,#acts{display:none!important} section{display:flex!important;break-before:page} .card{break-inside:avoid}}
 </style></head><body>
 <nav id="nav">
-  <a href="#t0">시작</a><a href="#t1">1교시</a><a href="#t2">2교시</a><a href="#t3">3교시</a><a href="#t4">4교시</a><a href="#t5">끝·모아 보기</a>
+  <a href="#t0">시작</a><a href="#t1">1교시</a><a href="#t2">2교시</a><a href="#t3">3교시</a><a href="#t4">4교시</a><a href="#t5">끝·모아 보기</a><a href="#t6">예비·알리기</a>
 </nav>
 <main class="wrap">
 
@@ -278,6 +287,16 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
     <h3>② 나를 지치게 하는 것</h3>
     <div class="chips" data-many="tired"><button>돈</button><button>몸·건강</button><button>사람</button><button>일</button><button>가족 걱정</button><button>잠</button><button>앞날</button><button>기타</button></div>
   </div>
+  <div class="card chk">
+    <h3>마음 근력 점검 · 5분</h3>
+    <p class="soft">맞고 틀린 답이 없습니다. 떠오르는 대로 누르세요. 결과는 이 폰에만 남습니다.</p>
+    <b>1부 · 스트레스 온도 <span class="soft">(최근 한 달 동안 얼마나 자주?)</span></b>
+    <div id="chkS"></div>
+    <b>2부 · 다시 일어서는 힘 <span class="soft">(요즘 나는?)</span></b>
+    <div id="chkR"></div>
+    <div class="res" id="chkRes"></div>
+    <p class="soft">스트레스 문항은 코헨의 '지각된 스트레스' 개념, 다시 일어서는 힘은 회복탄력성 연구(자기조절·관계·긍정 세 가지 힘)를 바탕으로 강의용으로 새로 쓴 문항입니다. 진단이 아니라 나를 돌아보는 점검입니다.</p>
+  </div>
   <div class="card">
     <h3>③ "잠깐, 진짜야?" 생각 다시 쓰기</h3>
     <p class="soft">요즘 머릿속에서 크게 키운 일 하나. 흐린 글씨는 예시입니다.</p>
@@ -309,6 +328,60 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
     <div class="big" id="o8"></div>
   </div>
   <p class="help">힘든 마음이 오래가면 혼자 버티지 마세요. 자활센터 담당 선생님께 먼저 말씀하셔도 되고, 24시간 자살예방상담전화 <a href="tel:109">109</a>, 정신건강위기상담 <a href="tel:15770199">1577-0199</a>에서 이야기를 들어 줍니다.</p>
+</section>
+
+<!-- 예비 · 유레카 한 사람 (마케팅) -->
+<section id="t6">
+  <h2>예비 · 유레카 한 사람</h2>
+  <div class="core">마케팅은 여러 사람에게 알리는 것이 아니라, 우리를 찾으면 <b>"유레카!"를 외칠 한 사람</b>을 찾는 것입니다. 그리고 <b>입소문의 법칙</b>: 사람은 유용한 정보를 알게 되면 자랑하고 싶어 합니다. 그 한 사람이 열 사람을 데려옵니다.</div>
+  <div class="card">
+    <h3>① 우리의 '유레카 한 사람'</h3>
+    <div class="ex" data-ex="1"></div>
+    <label>누가? (한 사람으로)<input type="text" data-k="e1" placeholder="공사 현장 소장님"></label>
+    <label>언제, 무엇 때문에 골치?<input type="text" data-k="e2" placeholder="점심 12시에 30명 밥 챙기기"></label>
+    <label>우리를 만나면 왜 "유레카!"?<input type="text" data-k="e3" placeholder="12시 정각에 30개가 현장까지 옴"></label>
+    <label>그 사람을 어디 가면 만나나?<input type="text" data-k="e4" placeholder="속초 ○○동 공사 현장 사무실"></label>
+  </div>
+  <div class="card">
+    <h3>② 입소문 나게 하기</h3>
+    <div class="tip"><span>사람은 <b>쓸모 있는 정보</b>와 <b>자랑할 거리</b>를 나눕니다 (조나 버거 『컨테이저스』). 손님이 옮기기 쉬운 한 줄과 자랑할 이야기를 드리세요.</span></div>
+    <label>말하기 쉬운 한 줄<input type="text" data-k="e5" placeholder="12시 정각에 오는 도시락"></label>
+    <label>자랑할 이야기 (누가, 어떻게 만드나 · 작은 덤)<input type="text" data-k="e6" placeholder="속초 어머니들이 아침 6시에 지은 밥, 국 한 컵 덤"></label>
+  </div>
+  <div class="card">
+    <h3>③ 광고비의 함정 · 우리 그릇 재기</h3>
+    <div class="tip"><span>광고는 <b>우리 그릇만큼 빨리 채워 줄 뿐</b>, 그릇보다 많이 담아 주지 않습니다. 100명 그릇에 120명을 모으면 20명은 빠져나갑니다. 늦고 틀린 주문은 나쁜 소문이 됩니다. 성장은 <b>그릇을 키우는 것</b>입니다.</span></div>
+    <label>우리가 하루(한 주)에 해낼 수 있는 최대<input type="text" inputmode="numeric" data-k="g1" placeholder="도시락 하루 50개"></label>
+    <label>지금 실제로 하는 양<input type="text" inputmode="numeric" data-k="g2" placeholder="하루 30개"></label>
+    <div class="out" id="o13"></div>
+    <label>그릇을 키우려면? (사람 · 시간 · 장비 · 서비스 하나 더)<input type="text" data-k="g3" placeholder="오후 반 2명 더, 국 서비스 추가"></label>
+  </div>
+  <div class="card">
+    <h3>④ 우리 사업단 인터넷 진열대</h3>
+    <label>검색 이름 (손님이 칠 말로)<input type="text" data-k="e7" placeholder="속초 회사 도시락"></label>
+    <b>사진은 무엇을 찍을까?</b>
+    <div class="chips" data-many="e8"><button>만드는 손</button><button>완성품 하나 크게</button><button>손님이 받는 장면</button><button>전·후 비교</button><button>들고 있는 손</button></div>
+    <p class="soft">밝은 창가 낮 빛에서 · 하나만 크게 · 손이 보이게</p>
+    <label>누가 만드나<input type="text" data-k="e9" placeholder="속초지역자활센터 미쁜한끼 어머니들이"></label>
+    <label>손님에게 뭐가 좋은가<input type="text" data-k="e10" placeholder="12시 정각에 따뜻하게 도착합니다"></label>
+    <label>가격 · 주문 방법<input type="text" data-k="e11" placeholder="한 개 ○천 원 · 10개부터 · 카톡이나 전화로"></label>
+    <b>우리 알리기 첫 계단</b>
+    <div class="chips" data-one="e12"><button>카톡 프로필</button><button>단톡방·밴드</button><button>당근 동네 가게</button><button>지도에 가게 등록</button><button>인스타·짧은 영상</button><button>인터넷 판매(센터와)</button></div>
+  </div>
+  <div class="card">
+    <h3>자동 완성 · 그대로 복사해서 쓰세요</h3>
+    <b>유레카 한 사람에게 보낼 첫 카톡</b>
+    <div class="out" id="o10"></div><button class="mini" data-copy="o10">📋 복사</button>
+    <b>카톡 · 밴드 · 당근에 올릴 글</b>
+    <div class="out" id="o11"></div><button class="mini" data-copy="o11">📋 복사</button>
+    <b>리뷰 · 소개 부탁 한마디</b>
+    <div class="out" id="o12"></div>
+  </div>
+  <div class="card">
+    <h3>계속 팔려면 꼭 알아 둘 것</h3>
+    <div class="tip"><span>· 인터넷으로 계속 팔면 사업자등록 + 통신판매업 신고</span><span>· 먹는 것은 식품 허가와 표시부터 확인</span><span>· 손님 연락처는 단톡방에 함부로 올리지 않기</span><span>· 대가(돈·할인)를 주고 받은 후기는 그 사실을 밝혀야 합니다(공정위 지침)</span><span>· 어디서 무엇부터? 센터 선생님께 먼저</span></div>
+  </div>
+  <p class="motto">많이 알리기보다 유레카 한 사람을 찾고, 그릇만큼 채우고, 그릇을 키웁니다</p>
 </section>
 
 <!-- 끝 -->
@@ -367,6 +440,32 @@ var bg=['전화로 주문 받기','이불 수 세기','차로 가지러 가기',
 bg.forEach(function(t,k){bh+='<div><span>'+t+'</span><input type="text" maxlength="2" data-k="b'+k+'" aria-label="'+t+' 해 본 분 성"></div>'});
 $('bingo').innerHTML=bh;
 
+// 마음 근력 점검 (취업연구소 스트레스 지수·회복탄력성 검사 문항을 어른용으로 줄임)
+var SQ=[['예상하지 못한 일 때문에 당황한 적이 많았다'],['중요한 일을 내 마음대로 할 수 없다고 느꼈다'],['긴장되고 초조했다'],['내 문제를 잘 해결할 수 있다고 느꼈다',1],['일이 내 뜻대로 돼 간다고 느꼈다',1],['해야 할 일이 너무 많아 감당이 안 됐다'],['짜증 나는 일을 잘 넘겼다',1],['화가 나는 일이 자주 있었다'],['상황을 내가 잘 다루고 있다고 느꼈다',1],['어려운 일이 쌓여 이겨 낼 수 없을 것 같았다']];
+var SS=['전혀 없음','가끔','자주','매우 자주'];
+var RQ=[['화가 나도 금방 마음을 가라앉힐 수 있다','self'],['감정이 격해지면 말이나 행동을 후회할 때가 많다','self',1],['나를 다독이는 나만의 방법이 있다','self'],
+ ['힘들 때 이야기할 수 있는 사람이 있다','rel'],['도움이 필요하면 부탁할 수 있다','rel'],['힘들 때 혼자 끙끙 앓는 편이다','rel',1],
+ ['어려운 일이 생겨도 결국 잘 될 거라고 믿는다','pos'],['일이 틀어지면 "나는 원래 안 돼"라는 생각이 든다','pos',1],['하루를 돌아보면 감사한 일이 떠오른다','pos']];
+var RS=['전혀 아님','아닌 편','그런 편','매우 그럼'];
+var RD={self:['🎛️ 마음 다스리는 힘','화·불안을 알아차리고 진정시키는 힘','오늘 배운 <b>한숨 호흡</b>(코로 두 번, 입으로 길게 × 5)을 하루 한 번. 화가 나면 대답 전에 숨부터.'],
+ rel:['🫂 사람과 잇는 힘','힘들 때 기대고 도움을 청하는 힘','<b>내 편 한 사람</b>에게 이번 주 안부 한 통. 그리고 옆 사람에게 "고맙습니다" 한마디.'],
+ pos:['☀️ 희망을 보는 힘','안 좋은 일도 작게 보고 다시 해 보는 힘','일이 틀어지면 <b>세 질문</b>: 이번 한 번일까? 이 일 하나일까? 다른 이유는 없나? 자기 전 감사한 일 3개.']};
+$('chkS').innerHTML=SQ.map(function(q,i){return '<div class="q"><span>'+(i+1)+'. '+q[0]+'</span><div class="chips" data-one="ms'+i+'">'+SS.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div></div>'}).join('');
+$('chkR').innerHTML=RQ.map(function(q,i){return '<div class="q"><span>'+(i+1)+'. '+q[0]+'</span><div class="chips" data-one="mr'+i+'">'+RS.map(function(x){return '<button>'+x+'</button>'}).join('')+'</div></div>'}).join('');
+function chk(){
+  var sn=0,ss=0;SQ.forEach(function(q,i){var x=SS.indexOf(S['ms'+i]);if(x<0)return;sn++;ss+=q[1]?3-x:x});
+  var R={self:[0,0],rel:[0,0],pos:[0,0]};RQ.forEach(function(q,i){var x=RS.indexOf(S['mr'+i]);if(x<0)return;R[q[1]][0]++;R[q[1]][1]+=q[2]?3-x:x});
+  var h='';
+  if(sn){var sp=Math.round(ss/(sn*3)*100),lv=sp>=70?['🌡️ 높음','요즘 감당하기 버거운 일이 많았습니다. 혼자 버티지 마세요. 담당 선생님이나 아래 109·1577-0199에 이야기해 보세요. 2주 넘게 계속되면 꼭 상담을 받아 보세요.']:sp>=50?['🌤️ 조금 높음','스트레스가 쌓이는 중입니다. 오늘 배우는 한숨 호흡과 세 질문을 바로 써 보세요.']:sp>=30?['⛅ 보통','누구나 겪는 만큼입니다. 지금 버티는 방법이 잘 통하고 있습니다.']:['☀️ 낮음','마음이 꽤 편안한 때입니다. 이 힘을 옆 사람에게 나눠 주세요.'];
+    h+='<b>스트레스 온도</b><div class="lvl">'+lv[0]+' · '+sp+'점'+(sn<SQ.length?' <span class="soft">('+sn+'/'+SQ.length+' 답함)</span>':'')+'</div><p>'+lv[1]+'</p>'}
+  var keys=Object.keys(R).filter(function(k){return R[k][0]});
+  if(keys.length){var pc={};keys.forEach(function(k){pc[k]=Math.round(R[k][1]/(R[k][0]*3)*100)});var low=keys.reduce(function(a,b){return pc[b]<pc[a]?b:a});
+    h+='<b>다시 일어서는 힘</b>'+keys.map(function(k){return '<div class="r"><span>'+RD[k][0].replace(/^\S+\s/,'')+'</span><span><i class="'+(k===low&&keys.length>1?'low':'')+'" style="width:'+Math.max(4,pc[k])+'%"></i></span><span>'+pc[k]+'</span></div>'}).join('')+
+     (keys.length>1?'<div class="tip"><b>이번에 키울 힘: '+RD[low][0]+'</b><span>'+RD[low][1]+'</span><span>'+RD[low][2]+'</span></div>':'')}
+  $('chkRes').innerHTML=h;
+}
+
+
 // 글칸
 document.querySelectorAll('[data-k]').forEach(function(el){var k=el.dataset.k;if(S[k]!=null)el.value=S[k];el.addEventListener('input',function(){S[k]=el.value;save(k)})});
 // 하나 고르기 / 여러 개 고르기
@@ -379,7 +478,7 @@ document.querySelectorAll('[data-one],[data-many]').forEach(function(box){
   paint()});
 
 // 탭
-var tabs=['t0','t1','t2','t3','t4','t5'];
+var tabs=['t0','t1','t2','t3','t4','t5','t6'];
 function cur(){var h=location.hash.slice(1);return tabs.indexOf(h)>=0?h:'t0'}
 function show(){var c=cur();tabs.forEach(function(t){$(t).classList.toggle('on',t===c)});
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});
@@ -396,6 +495,7 @@ function summary(noMind){
     if(noMind&&sec.id==='t4')return;
     var lines=[],h=sec.querySelector('h2,h1');
     sec.querySelectorAll('[data-k],[data-one],[data-many]').forEach(function(el){
+      if(el.closest('.chk'))return;
       var k=el.dataset.k||el.dataset.one||el.dataset.many,v=S[k];if(Array.isArray(v))v=v.join(', ');if(!v)return;
       var lab=el.closest('label'),name=el.getAttribute('aria-label')?el.getAttribute('aria-label'):lab?lab.firstChild.textContent.trim():(el.closest('.card')||sec).querySelector('h3,b').textContent.trim();
       lines.push('· '+name+': '+v)});
@@ -425,6 +525,7 @@ function team(){return S.team==='기타'?(S.teamEtc||''):(S.team||'')}
 function v(k){return (S[k]||'').trim()}
 function or(k,d){return v(k)||d}
 function live(){
+  chk();
   var t=team(),e=EX[S.team];
   document.querySelectorAll('[data-ex]').forEach(function(box){var n=box.dataset.ex;
     if(!e){box.innerHTML='<b class="t">우리 사업단 예시</b><span>시작 탭에서 사업단을 고르면 우리 사업단 예시가 여기에 뜹니다.</span>';return}
@@ -461,6 +562,18 @@ function live(){
   $('o7').textContent=tp==null?'':tp<=3?'요즘 많이 힘드시군요. 혼자 버티지 마세요. 오늘 쉬는 시간에 담당 선생님께 한마디만 해 주셔도 됩니다. 아래 109, 1577-0199도 24시간 들어 줍니다.':tp<=6?'버티고 계시네요. 오늘 배우는 세 질문과 한숨 호흡이 그 버팀을 조금 가볍게 해 줄 겁니다.':'좋은 때입니다. 이 힘을 옆 사람에게 나눠 줄 차례입니다. 오늘 "고맙습니다" 한마디 해 보세요.';
   // 약속 카드
   $('o8').textContent=(v('p1')||v('p2'))?'나는\n'+or('p1','언제')+',\n'+or('p2','이렇게 하겠습니다'):'';
+  // 예비 · 광고비의 함정
+  var n1=parseInt((v('g1').match(/\d+/)||[])[0],10),n2=parseInt((v('g2').match(/\d+/)||[])[0],10);
+  $('o13').textContent=(n1&&!isNaN(n2))?(n2>=n1?'그릇이 꽉 찼습니다. 지금은 광고보다 그릇 키우기가 먼저입니다. 더 받으면 늦고 틀린 주문이 나쁜 소문이 됩니다.':'남은 그릇 = '+(n1-n2)+' (최대 '+n1+' − 지금 '+n2+')\n알리기와 광고는 딱 이만큼을 채우는 데까지. 그 위로는 그릇부터 키웁니다.'):'';
+  // 예비 · 유레카 한 사람
+  var tm=t||'○○';
+  $('o10').textContent=(v('e1')||v('e3'))?'안녕하세요, '+or('e1','사장님')+'. 속초지역자활센터 '+tm+' 사업단 ○○○입니다.\n'+
+   (v('e2')?'혹시 '+v('e2')+' 때문에 번거로우시지 않으세요?\n':'')+(v('e3')?'저희가 '+v('e3')+' 해 드릴 수 있습니다.\n':'')+
+   (v('e6')?v('e6')+'.\n':'')+'처음엔 작게 한 번 맡겨 보시고 정하셔도 됩니다. 편하실 때 답 주세요. 감사합니다.':'';
+  var head=v('e5')||v('e7');
+  $('o11').textContent=(head||v('e9')||v('e10'))?(head?'['+head+']\n':'')+(v('e9')?v('e9')+' 직접 만듭니다.\n':'')+(v('e10')?v('e10')+'\n':'')+(v('e6')?v('e6')+'\n':'')+(v('e11')?v('e11')+'\n':'')+
+   '#속초'+(t?' #'+t.replace(/\s/g,''):'')+(v('e7')?' #'+v('e7').replace(/\s/g,''):''):'';
+  $('o12').textContent='"'+(v('e5')?v('e5')+', ':'')+'괜찮으셨으면 사진 한 장, 한 줄 남겨 주시면 저희에게 큰 힘이 됩니다. 필요한 분 계시면 이 명함 하나 전해 주세요."';
   // 세 문장
   var three=[];if(v('buy'))three.push('① 손님은 '+jo2(v('buy'),'을','를')+' 삽니다.');var go=v('v1')||(bi?v('n'+bi+'a'):'');if(go)three.push('② 나는 '+go+'부터 찾아갑니다'+(v('v2')?' ('+v('v2')+')':'')+'.');
   if(v('p1')||v('p2'))three.push('③ '+or('p1','언제')+', '+or('p2','이렇게 하겠습니다'));
