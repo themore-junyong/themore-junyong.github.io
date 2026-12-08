@@ -1,6 +1,35 @@
 {
- "updated": "2026-12-07T15:15:30.945997+00:00",
+ "updated": "2026-12-08T04:25:46.448700+00:00",
  "posts": [
+  {
+   "kind": "봉사",
+   "src": "tistory",
+   "title": "보육원 아이들과 피자 만들기 | 라온아띠 5월 봉사활동 후기",
+   "link": "https://changenavigator.tistory.com/entry/%EB%B3%B4%EC%9C%A1%EC%9B%90-%EC%95%84%EC%9D%B4%EB%93%A4%EA%B3%BC-%ED%94%BC%EC%9E%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EB%9D%BC%EC%98%A8%EC%95%84%EB%9D%A0-5%EC%9B%94-%EB%B4%89%EC%82%AC%ED%99%9C%EB%8F%99-%ED%9B%84%EA%B8%B0",
+   "date": "2026-12-08T00:56:37+00:00",
+   "summary": "5월 넷째 주 토요일, 라온아띠 아이들을 다시 만났습니다. 4월 일정이 취소되면서 두 달 만의 만남이었습니다. 이번 달 활동은 피자 만들기였습니다. 반죽은 생각보…",
+   "image": "https://blog.kakaocdn.net/dn/0aTLl/dJMcah07OcN/mTkPkMWzjlKvNGkJiVb5l1/img.jpg",
+   "cat": "봉사활동"
+  },
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "혼자가 편하신가요? | 창세기 2:18-25 #shorts",
+   "link": "https://www.youtube.com/watch?v=bETCutNK1zM",
+   "date": "2026-12-07T23:16:20+00:00",
+   "summary": "혼밥, 혼술, 나 혼자 산다. 혼자가 편하다는 말이 멋있게 들리는 시대입니다. 그런데 창세기 2장, 죄가 들어오기 전 가장 완벽했던 에덴에서 하나님이 처음으로 \"…",
+   "image": "https://i.ytimg.com/vi/bETCutNK1zM/hqdefault.jpg"
+  },
+  {
+   "kind": "강의",
+   "src": "naver",
+   "title": "고등학교 자기주도학습 특강 | 게임으로 찾은 '내 두뇌 사양'과 할 일 분류 스피드전 (분당 고등학교 강의)",
+   "link": "https://blog.naver.com/fiveluck_/224508082095?fromRss=true&trackingCode=rss",
+   "date": "2026-12-07T22:50:55+00:00",
+   "summary": "누가 시켜서 하는 사람에서, 스스로 움직이는 사람으로. 이날 수업의 부제였어요. 안녕하세요, 강사 김준용입니다. 10월 14일, 분당의 한 고등학교 학생들과 '나…",
+   "image": "https://blogthumb.pstatic.net/MjAyNjEyMDhfMTQg/MDAxNzk2NjgzODI3NTI5.O6ptVoC7w_9QFtCVjdKlWHJTFGZq80N6zrJMZMMy9AYg.shsK1khdQ8vsAFSKtWDFy9iqMqqow5a3xEiv0vUno98g.PNG/image.png?type=s3",
+   "cat": "강의 후기"
+  },
   {
    "kind": "강사 활동",
    "src": "tistory",
