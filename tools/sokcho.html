@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 사업단 새 손님 노트</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="font.css">
+<script src="room.js?v=235"></script><style>
+/* 속초지역자활센터 2026-12-09 「우리 사업단 새 손님 노트」 폰 활동지 (종이 활동지 인쇄가 안 될 때)
+   위 = 교시 탭(#t0~#t5), 가운데 = 그 교시 칸, 아래 = 이전/다음. 쓴 내용은 이 폰(localStorage sokcho1209-v1)에만.
+   QR로 바로 열면 방 없이 혼자 씀. 수업 방에 들어와 있으면(창업 재도전 클리닉과 같은 방식) 강사가 누르는 탭을 따라가고,
+   오늘의 질문(1시·5시)과 사업단만 조용히 강사에게 감 → 강사 미리보기(?teach=1)에 1시·5시 비교 통계.
+   '선생님께 보내기'는 1~3교시만 보냄. 4교시 마음 칸은 절대 보내지 않음. */
+:root{
+  --bg:#f6f6f6; --ink:#333; --soft:#6f7480; --card:#fff; --line:#e2e3e8; --field:#fbfbfc;
+  --blue:#4e6bf1; --blue-ink:#fff; --blue-soft:#e9edfe; --yel:#ffd164; --ok:#2e8b4c;
+  --f:"SCDream","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#16181d; --ink:#eceef2; --soft:#a3a8b5; --card:#1f2229; --line:#323642; --field:#1a1d23;
+  --blue:#7c93ff; --blue-ink:#10121a; --blue-soft:#262d4a; --ok:#5cc47c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:12px 16px 120px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.5rem;font-weight:900;margin:0;line-height:1.3}
+h2{font-size:1.35rem;font-weight:900;margin:0;line-height:1.3}
+h3{font-size:1.08rem;font-weight:700;margin:0}
+p{margin:0}
+.soft{color:var(--soft);font-size:.92rem}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 16px;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:0 0 auto;padding:8px 14px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:1rem}
+nav a.on{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+section{display:none;flex-direction:column;gap:14px}
+section.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.core{background:var(--blue-soft);border-radius:4px;padding:14px 16px;font-size:1rem}
+.core b{color:var(--blue)}
+.motto{text-align:center;font-weight:900;padding:12px;border-top:2px solid var(--yel);border-bottom:2px solid var(--yel)}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:1rem}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:10px 12px;font-weight:400;font-size:1.05rem}
+textarea{min-height:84px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:8px 14px;font-size:1rem}
+.chips button.on{background:var(--blue);color:var(--blue-ink);border-color:var(--blue);font-weight:700}
+.temp button{min-width:44px;padding:8px 0;border-radius:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.sent input{flex:1 1 140px;width:auto}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bingo div{border:1px solid var(--line);border-radius:4px;padding:8px 6px;text-align:center;font-size:.92rem;line-height:1.35;display:flex;flex-direction:column;gap:6px;justify-content:space-between;background:var(--field)}
+.bingo input{text-align:center;padding:6px;font-size:1.1rem}
+.private{background:#fff6dc;color:#5a4300;border-radius:4px;padding:10px 14px;font-weight:700}
+@media (prefers-color-scheme: dark){.private{background:#3a3115;color:#ffe3a1}}
+.help{font-size:.95rem;border:1px dashed var(--line);border-radius:4px;padding:12px 14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
+.bar button{flex:1 1 0;max-width:340px;border:0;border-radius:4px;padding:12px;font-weight:900;font-size:1.05rem;background:var(--blue-soft);color:var(--ink)}
+.bar button.next{background:var(--blue);color:var(--blue-ink)}
+.saved{position:fixed;right:12px;bottom:76px;background:var(--ok);color:#fff;border-radius:4px;padding:4px 10px;font-size:.85rem;opacity:0;transition:opacity .3s}
+.saved.show{opacity:1}
+#sum{white-space:pre-wrap;font-size:1rem;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:12px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:10px 14px;font-weight:700}
+.stat{background:#2e2e2e;color:#fff;border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:1rem}
+.stat .r{display:grid;grid-template-columns:7.5em 1fr 3.5em;gap:8px;align-items:center}
+.stat i{display:block;height:14px;background:#7c93ff;border-radius:2px}
+.stat i.b{background:#ffd164}
+.stat[hidden]{display:none}
+@media print{nav,.bar,.saved,.stat,#acts{display:none!important} section{display:flex!important;break-before:page} .card{break-inside:avoid}}
+</style></head><body>
+<nav id="nav">
+  <a href="#t0">시작</a><a href="#t1">1교시</a><a href="#t2">2교시</a><a href="#t3">3교시</a><a href="#t4">4교시</a><a href="#t5">끝·모아 보기</a>
+</nav>
+<main class="wrap">
+
+<!-- 시작 -->
+<section id="t0">
+  <div>
+    <p class="soft">속초지역자활센터 · 신시장 발굴 일자리창출 · 2026. 12. 9.(수) · 강사 김준용</p>
+    <h1>우리 사업단 새 손님 노트</h1>
+  </div>
+  <div class="stat" id="st0" hidden></div>
+  <div class="core">종이 활동지 대신 폰으로 씁니다. 쓴 내용은 <b>이 폰에만 저장</b>되고 어디로도 보내지지 않습니다. 화면을 닫았다 열어도 그대로 남아 있습니다.</div>
+  <div class="card">
+    <h3>오늘의 질문 · 1시</h3>
+    <p>새 손님을 찾는다면, 제일 먼저 무엇을 하시겠어요?</p>
+    <div class="chips" data-one="q1"><button>① 새 상품</button><button>② 광고</button><button>③ 손님에게 묻기</button></div>
+  </div>
+  <div class="card">
+    <h3>우리 사업단</h3>
+    <div class="chips" data-one="team"><button>미쁜한끼</button><button>희망나르미</button><button>꼬소미</button><button>상생스토어</button><button>홍게를꼬시다</button><button>햇살태</button><button>희망공작소</button><button>클린리페어</button><button>리자인카페</button><button>햇살영농</button><button>햇살환경</button><button>햇살나눔</button><button>햇살세탁</button><button>기타</button></div>
+    <input type="text" data-k="teamEtc" placeholder="기타라면 여기에">
+  </div>
+</section>
+
+<!-- 1교시 -->
+<section id="t1">
+  <h2>1교시 · 손님 말 끝까지 듣기</h2>
+  <div class="core">장사가 안될 때 대부분은 새 메뉴부터 만듭니다. 하지만 안 팔리는 이유는 손님이 압니다. 손님은 물건이 아니라 <b>내 불편이 풀리는 것</b>을 삽니다. 편의점 주먹밥은 그대로인데 꽃게 국물 한 컵을 붙이자 하루 30~40개에서 80~90개로 늘었습니다.</div>
+  <div class="card">
+    <h3>① 손님 불편 인터뷰</h3>
+    <p class="soft">옆 분이 "돈 내고라도 맡기고 싶은 일"을 말하면 끝까지 묻기 · 3분씩 역할 바꾸기. 흐린 글씨는 예시(펜션 사장님)입니다.</p>
+    <b>손님 ①</b>
+    <label>맡기고 싶은 일<input type="text" data-k="i1a" aria-label="손님 ① 맡기고 싶은 일" placeholder="객실 이불 빨래"></label>
+    <label>언제 불편한가요?<input type="text" data-k="i1b" aria-label="손님 ① 언제 불편한가요?" placeholder="토요일 11시 퇴실 ~ 3시 입실 사이"></label>
+    <label>제일 힘든 점은?<input type="text" data-k="i1c" aria-label="손님 ① 제일 힘든 점은?" placeholder="4시간 안에 빨아서 말리기"></label>
+    <label>지금은 어떻게?<input type="text" data-k="i1d" aria-label="손님 ① 지금은 어떻게?" placeholder="사장님이 직접, 밤늦게까지"></label>
+    <label>얼마면 맡길까요?<input type="text" data-k="i1e" aria-label="손님 ① 얼마면 맡길까요?" placeholder="한 채에 ○천 원이면"></label>
+    <b>손님 ② (역할 바꿔서)</b>
+    <label>맡기고 싶은 일<input type="text" data-k="i2a" aria-label="손님 ② 맡기고 싶은 일"></label>
+    <label>언제 불편한가요?<input type="text" data-k="i2b" aria-label="손님 ② 언제 불편한가요?"></label>
+    <label>제일 힘든 점은?<input type="text" data-k="i2c" aria-label="손님 ② 제일 힘든 점은?"></label>
+    <label>지금은 어떻게?<input type="text" data-k="i2d" aria-label="손님 ② 지금은 어떻게?"></label>
+    <label>얼마면 맡길까요?<input type="text" data-k="i2e" aria-label="손님 ② 얼마면 맡길까요?"></label>
+    <div class="sent">그래서 이 손님은 <input type="text" data-k="buyNot" aria-label="이 손님이 사는 게 아닌 것" placeholder="세탁"> 가 아니라 <input type="text" data-k="buy" aria-label="이 손님이 사는 것" placeholder="4시간 안에 끝나는 것"> 를 삽니다.</div>
+    <p class="soft">예) 회사는 '밥'이 아니라 '아낀 30분'을 삽니다.</p>
+  </div>
+  <div class="card">
+    <h3>② 우리 사업단 손님에게 적용하기</h3>
+    <label>우리 손님이 요즘 가장 자주 하는 불평이나 부탁은?<textarea data-k="a1"></textarea></label>
+    <label>그 불편을 풀어 줄 '꽃게 국물 한 컵' 같은 작은 덤이나 바꿈은?<textarea data-k="a2"></textarea></label>
+  </div>
+  <p class="motto">손님 불편을 끝까지 들으면, 우리가 할 일이 보입니다</p>
+</section>
+
+<!-- 2교시 -->
+<section id="t2">
+  <h2>2교시 · 같은 일, 새 손님</h2>
+  <div class="core">일을 늘리는 길은 셋입니다. 하던 일·지금 손님, 새 일·새 손님, 그리고 <b>하던 일·새 손님</b>. 기술과 장비는 그대로 두고 손님만 새로 찾는 것이 가장 덜 위험합니다. 속초에는 작년 다른 지역 관광객 약 2,600만 명이 왔습니다. 새 손님은 이미 와 있습니다.</div>
+  <div class="card">
+    <h3>① 우리가 이미 가진 것</h3>
+    <label>우리가 잘하는 일<input type="text" data-k="h1"></label>
+    <label>가진 장비·차량·공간<input type="text" data-k="h2"></label>
+    <label>우리만의 강점<input type="text" data-k="h3" placeholder="동네 지리를 잘 앎 · 평일 낮 가능 · 손이 꼼꼼함"></label>
+  </div>
+  <div class="card">
+    <h3>② 새 손님 후보 분석</h3>
+    <p class="soft">후보 예: 회사·사무실 · 펜션·숙소 · 리조트·호텔 · 관광버스·여행사 · 행사 담당자 · 학교·기관 · 시장 상인 · 혼자 사는 어르신 · 맞벌이 가정</p>
+    <div id="cands"></div>
+  </div>
+  <div class="card">
+    <h3>③ 실제로 찾아가기 계획</h3>
+    <label>제일 먼저 찾아갈 곳<input type="text" data-k="v1"></label>
+    <label>누가 · 언제까지<input type="text" data-k="v2"></label>
+    <b>어떻게</b>
+    <div class="chips" data-one="v3"><button>전화</button><button>방문</button><button>문자</button></div>
+    <label>그 손님이 망설일 이유와 내 대답<textarea data-k="v4"></textarea></label>
+  </div>
+  <div class="card">
+    <h3>생각해 보기</h3>
+    <label>제주 리뷰 1만 개 식당처럼, 처음 오는 관광객이 우리를 찾게 하려면 무엇을 보여 줘야 할까요?<textarea data-k="v5"></textarea></label>
+  </div>
+  <p class="motto">하던 일에 새 손님을 찾으면 일이 늘어납니다</p>
+</section>
+
+<!-- 3교시 -->
+<section id="t3">
+  <h2>3교시 · 찾은 손님을 단골로, 일감을 일자리로</h2>
+  <div class="core">첫 주문 → 실수 없이 해내기 → 다시 주문(단골) → 꾸준한 일감 → 일자리. 새 손님을 놓치는 가장 흔한 이유는 실력이 아니라 <b>확인을 안 해서</b>입니다. 바로 "네!" 하기 전에 다섯 가지를 묻고, 우리 쪽을 본 뒤, 답할 시간을 약속합니다.</div>
+  <div id="orders"></div>
+  <div class="card">
+    <h3>② 약속 전에 우리 쪽 확인</h3>
+    <label>사람 · 그 시간에 일할 사람이 몇 명?<input type="text" data-k="c1"></label>
+    <label>재료 · 그때까지 구할 수 있나?<input type="text" data-k="c2"></label>
+    <label>작업 시간 · 만드는 데 몇 시간?<input type="text" data-k="c3"></label>
+    <label>전달 · 차와 운전할 사람이 있나?<input type="text" data-k="c4"></label>
+  </div>
+  <div class="card">
+    <h3>③ 돌발 "내일 아침까지 100개요!"</h3>
+    <label>바로 '네'도, 바로 '안 돼요'도 아닌 내 대답<textarea data-k="c5"></textarea></label>
+  </div>
+  <div class="card">
+    <h3>④ 일자리 빙고 · 펜션 이불 일감 한 곳</h3>
+    <p class="soft">앞·뒤·옆 분께 "해 보셨어요?" → 해 본 분 성 한 글자</p>
+    <div class="bingo" id="bingo"></div>
+  </div>
+  <div class="card">
+    <h3>⑤ 나의 일 지도</h3>
+    <label>해 본 일<input type="text" data-k="m1"></label>
+    <label>잘하는 일<input type="text" data-k="m2"></label>
+    <label>배우고 싶은 일<input type="text" data-k="m3"></label>
+    <label>우리 사업단에서 내가 맡을 수 있는 일<input type="text" data-k="m4"></label>
+  </div>
+  <div class="card">
+    <h3>생각해 보기</h3>
+    <label>우리 사업단에서 주문이나 일이 틀어졌던 적이 있다면, 다섯 가지 중 무엇이 빠졌을까요?<textarea data-k="c6"></textarea></label>
+  </div>
+  <p class="motto">찾은 손님을 단골로 만들어야, 일감이 일자리가 됩니다</p>
+</section>
+
+<!-- 4교시 -->
+<section id="t4">
+  <h2>4교시 · 다시 일어나는 법</h2>
+  <p class="private">이 쪽은 나만 봅니다. 발표하지 않아도 됩니다.</p>
+  <div class="core">사람을 무너뜨리는 습관은 두 가지입니다. <b>작은 일을 머릿속에서 크게 키우기</b>, 그리고 <b>힘들어도 혼자 버티기</b>. 거절을 '이번만, 이 손님만'으로 받은 사람이 더 오래 남았고, 힘든 환경에서도 건강한 어른이 된 아이들에게는 무조건 내 편 한 사람이 있었습니다.</div>
+  <div class="card">
+    <h3>① 요즘 내 마음 온도</h3>
+    <p class="soft">0 바닥 ~ 10 아주 좋음</p>
+    <div class="chips temp" data-one="temp"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>10</button></div>
+  </div>
+  <div class="card">
+    <h3>② 나를 지치게 하는 것</h3>
+    <div class="chips" data-many="tired"><button>돈</button><button>몸·건강</button><button>사람</button><button>일</button><button>가족 걱정</button><button>잠</button><button>앞날</button><button>기타</button></div>
+  </div>
+  <div class="card">
+    <h3>③ "잠깐, 진짜야?" 생각 다시 쓰기</h3>
+    <p class="soft">요즘 머릿속에서 크게 키운 일 하나. 흐린 글씨는 예시입니다.</p>
+    <label>있었던 일<input type="text" data-k="r1" placeholder="어렵게 받은 주문이 취소됨"></label>
+    <label>그때 든 생각<input type="text" data-k="r2" placeholder="역시 나는 안 돼, 이 일 그만둘까"></label>
+    <label>이번 한 번일까?<input type="text" data-k="r3" placeholder="지난달엔 주문 세 건 잘 끝냄"></label>
+    <label>이 일 하나일까?<input type="text" data-k="r4" placeholder="다른 손님은 그대로 있음"></label>
+    <label>다른 이유는 없나?<input type="text" data-k="r5" placeholder="손님 행사 날짜가 바뀜"></label>
+    <label>다시 쓴 생각<textarea data-k="r6" placeholder="이번엔 날짜가 안 맞았다. 다음엔 날짜부터 다시 확인하자"></textarea></label>
+  </div>
+  <div class="card">
+    <h3>④ 나를 다시 일으키는 것</h3>
+    <div class="chips" data-many="lift"><button>사람</button><button>잠·쉼</button><button>걷기</button><button>신앙</button><button>취미</button><button>음식</button><button>칭찬</button><button>호흡</button><button>기타</button></div>
+    <p class="soft">한숨 호흡: 코로 두 번 들이쉬고, 입으로 길게 내쉬기 × 5</p>
+  </div>
+  <div class="card">
+    <h3>⑤ 내 편</h3>
+    <label>내 편 한 사람 (첫 글자만)<input type="text" data-k="f1" maxlength="4"></label>
+    <label>이번 주 그 사람에게 할 한마디<input type="text" data-k="f2"></label>
+    <label>내가 내 편이 되어 줄 사람<input type="text" data-k="f3"></label>
+  </div>
+  <div class="card">
+    <h3>⑥ 내일의 약속</h3>
+    <p class="soft">'언제'를 정해 두면 훨씬 잘 지킵니다</p>
+    <div class="sent"><input type="text" data-k="p1" aria-label="약속 · 이럴 때" placeholder="주문이 취소될"> 할 때,</div>
+    <div class="sent"><input type="text" data-k="p2" aria-label="약속 · 이렇게 하겠습니다" placeholder="세 질문을 떠올리겠"> 하겠습니다.</div>
+    <p class="soft">예) 화가 날 때 → 한숨 호흡 세 번 · 힘들 때 → ○○에게 전화 한 통</p>
+  </div>
+  <p class="help">힘든 마음이 오래가면 혼자 버티지 마세요. 자활센터 담당 선생님께 먼저 말씀하셔도 되고, 24시간 자살예방상담전화 <a href="tel:109">109</a>, 정신건강위기상담 <a href="tel:15770199">1577-0199</a>에서 이야기를 들어 줍니다.</p>
+</section>
+
+<!-- 끝 -->
+<section id="t5">
+  <h2>끝 · 오늘의 질문 다시</h2>
+  <div class="card">
+    <h3>5시 · 새 손님을 찾는다면, 제일 먼저 무엇을 하시겠어요?</h3>
+    <div class="chips" data-one="q2"><button>① 새 상품</button><button>② 광고</button><button>③ 손님에게 묻기</button></div>
+  </div>
+  <div class="stat" id="st5" hidden></div>
+  <p class="motto">하던 일에 새 손님을 찾으면 일이 늘고, 나를 돌보면 그 일을 오래 할 수 있습니다</p>
+  <div class="card">
+    <h3>내가 쓴 것 모아 보기</h3>
+    <p class="soft">화면을 캡처해 두시거나, 복사해서 문자·카톡 '나에게 보내기'로 보관하세요.</p>
+    <div id="sum"></div>
+    <div class="chips" id="acts"><button class="btn" id="send" hidden>📨 선생님께 보내기 (1~3교시만)</button><button class="btn" id="copy">📋 복사하기</button><button class="btn" id="print">🖨 인쇄 · PDF</button><button class="btn" id="wipe">🗑 다 지우기</button></div>
+  </div>
+</section>
+
+</main>
+<div class="saved" id="saved">저장됨</div>
+<div class="bar"><button id="prev">◀ 이전</button><button class="next" id="next">다음 ▶</button></div>
+
+<script>
+(function(){
+var KEY='sokcho1209-v1',S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+var $=function(id){return document.getElementById(id)};
+var tm;
+var R=window.TM_ROOM,TEACH=!!(R&&R.teach),ROOM=R&&!TEACH?R.get():null,qt;
+function qsend(){if(!ROOM)return;clearTimeout(qt);qt=setTimeout(function(){R.send('sokcho-q','오늘의 질문 · '+(S.team||S.teamEtc||''),JSON.stringify({q1:S.q1||'',q2:S.q2||'',team:S.team==='기타'?(S.teamEtc||'기타'):(S.team||'')}),true)},800)}
+function save(k){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(k==='q1'||k==='q2'||k==='team'||k==='teamEtc')qsend();var s=$('saved');s.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){s.classList.remove('show')},900)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// 반복 칸 만들기
+var ch='';for(var i=1;i<=3;i++){ch+='<b>후보 '+i+'</b>'+
+  '<label>새 손님 후보<input type="text" data-k="n'+i+'a"'+(i==1?' placeholder="펜션"':'')+'></label>'+
+  '<label>그 손님의 불편<input type="text" data-k="n'+i+'b"'+(i==1?' placeholder="주말 4시간 안에 이불 교체"':'')+'></label>'+
+  '<label>우리가 바꿀 것 (양·포장·시간·값)<input type="text" data-k="n'+i+'c"'+(i==1?' placeholder="토요일 오전 수거, 3시 전 배달"':'')+'></label>'+
+  '<label>찾아가면 처음 할 질문<input type="text" data-k="n'+i+'d"'+(i==1?' placeholder="한 주에 이불 몇 채 나오세요?"':'')+'></label>'+
+  '<div class="chips" data-one="n'+i+'e"><button>가능성 상</button><button>중</button><button>하</button></div>'}
+$('cands').innerHTML=ch;
+var od='',kinds=['회사 도시락','펜션 이불'];
+for(var j=1;j<=2;j++){od+='<div class="card"><h3>① 주문 확인서 '+j+' · '+kinds[j-1]+'</h3><p class="soft">사업단에서 그대로 따라 써 보세요</p>'+
+  '<label>손님<input type="text" data-k="o'+j+'a"></label><label>몇 개?<input type="text" data-k="o'+j+'b"></label>'+
+  '<label>언제, 몇 시?<input type="text" data-k="o'+j+'c"></label><label>어디로?<input type="text" data-k="o'+j+'d"></label>'+
+  '<label>예산은?<input type="text" data-k="o'+j+'e"></label><label>따로 부탁?<input type="text" data-k="o'+j+'f"></label>'+
+  '<div class="chips" data-many="o'+j+'g"><button>✔ 다시 읽어 드림</button></div></div>'}
+$('orders').innerHTML=od;
+var bg=['전화로 주문 받기','이불 수 세기','차로 가지러 가기','무거운 것 나르기','세탁기 돌리기','개고 포장하기','날짜·시간 적어 두기','돈 계산·영수증','사진 찍어 문자 보내기'],bh='';
+bg.forEach(function(t,k){bh+='<div><span>'+t+'</span><input type="text" maxlength="2" data-k="b'+k+'" aria-label="'+t+' 해 본 분 성"></div>'});
+$('bingo').innerHTML=bh;
+
+// 글칸
+document.querySelectorAll('[data-k]').forEach(function(el){var k=el.dataset.k;if(S[k]!=null)el.value=S[k];el.addEventListener('input',function(){S[k]=el.value;save(k)})});
+// 하나 고르기 / 여러 개 고르기
+document.querySelectorAll('[data-one],[data-many]').forEach(function(box){
+  var k=box.dataset.one||box.dataset.many,many=!!box.dataset.many,bs=box.querySelectorAll('button');
+  function paint(){bs.forEach(function(b){var v=b.textContent;b.classList.toggle('on',many?(S[k]||[]).indexOf(v)>=0:S[k]===v);b.setAttribute('aria-pressed',b.classList.contains('on'))})}
+  bs.forEach(function(b){b.type='button';b.onclick=function(){var v=b.textContent;
+    if(many){var a=S[k]||[],x=a.indexOf(v);if(x>=0)a.splice(x,1);else a.push(v);S[k]=a}else{S[k]=S[k]===v?'':v}
+    paint();save(k)}});
+  paint()});
+
+// 탭
+var tabs=['t0','t1','t2','t3','t4','t5'];
+function cur(){var h=location.hash.slice(1);return tabs.indexOf(h)>=0?h:'t0'}
+function show(){var c=cur();tabs.forEach(function(t){$(t).classList.toggle('on',t===c)});
+  document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});
+  var i=tabs.indexOf(c);$('prev').style.visibility=i?'visible':'hidden';$('next').textContent=i<tabs.length-1?'다음 ▶':'처음으로';
+  if(c==='t5')summary();window.scrollTo(0,0)}
+$('prev').onclick=function(){var i=tabs.indexOf(cur());if(i>0)location.hash=tabs[i-1]};
+$('next').onclick=function(){var i=tabs.indexOf(cur());location.hash=tabs[i<tabs.length-1?i+1:0]};
+window.addEventListener('hashchange',show);
+
+// 모아 보기
+function summary(noMind){
+  var out=[];
+  document.querySelectorAll('section').forEach(function(sec){
+    if(noMind&&sec.id==='t4')return;
+    var lines=[],h=sec.querySelector('h2,h1');
+    sec.querySelectorAll('[data-k],[data-one],[data-many]').forEach(function(el){
+      var k=el.dataset.k||el.dataset.one||el.dataset.many,v=S[k];if(Array.isArray(v))v=v.join(', ');if(!v)return;
+      var lab=el.closest('label'),name=el.getAttribute('aria-label')?el.getAttribute('aria-label'):lab?lab.firstChild.textContent.trim():(el.closest('.card')||sec).querySelector('h3,b').textContent.trim();
+      lines.push('· '+name+': '+v)});
+    if(lines.length)out.push('['+h.textContent.trim()+']\n'+lines.join('\n'))});
+  var t=out.length?out.join('\n\n'):'';if(!noMind)$('sum').textContent=t||'아직 쓴 것이 없습니다.';return t}
+$('copy').onclick=function(){var b=this,t=$('sum').textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='✔ 복사됐어요'},function(){b.textContent='길게 눌러 복사하세요'})}catch(e){b.textContent='길게 눌러 복사하세요'}};
+$('wipe').onclick=function(){if(!confirm('이 폰에 쓴 내용을 모두 지울까요?'))return;S={};try{localStorage.removeItem(KEY)}catch(e){}location.hash='t0';location.reload()};
+if(ROOM){R.watch(true);$('send').hidden=false;$('send').onclick=function(){var t=summary(true);if(!t){this.textContent='아직 쓴 것이 없어요';return}
+  R.send('sokcho-all','새 손님 노트 · '+(S.team==='기타'?(S.teamEtc||''):(S.team||'')),t)}}
+$('print').onclick=function(){window.print()};
+// 강사 미리보기: 1시 vs 5시 오늘의 질문 반 통계
+if(TEACH&&R.teachWork)R.teachWork(['sokcho-q'],function(A){if(!A)return;
+  var opt=['① 새 상품','② 광고','③ 손님에게 묻기'],c1=[0,0,0],c2=[0,0,0],n1=0,n2=0;
+  A.forEach(function(x){var v={};try{v=JSON.parse(x.body)}catch(e){}var i=opt.indexOf(v.q1),j=opt.indexOf(v.q2);if(i>=0){c1[i]++;n1++}if(j>=0){c2[j]++;n2++}});
+  var row=function(l,c,n,b){var p=n?Math.round(c/n*100):0;return '<div class="r"><span>'+l+'</span><span><i class="'+b+'" style="width:'+Math.max(2,p)+'%"></i></span><b>'+p+'%</b></div>'};
+  var h='<b>📊 반 통계 · 1시 '+n1+'명 / 5시 '+n2+'명</b>'+opt.map(function(o,i){return row(o+' 1시',c1[i],n1,'')+row('　　 5시',c2[i],n2,'b')}).join('');
+  ['st0','st5'].forEach(function(id){$(id).innerHTML=h;$(id).hidden=false})});
+show();
+})();
+</script>
+</body></html>
