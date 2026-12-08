@@ -23,6 +23,20 @@
     fb.catch(function(){fb=null});
     return fb;
   }
+  /* 저장이 멈추는 문제(학교 와이파이·화면 껐다 켬): Firestore 저장은 서버가 받았다고 답해야 끝나는데, 연결이 멈추면 오류도 없이 영영 기다림
+     → 8초 안에 안 끝나면 연결을 한 번 끊었다 다시 붙이고(같은 저장이 다시 나감) 10초 더 기다림. 그래도 안 되면 timeout 오류 */
+  function tmo(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error('timeout'))},ms)})])}
+  function write(b,ref,data){
+    var p=b.F.setDoc(ref,data);
+    return tmo(p,8000).catch(function(e){if(e.message!=='timeout')throw e;
+      return b.F.disableNetwork(b.db).then(function(){return b.F.enableNetwork(b.db)}).then(function(){return tmo(p,10000)})});
+  }
+  /* 접속 실패 이유를 학생이 알아듣게 */
+  function why(e){var c=(e&&e.code)||'',m=(e&&e.message)||'';
+    if(/too-many-requests/.test(c+m))return '같은 와이파이로 한꺼번에 많이 접속해서 잠깐 막혔어요. 휴대폰 데이터(LTE)로 바꾸고 다시 눌러 주세요';
+    if(/network|offline|unavailable|timeout|fetch/i.test(c+m))return '인터넷 연결이 약해요. 와이파이를 껐다 켜거나 데이터로 바꾸고 다시 눌러 주세요';
+    if(/permission|insufficient/i.test(c+m))return '지금은 보낼 수 없어요 (질문이 마감됐거나 방이 끝났어요)';
+    return '연결이 잠깐 끊겼어요. 다시 눌러 주세요'}
   function alive(r){ // 방 문서 → 살아 있나
     if(!r)return '없는 방 번호예요. 선생님 화면의 번호를 다시 확인해 주세요.';
     if(r.closed)return '선생님이 방을 종료했어요.';
@@ -55,15 +69,15 @@
   function send(tool,title,body,quiet){
     var r=get();if(!r||TEACH)return Promise.resolve(false);
     return boot().then(function(b){
-      return b.F.setDoc(b.F.doc(b.db,'rooms',r.pin,'work',b.uid+'_'+tool),{tool:tool,nick:r.nick,team:r.team||'',title:String(title||'').slice(0,80),body:String(body||'').slice(0,6000),t:b.F.serverTimestamp()});
-    }).then(function(){if(!quiet)toast('✔ 선생님께 보냈어요');return true},function(){if(!quiet)toast('선생님께 보내지 못했어요 (방이 끝났을 수 있어요)',true);return false});
+      return write(b,b.F.doc(b.db,'rooms',r.pin,'work',b.uid+'_'+tool),{tool:tool,nick:r.nick,team:r.team||'',title:String(title||'').slice(0,80),body:String(body||'').slice(0,6000),t:b.F.serverTimestamp()});
+    }).then(function(){if(!quiet)toast('✔ 선생님께 보냈어요');return true},function(e){if(!quiet)toast('선생님께 보내지 못했어요. '+why(e),true);return false});
   }
   /* 게임 응답(아이스브레이킹 밸런스 선택·퀴즈 답): 방 문서 q가 열려 있을 때 ans/{q.id}_{uid} 1개(다시 보내면 덮어씀). 강사 노트북만 읽음 */
   function answer(qid,v){
     var r=get();if(!r||TEACH)return Promise.resolve(false);
     return boot().then(function(b){
-      return b.F.setDoc(b.F.doc(b.db,'rooms',r.pin,'ans',qid+'_'+b.uid),{q:String(qid),v:String(v).slice(0,80),nick:r.nick,team:r.team||'',t:b.F.serverTimestamp()});
-    }).then(function(){return true},function(){toast('보내지 못했어요 (마감됐을 수 있어요)',true);return false});
+      return write(b,b.F.doc(b.db,'rooms',r.pin,'ans',qid+'_'+b.uid),{q:String(qid),v:String(v).slice(0,80),nick:r.nick,team:r.team||'',t:b.F.serverTimestamp()});
+    }).then(function(){return true},function(e){toast('보내지 못했어요. '+why(e),true);return false});
   }
   /* 접속 명단: 학생마다 work/{uid}_join 1개(조·이름). 강사 화면·교실 도구가 조별 명단으로 씀 */
   function hello(){var r=get();if(!r||TEACH)return;try{if(sessionStorage.getItem('tm-hello')===r.pin+'|'+(r.team||'')+'|'+r.nick)return}catch(e){}
@@ -131,7 +145,7 @@
   function onRoom(cb){ // 방 문서 실시간(play.html: 강사 게임 화면 따라 보기)
     var r=get();if(!r)return;boot().then(function(b){b.F.onSnapshot(b.F.doc(b.db,'rooms',r.pin),function(d){cb(d.exists()?d.data():null)},function(){})}).catch(function(){});
   }
-  window.TM_ROOM={get:get,join:join,check:check,send:send,answer:answer,info:info,setTeam:setTeam,teamPick:teamPick,leave:function(){put(null)},watch:watch,teach:TEACH,onRoom:onRoom};
+  window.TM_ROOM={fb:boot,write:write,why:why,get:get,join:join,check:check,send:send,answer:answer,info:info,setTeam:setTeam,teamPick:teamPick,leave:function(){put(null)},watch:watch,teach:TEACH,onRoom:onRoom};
   /* 강사 미리보기 탭에서 도구 안 화면을 바꾸면(#해시) 학생도 같은 화면으로: 강사 노트북의 기본 Firebase 앱(방 주인)으로 go를 씀 */
   function teachGo(){
     var host=null;try{host=JSON.parse(localStorage.getItem('live-host')||'null')}catch(e){}if(!host||!host.pin)return;
