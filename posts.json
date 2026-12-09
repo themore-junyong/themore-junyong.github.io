@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-09T02:35:50.955054+00:00",
+ "updated": "2026-12-09T16:38:04.234456+00:00",
  "posts": [
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "왜 해 보기도 전에 안 될 것 같을까? | 노세보 효과 · 마음은 왜 그럴까 ⑤ #shorts",
+   "link": "https://www.youtube.com/watch?v=O1iVxa4z1rs",
+   "date": "2026-12-09T12:08:48+00:00",
+   "summary": "발표 전날 밤 \"분명히 망칠 거야\" 하다가, 다음 날 정말 말이 꼬인 적 있으신가요? 심리학에서는 이것을 '노세보 효과'라고 부릅니다. 나쁜 결과를 먼저 믿으면,…",
+   "image": "https://i.ytimg.com/vi/O1iVxa4z1rs/hqdefault.jpg"
+  },
   {
    "kind": "봉사",
    "src": "tistory",
