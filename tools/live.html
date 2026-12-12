@@ -83,7 +83,12 @@ button{cursor:pointer}
 .texts button{position:absolute;top:4px;right:4px;border:0;background:none;color:var(--soft);font-size:.8rem}
 .rank{display:flex;flex-direction:column;gap:8px;font-size:1.4rem}
 .rank div{display:grid;grid-template-columns:50px 1fr auto;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-weight:700}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.kinds button{border:2px solid var(--line);background:var(--field);color:inherit;border-radius:10px;padding:18px 6px;font:inherit;font-size:1.15rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px}
+.kinds button span{font-size:2.2rem;line-height:1}
+.kinds button:hover{border-color:var(--blue);background:var(--blue-soft)}
+@media (max-width:700px){.kinds{grid-template-columns:repeat(3,1fr)}}
+.pick{display:grid;margin-top:10px!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
 .pick button{text-align:left;border:1px solid var(--line);background:var(--field);color:inherit;border-radius:8px;padding:16px;font-size:1.1rem;line-height:1.4;font:inherit}
 .pick button:hover{border-color:var(--blue);background:var(--blue-soft)}
 .pick small{display:block;color:var(--soft);font-size:.85rem;margin-bottom:4px}
@@ -317,8 +322,9 @@ function hostRender(){
   h+='<div class="stage"><div class="card" style="min-height:60vh">';
   if(H.view==='rank')h+=rankHtml();
   else if(H.view==='edit')h+=editHtml();
-  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">아래에서 활동을 누르면 바로 학생 화면에 떠요.</p>'+ /* 대기 화면에도 활동(투표·단어 구름…)을 크게 보여 줌: 오른쪽 목록은 아래쪽이라 잘 안 보였음 */
-    (H.qs.length?'<div class="pick">'+H.qs.map((x,i)=>'<button data-show="'+i+'"><small>'+(i+1)+'. '+(TICON[x.type]||'')+' '+TYPES[x.type]+'</small>'+esc(x.text)+'</button>').join('')+'</div>':'<p class="note">이 묶음엔 아직 질문이 없어요. 오른쪽 + 추가를 눌러요.</p>');
+  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">① 무엇을 할지 고르고 → 질문을 쓰고 → "저장하고 띄우기"를 누르면 학생 화면에 떠요.</p>'+ /* 대기 화면 맨 앞: 활동 종류 고르기(단어 구름·마인드맵·투표·퀴즈·한 줄) */
+    '<div class="kinds">'+Object.keys(TYPES).map(k=>'<button data-nt="'+k+'"><span>'+TICON[k]+'</span>'+TYPES[k]+'</button>').join('')+'</div>'+
+    (H.qs.length?'<h3 style="margin-top:26px">② 저장해 둔 질문 바로 띄우기</h3><div class="pick">'+H.qs.map((x,i)=>'<button data-show="'+i+'"><small>'+(i+1)+'. '+(TICON[x.type]||'')+' '+TYPES[x.type]+'</small>'+esc(x.text)+'</button>').join('')+'</div>':'<p class="note">이 묶음엔 아직 질문이 없어요. 오른쪽 + 추가를 눌러요.</p>');
   else h+='<span class="soft">'+TYPES[q.type]+'</span><p class="qtext">'+esc(q.text)+'</p><div id="res">'+resInner(q,live)+'</div>';
   h+='</div><div style="display:flex;flex-direction:column;gap:16px"><div class="card join"><span class="soft">방 번호</span><div class="num">'+H.pin+'</div><div id="qr"></div><span class="soft" style="font-size:.85rem;word-break:break-all">'+esc(url.replace(/^https?:\/\//,''))+'</span></div>';
   h+='<div class="card"><h3>수업 반응</h3><div id="rxbox">'+rxHtml()+'</div><button class="btn sm" data-a="rx0" style="align-self:flex-start">0으로</button></div><div class="card"><div class="top"><h3>질문 목록</h3><button class="btn sm" data-a="new">+ 추가</button></div>'+'<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><label for="setsel" class="soft" style="font-size:.85rem">묶음</label><select id="setsel" style="flex:1;min-width:8em">'+H.sets.map((s,i)=>'<option value="'+i+'"'+(i===H.si?' selected':'')+'>'+esc(s.n)+' ('+s.qs.length+')</option>').join('')+'</select><button class="btn sm" data-a="snew">+ 새 묶음</button><button class="btn sm" data-a="sren">이름</button><button class="btn sm" data-a="sdel">삭제</button></div>'+'<span class="note" style="font-size:.8rem">'+(H.my?'☁️ 내 수업함에 저장돼요 · 같은 초대코드면 다른 컴퓨터에서도 그대로':'💻 이 컴퓨터에만 저장돼요 · 초대코드로 방을 만들면 내 수업함에 저장돼요')+'</span>'+'<div class="qlist">'+H.qs.map((x,i)=>'<div class="'+(i===H.cur?'on':'')+'"><span><small>'+(i+1)+'. '+TYPES[x.type]+'</small><br>'+esc(x.text)+'</span><span class="row" style="gap:4px"><span style="display:flex;flex-direction:column;gap:2px"><button class="btn sm mv" data-up="'+i+'" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button class="btn sm mv" data-dn="'+i+'" aria-label="아래로"'+(i<H.qs.length-1?'':' disabled')+'>▼</button></span><button class="btn sm" data-show="'+i+'">띄우기</button><button class="btn sm" data-ed="'+i+'">✎</button></span></div>').join('')+(H.qs.length?'':'<p class="note">이 묶음엔 아직 질문이 없어요. + 추가를 눌러요.</p>')+'</div></div></div></div>';
@@ -326,7 +332,7 @@ function hostRender(){
     h+='<div class="ctrl row">'+(live&&live.open?'<button class="btn pri" data-a="close">⏸ 마감</button>':'<button class="btn" data-a="open">▶ 다시 받기</button>')+
       (q.type==='quiz'&&!(live&&live.reveal)?'<button class="btn pri" data-a="reveal">정답 공개</button>':'')+
       (H.cur<H.qs.length-1?'<button class="btn" data-show="'+(H.cur+1)+'">다음 질문 →</button>':'')+
-      '<button class="btn" data-a="rank">🏆 퀴즈 점수판</button><button class="btn" data-a="end" style="margin-left:auto">방 닫기</button></div>';
+      '<button class="btn" data-a="pick">＋ 다른 활동 고르기</button><button class="btn" data-a="rank">🏆 퀴즈 점수판</button><button class="btn" data-a="end" style="margin-left:auto">방 닫기</button></div>';
   }else if(H.view!=='q')h+='<div class="ctrl row"><button class="btn" data-a="back">← 돌아가기</button></div>';
   else h+='<div class="ctrl row"><button class="btn" data-a="rank">🏆 퀴즈 점수판</button><button class="btn" data-a="end" style="margin-left:auto">방 닫기</button></div>';
   if(H.note)h+='<p class="note bad">'+esc(H.note)+'</p>';
@@ -392,7 +398,7 @@ function editHtml(){
    (e.type==='map'?'<div class="f"><label for="eo">가지 (한 줄에 하나, 2~8개) · 질문 칸에는 가운데 주제를 써요</label><button class="btn sm" data-a="aiBr" style="align-self:flex-start"'+(H.aiBusy?' disabled':'')+'>'+(H.aiBusy?'AI가 고르는 중…':'✨ AI 가지 추천')+'</button><textarea id="eo" rows="8">'+esc((e.opts||[]).join('\n'))+'</textarea></div>':'')+
    ((e.type==='poll'||e.type==='quiz')?'<div class="f"><label for="eo">보기 (한 줄에 하나, 2~6개)</label><textarea id="eo" rows="6">'+esc((e.opts||[]).join('\n'))+'</textarea></div>':'')+
    (e.type==='quiz'?'<div class="f"><label for="ec">정답 번호</label><input id="ec" type="number" min="1" max="6" value="'+((e.correct||0)+1)+'"></div>':'')+
-   '<div class="row"><button class="btn pri" data-a="save">저장</button>'+(e.i>=0?'<button class="btn" data-a="del" style="color:var(--bad)">삭제</button>':'')+'</div>';
+   '<div class="row"><button class="btn pri" data-a="saveShow">저장하고 띄우기</button><button class="btn" data-a="save">저장만</button>'+(e.i>=0?'<button class="btn" data-a="del" style="color:var(--bad)">삭제</button>':'')+'</div>';
 }
 function readEdit(){
   const e=H.edit;e.type=document.getElementById('et').value;e.text=document.getElementById('ex').value.trim();
@@ -413,7 +419,7 @@ function watchRoom(){
     if(!r||r.owner!==me||r.exp.toMillis()<Date.now()){H.pin='';lsSet('live-host',{});H.note=r?'방이 끝났어요. 새로 만들어 주세요':'';hostRender();return}
     if(r.closed){H.pin='';lsSet('live-host',{});H.note='방이 종료됐어요. 수업 방 만들기에서 새로 만들어 주세요';hostRender();return}
     if(!r.hb||Date.now()-r.hb.toMillis()>50e3)F.updateDoc(F.doc(db,'rooms',H.pin),{hb:F.serverTimestamp()}).catch(()=>{});
-    H.room=r;if(r.q&&r.q.i!=null&&H.cur<0)H.cur=r.q.i;watchAns();watchRx();hostRender();
+    H.room=r;if(r.q&&r.q.i!=null&&H.cur<0&&!H.picking)H.cur=r.q.i;watchAns();watchRx();hostRender();
   },e=>{H.note=msg(e);hostRender()});
 }
 let ansUnsub=null,ansQ=null,rxUnsub=null,rxFirst=true;
@@ -444,7 +450,7 @@ function watchAns(){
 setInterval(()=>{if(HOST&&H.pin&&db)F.updateDoc(F.doc(db,'rooms',H.pin),{hb:F.serverTimestamp()}).catch(()=>{})},60e3);
 const setQ=q=>F.updateDoc(F.doc(db,'rooms',H.pin),{q}).catch(e=>{H.note=msg(e);hostRender()});
 function show(i){
-  const x=H.qs[i];if(!x)return;H.cur=i;H.view='q';H.note='';
+  const x=H.qs[i];if(!x)return;H.cur=i;H.picking=false;H.view='q';H.note='';
   const q={id:Math.random().toString(36).slice(2,10),i,type:x.type,text:x.text,opts:x.opts||[],open:true,reveal:false,at:F.serverTimestamp()};
   setQ(q);
 }
@@ -468,11 +474,14 @@ function hostClick(e){
   if(a==='snew'){const n=(prompt('새 묶음 이름 (예: 울산 건강관리, 자소서 특강)','')||'').trim().slice(0,30);if(!n)return;if(H.sets.length>=30){H.note='묶음은 30개까지예요';return hostRender()}H.sets.push({n,qs:[]});H.si=H.sets.length-1;H.qs=H.sets[H.si].qs;H.cur=-1;saveQs();return hostRender()}
   if(a==='sren'){const n=(prompt('묶음 이름',H.sets[H.si].n)||'').trim().slice(0,30);if(!n)return;H.sets[H.si].n=n;saveQs();return hostRender()}
   if(a==='sdel'){if(H.sets.length<2){H.note='묶음이 하나뿐이라 지울 수 없어요';return hostRender()}if(!confirm('「'+H.sets[H.si].n+'」 묶음(질문 '+H.qs.length+'개)을 지울까요?'))return;H.sets.splice(H.si,1);H.si=0;H.qs=H.sets[0].qs;H.cur=-1;saveQs();return hostRender()}
+  if(a==='pick'){H.picking=true;H.cur=-1;H.view='q';H.note='';return hostRender()} // 활동 고르는 첫 화면으로 (학생 화면은 지금 질문 그대로)
+  if(d.nt){H.edit={i:-1,type:d.nt,text:'',opts:/^(poll|quiz|map)$/.test(d.nt)?['','']:[],correct:0};H.view='edit';H.note='';return hostRender()}
   if(a==='new'){H.edit={i:-1,type:'poll',text:'',opts:['',''],correct:0};H.view='edit'}
-  else if(a==='save'){readEdit();const e=H.edit,ok=e.text&&((e.type!=='poll'&&e.type!=='quiz'&&e.type!=='map')||e.opts.length>=2);
+  else if(a==='save'||a==='saveShow'){readEdit();const e=H.edit,ok=e.text&&((e.type!=='poll'&&e.type!=='quiz'&&e.type!=='map')||e.opts.length>=2);
     if(!ok){H.note='질문과 보기(2개 이상)를 넣어 주세요';return hostRender()}
     const x={type:e.type,text:e.text};if(e.type==='poll'||e.type==='quiz'||e.type==='map')x.opts=e.opts;if(e.type==='quiz')x.correct=e.correct;
-    if(e.i<0)H.qs.push(x);else H.qs[e.i]=x;saveQs();H.view='q';H.note=''}
+    if(e.i<0)H.qs.push(x);else H.qs[e.i]=x;saveQs();H.view='q';H.note='';
+    if(a==='saveShow'){hostRender();return show(e.i<0?H.qs.length-1:e.i)}}
   else if(a==='aiBr'){readEdit();if(!H.edit.text){H.note='질문 칸에 가운데 주제를 먼저 써 주세요';return hostRender()}
     H.aiBusy=true;H.note='';hostRender();
     call('aiLab',{code:H.code,mode:'branches',topic:H.edit.text}).then(r=>{const L=String(r.text||'').split(/[,，、\n]/).map(x=>x.replace(/^[\s\d.\-·*]+/,'').trim().slice(0,12)).filter(Boolean).slice(0,8);if(L.length>=2&&H.edit)H.edit.opts=L;else H.note='추천을 못 받았어요. 다시 눌러 주세요'},e=>{H.note=msg(e)}).then(()=>{H.aiBusy=false;hostRender()});return}
