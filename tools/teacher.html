@@ -134,10 +134,10 @@ function mySave(p){if(!MY||!S.code||!F)return;Object.assign(MY,p);F.setDoc(F.doc
 /* 활동 묶음 접기·펴기 상태(이 노트북 tm-gopen) */
 const GOPEN=lsGet('tm-gopen',{})||{};
 const FAV=()=>(MY&&Array.isArray(MY.fav))?MY.fav:[];
-/* 활동 묶음 순서: 강사가 ▲▼로 바꿈. 내 수업함(MY.gorder)에 저장, 수업함이 없으면 이 노트북(tm-gorder). 새로 생긴 묶음은 맨 뒤에 기본 순서대로 */
-const GORDER=()=>(MY&&Array.isArray(MY.gorder))?MY.gorder:(lsGet('tm-gorder',[])||[]);
+/* 활동 묶음 순서: 강사가 ▲▼로 바꿈. 이 노트북(tm-gorder)에 저장(서버 규칙상 내 수업함엔 아직 칸이 없음). 새로 생긴 묶음은 맨 뒤에 기본 순서대로 */
+const GORDER=()=>{const o=lsGet('tm-gorder',[]);return Array.isArray(o)?o:[]};
 function GSORT(){const o=GORDER(),pos=n=>{const i=o.indexOf(n);return i<0?1e3+GROUPS.findIndex(g=>g[0]===n):i};return GROUPS.slice().sort((a,b)=>pos(a[0])-pos(b[0]))}
-function gMove(i,d){const L=GSORT().map(g=>g[0]),j=i+d;if(j<0||j>=L.length)return;const t=L[i];L[i]=L[j];L[j]=t;lsSet('tm-gorder',L);if(MY)mySave({gorder:L});render()}
+function gMove(i,d){const L=GSORT().map(g=>g[0]),j=i+d;if(j<0||j>=L.length)return;const t=L[i];L[i]=L[j];L[j]=t;lsSet('tm-gorder',L);render()}
 /* 수업 활동 목록(학생 첫 화면과 같은 묶음). 누르면 방에 들어온 학생 화면이 따라오고, 강사 노트북엔 같은 화면이 새 탭으로 열림
    q: 학생 도구(학생 화면 전환 + 강사 미리보기 탭) · live: 마인드맵(진행 화면 새 탭 + 학생은 답하기 화면) · b: 빔으로 하는 게임(게임 화면 새 탭 + 학생 폰은 play.html로 같은 문제·점수를 실시간으로) · pick: 검사 고르기 */
 const GROUPS=[
@@ -218,7 +218,7 @@ function render(){
      (S.goName?'<p class="note">지금 학생 화면: <b>'+esc(S.goName)+'</b></p>':'')+
      (MY?'<div class="row" style="justify-content:space-between;align-items:center"><span class="note">☁️ <b>'+esc(S.name||'')+' 선생님의 수업함</b> · 초대코드에 저장돼요(다른 컴퓨터에서도 그대로)</span><button class="btn" data-a="fav">'+(S.favEdit?'✔ 다 골랐어요':'⭐ 자주 쓰는 것 고르기')+'</button></div>':'')+
      '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="gord">'+(S.gEdit?'✔ 순서 다 바꿨어요':'↕ 묶음 순서 바꾸기')+'</button></div>'+
-     (S.gEdit?'<div class="list">'+GSORT().map((g,i,L)=>'<div class="gord"><b>'+g[0]+' <span class="note">'+g[1].length+'</span></b><span class="row" style="gap:6px"><button class="btn" data-gm="'+i+'" data-gd="-1" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button class="btn" data-gm="'+i+'" data-gd="1" aria-label="아래로"'+(i<L.length-1?'':' disabled')+'>▼</button></span></div>').join('')+'<span class="note">'+(MY?'☁️ 내 수업함에 저장돼요(다른 컴퓨터에서도 그대로)':'💻 이 컴퓨터에 저장돼요')+'</span></div>':'')+
+     (S.gEdit?'<div class="list">'+GSORT().map((g,i,L)=>'<div class="gord"><b>'+g[0]+' <span class="note">'+g[1].length+'</span></b><span class="row" style="gap:6px"><button class="btn" data-gm="'+i+'" data-gd="-1" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button class="btn" data-gm="'+i+'" data-gd="1" aria-label="아래로"'+(i<L.length-1?'':' disabled')+'>▼</button></span></div>').join('')+'<span class="note">💻 이 컴퓨터에 저장돼요</span></div>':'')+
      (!S.favEdit&&FAV().length?(()=>{const all=[].concat.apply([],GROUPS.map(g=>g[1])),L=FAV().map(k=>all.filter(a=>(a[1]||'pick')===k)[0]).filter(Boolean);return L.length?'<span class="glabel">⭐ 자주 쓰는 것</span><div class="list">'+L.map(item).join('')+'</div>':''})():'')+
      (S.gEdit?'':GSORT().map(g=>'<details class="gfold" data-gf="'+esc(g[0])+'"'+(S.favEdit||GOPEN[g[0]]?' open':'')+'><summary class="glabel">'+g[0]+' <span class="note">'+g[1].length+'</span></summary><div class="list">'+g[1].map(item).join('')+'</div>'+
        (g[1][0][0]==='pick'&&S.pick?'<div id="pick" style="border:2px solid var(--blue);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px"><b>🧭 어떤 검사를 할까요?</b><div class="grid">'+TST.map(t=>'<button class="g" data-q="test.html?t='+t[0]+'" data-qn="🧭 '+t[1]+' 검사" style="text-align:left;font:inherit"><b>'+t[1]+'</b></button>').join('')+
