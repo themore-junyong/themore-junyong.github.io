@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-12T07:42:38.020286+00:00",
+ "updated": "2026-12-13T00:05:12.989035+00:00",
  "posts": [
+  {
+   "kind": "봉사",
+   "src": "tistory",
+   "title": "용인 삼성 모빌리티 뮤지엄 체험, 아이들이 고른 하루 | 꿈을키우는집 6월 봉사활동 후기",
+   "link": "https://changenavigator.tistory.com/entry/%EC%9A%A9%EC%9D%B8-%EC%82%BC%EC%84%B1-%EB%AA%A8%EB%B9%8C%EB%A6%AC%ED%8B%B0-%EB%AE%A4%EC%A7%80%EC%97%84-%EC%B2%B4%ED%97%98-%EC%95%84%EC%9D%B4%EB%93%A4%EC%9D%B4-%EA%B3%A0%EB%A5%B8-%ED%95%98%EB%A3%A8-%EA%BF%88%EC%9D%84%ED%82%A4%EC%9A%B0%EB%8A%94%EC%A7%91-6%EC%9B%94-%EB%B4%89%EC%82%AC%ED%99%9C%EB%8F%99-%ED%9B%84%EA%B8%B0",
+   "date": "2026-12-12T11:01:00+00:00",
+   "summary": "6월 둘째 주 토요일, 꿈을키우는집 아이들과 용인 삼성 모빌리티 뮤지엄에 다녀왔습니다. 자동차의 역사부터 직접 해 보는 체험까지 모여 있는 곳입니다. 아이들이 운…",
+   "image": "https://blog.kakaocdn.net/dn/xJyPV/dJMcafoZg5r/YP3XECxVBnwprYVKmHAvP1/img.jpg",
+   "cat": "봉사활동"
+  },
   {
    "kind": "영상",
    "src": "youtube",
@@ -1356,7 +1366,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
