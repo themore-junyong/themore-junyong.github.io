@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-14T05:04:11.832981+00:00",
+ "updated": "2026-12-14T22:34:31.123014+00:00",
  "posts": [
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "왜 나만 안 될까? | 창세기 3:1-5 #shorts쇼츠",
+   "link": "https://www.youtube.com/watch?v=CL0WimpdNHA",
+   "date": "2026-12-14T10:00:20+00:00",
+   "summary": "\"다들 하는데, 왜 나만 안 되지?\" 하나님 믿는 게 손해 같다고 느낀 적 있으신가요? 이 생각은 에덴동산에서 뱀이 던진 질문 하나에서 시작됐습니다. \"하나님이 …",
+   "image": "https://i.ytimg.com/vi/CL0WimpdNHA/hqdefault.jpg"
+  },
   {
    "kind": "봉사",
    "src": "tistory",
@@ -1366,7 +1375,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "tistory: <urlopen error timed out>"
- ]
+ "errors": []
 }
