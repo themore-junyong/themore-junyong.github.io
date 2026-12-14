@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:25:34.715683+00:00",
+ "updated": "2026-12-14T05:04:11.832981+00:00",
  "posts": [
   {
    "kind": "봉사",
@@ -1366,5 +1366,7 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": []
+ "errors": [
+  "tistory: <urlopen error timed out>"
+ ]
 }
