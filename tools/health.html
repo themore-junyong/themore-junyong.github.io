@@ -139,7 +139,7 @@ var S={step:-1,shift:null,a:{},pick:[],wk:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('health-v1')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('health-v1',JSON.stringify(S))}catch(e){}}
 var app=document.getElementById('app');
-function head(){return '<div class="top"><div class="brand"><small>위듀케이션 · 건강 생활습관 점검</small></div><a href="./">← 도구 모음</a></div>'}
+function head(){return '<div class="top"><div class="brand"><small>건강 생활습관 점검</small></div><a href="./">← 도구 모음</a></div>'}
 function score(){return A.map(function(ar){var s=0;ar.items.forEach(function(_,i){s+=S.a[ar.k+i]||0});return Math.round(s/(ar.items.length*3)*100)})}
 function grade(v){return v>=75?['좋음','var(--ok)']:v>=50?['보통','var(--mid)']:['주의','var(--bad)']}
 function radar(sc){

@@ -200,7 +200,7 @@ function where(){
    '<div class="why"><b>자소서·면접에 바로 쓰기:</b> 조사한 내용은 지원동기의 재료예요. "귀사가 최근 3년간 매출이 꾸준히 늘었고, 청년친화강소기업으로 선정된 점에서 오래 성장할 수 있는 회사라고 생각했습니다."</div></div>';
 }
 function render(){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 중소기업 바로 알기</small></div><a href="./">← 도구 모음</a></div><h1>중소기업 바로 알기</h1>'+
+  var h='<div class="top"><div class="brand"><small>중소기업 바로 알기</small></div><a href="./">← 도구 모음</a></div><h1>중소기업 바로 알기</h1>'+
     '<div class="tabs">'+['① 오해 깨기','② 회사 조사 미션','③ 찾는 곳'].map(function(t,i){return '<button data-tab="'+i+'" aria-pressed="'+(S.tab===i)+'">'+t+'</button>'}).join('')+'</div>';
   h+=[quiz,check,where][S.tab]();
   app.innerHTML=h;

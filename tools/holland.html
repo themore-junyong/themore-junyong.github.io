@@ -220,7 +220,7 @@ function org(){
     ORD.map(function(k){var t=T[k],m=mine.indexOf(k)>=0;return '<div class="tc'+(m?' mine':'')+'" style="border-left-color:'+t.c+'"><h3>'+t.e+' '+t.n+' <span>'+t.like+'</span>'+(m?' <i class="badge" style="font-style:normal">나</i>':'')+'</h3><p><b>부서:</b> '+t.dept+'</p><p><b>직무 예시:</b> '+t.jobs+'</p><p><b>강점:</b> '+t.good+'</p></div>'}).join('')+ONE+NOTE}
 var app=document.getElementById('app');
 function render(){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 비즈니스</small></div><a href="./">← 도구 모음</a></div><h1>흥미 6유형 · 회사 속 내 자리</h1>'+
+  var h='<div class="top"><div class="brand"><small>비즈니스</small></div><a href="./">← 도구 모음</a></div><h1>흥미 6유형 · 회사 속 내 자리</h1>'+
     '<div class="tabs">'+['① 6개 섬 여행','② 흥미 문항','③ 회사 속 자리'].map(function(t,i){return '<button data-tab="'+i+'" aria-pressed="'+(S.tab===i)+'">'+t+'</button>'}).join('')+'</div>';
   app.innerHTML=h+[island,items,org][S.tab]();
 }

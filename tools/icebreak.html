@@ -310,7 +310,7 @@ var V=(location.hash||'').slice(1)||'balance';
 window.addEventListener('hashchange',function(){if(HOST)return;V=(location.hash||'').slice(1)||'balance';stopT();render()});
 var TABS=[['balance','⚖️ 밸런스 게임'],['chosung','🔤 초성 퀴즈'],['emoji','😀 이모지 퀴즈'],['body','🙆 몸으로 말해요']];
 
-function head(){return '<div class="top"><div class="brand"><small>위듀케이션 · 아이스브레이킹</small></div><div class="row">'+(SYNC()?'<button class="btn" data-a="stat">📊 조별 통계</button>':'')+'<button class="btn" data-a="host">🖥 진행자 화면</button><button class="btn" data-a="fs">⛶ 전체 화면</button><a href="./">← 도구 모음</a></div></div>'+
+function head(){return '<div class="top"><div class="brand"><small>아이스브레이킹</small></div><div class="row">'+(SYNC()?'<button class="btn" data-a="stat">📊 조별 통계</button>':'')+'<button class="btn" data-a="host">🖥 진행자 화면</button><button class="btn" data-a="fs">⛶ 전체 화면</button><a href="./">← 도구 모음</a></div></div>'+
  '<div class="tabs">'+TABS.map(function(x){return '<a href="#'+x[0]+'"'+(V===x[0]?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div>'}
 function cats(v){return '<div class="chips">'+['전체'].concat(Object.keys(BANK[v])).map(function(k){var on=st.cat[v]===k;return '<button data-cat="'+esc(k)+'" style="'+(on?'background:var(--blue);color:var(--blue-ink)':'')+'">'+esc(k)+'</button>'}).join('')+'<button data-a="edit" title="직접 문제 넣기">✏️ 문제 편집</button></div>'}
 function count(v){var g=G[v];return '<span class="note">'+(v==='chosung'||v==='emoji'?'<b style="font-size:1.4rem;color:var(--ink)">'+(g.i+1)+'번</b> / '+g.deck.length+' · 정답지 '+g.seed:(g.i+1)+' / '+g.deck.length)+(g.done?' · 한 바퀴 돌아서 다시 섞었어요':'')+'</span>'}
@@ -403,7 +403,7 @@ function answers(){
  if(!BANK[v]||!(v==='chosung'||v==='emoji')||!seed)return '<p>정답지 주소가 잘못됐어요. 빔 화면에서 QR을 다시 찍어 주세요.</p>';
  if(c===MYC&&!BANK[v][MYC])return '<p>✏️ 내 문제는 빔 노트북에만 저장돼 있어서 이 휴대폰에서는 정답지를 볼 수 없어요. 빔 화면의 <b>정답 보기</b>를 써 주세요.</p>';
  var save=st.cat[v];st.cat[v]=BANK[v][c]||c==='전체'?c:'전체';var d=sshuffle(pool(v),seed);st.cat[v]=save;
- return '<div class="top"><div class="brand"><small>위듀케이션 · 선생님 정답지</small></div></div><div class="card"><h2>'+(v==='chosung'?'🔤 초성 퀴즈':'😀 이모지 퀴즈')+' 정답지</h2>'+
+ return '<div class="top"><div class="brand"><small>선생님 정답지</small></div></div><div class="card"><h2>'+(v==='chosung'?'🔤 초성 퀴즈':'😀 이모지 퀴즈')+' 정답지</h2>'+
   '<p class="note">정답지 번호 <b>'+seed+'</b> · '+esc(c)+' · 빔 화면 오른쪽 위의 <b>문제 번호</b>와 맞춰 보세요. 학생에게는 보여 주지 마세요.</p>'+
   '<ol class="keyl">'+d.map(function(q){return '<li><span class="kq">'+esc(v==='chosung'?cho(q.x):q.x[0])+'</span><b>'+esc(v==='chosung'?q.x:q.x[1])+'</b></li>'}).join('')+'</ol>'+
   '<p class="note">빔 화면에서 분류를 바꾸거나 한 바퀴를 다 돌면 순서가 새로 섞여요. 그때는 QR을 다시 찍어 주세요.</p></div>';
@@ -487,7 +487,7 @@ if(BC)BC.onmessage=function(e){var m=e.data||{};
 var HS=null,HIV=null;
 function send(d){if(BC)BC.postMessage({d:d})}
 function hostRender(){
- var s=HS,h='<div class="top"><div class="brand"><small>위듀케이션 · 아이스브레이킹 · 진행자 화면</small></div><span class="note">'+(s?'✔ 빔 창과 연결됨':'빔 창을 찾는 중… 아이스브레이킹 창이 열려 있어야 해요')+'</span></div>';
+ var s=HS,h='<div class="top"><div class="brand"><small>아이스브레이킹 · 진행자 화면</small></div><span class="note">'+(s?'✔ 빔 창과 연결됨':'빔 창을 찾는 중… 아이스브레이킹 창이 열려 있어야 해요')+'</span></div>';
  h+='<div class="tabs">'+TABS.map(function(x){return '<a href="#" data-hgo="'+x[0]+'"'+(s&&s.V===x[0]?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
  if(!s){app.innerHTML=h+'<div class="card"><p>이 창은 노트북 화면에 두고, 원래 창(문제 화면)을 빔(2번 모니터)으로 옮겨 전체 화면으로 띄우세요.</p></div>';return}
  h+='<div class="card">';

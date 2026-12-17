@@ -365,7 +365,7 @@ function stepbar(){
   var h='<div class="steps">';for(var i=0;i<7;i++)h+='<i class="'+(i<=S.step?'on':'')+'"></i>';
   return h+'</div><div class="stephead"><span class="no">'+(S.step+1)+' / 7 · '+STEPN[S.step]+'</span></div>';
 }
-function head(){return '<div class="top"><div class="brand"><small>위듀케이션</small></div><a href="./">← 도구 모음</a></div>'}
+function head(){return '<div class="top"><div class="brand"><small>취업 연구소</small></div><a href="./">← 도구 모음</a></div>'}
 function meter(lbl,l,r,v){return '<div class="meter"><div class="row"><span>'+l+'</span><b>'+lbl+'</b><span>'+r+'</span></div><div class="track"><span class="dot" style="left:'+Math.round(50-clamp(v,-1,1)*46)+'%"></span></div></div>'}
 function pct(v,a,b){var p=Math.round(50+Math.abs(clamp(v,-1,1))*50);return (v>=0?a:b)+' '+p+'%'}
 

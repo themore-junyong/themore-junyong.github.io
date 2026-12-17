@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>위듀케이션 취업 연구소</title>
+<title>취업 연구소</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="font.css"><style>
@@ -222,7 +222,7 @@ function loadTeams(pin){pin=String(pin||'').replace(/\D/g,'');if(pin.length!==4|
   TM_ROOM.info(pin).then(function(x){if(pin!==TPIN)return;TEAMS=x.teams||[];if(TEAMS.indexOf(TSEL)<0)TSEL='';var a=document.getElementById('teamArea');if(a)a.innerHTML=teamHtml()},function(){TPIN=''})}
 function gate(){
   step=-1; bar.hidden=true;
-  app.innerHTML='<header class="brand"><small>위듀케이션</small><h1>위듀케이션 취업 연구소</h1><p class="soft">자소서 · 면접 · 나를 알아보는 검사 · 수업 도구</p></header>'+
+  app.innerHTML='<header class="brand"><h1>취업 연구소</h1><p class="soft">자소서 · 면접 · 나를 알아보는 검사 · 수업 도구</p></header>'+
    '<div class="hero"><b>반가워요! 👋</b><span>선생님이 연 <strong>수업 방</strong>에 들어오면 오늘 수업 도구를 쓸 수 있어요.</span></div>'+
    '<div class="room"><b>수업 방 들어가기</b><span class="soft">선생님 화면의 QR을 찍었다면 방 번호가 이미 들어가 있어요.</span>'+
    '<label class="soft" for="roomIn">방 번호 4자리</label><input id="roomIn" inputmode="numeric" maxlength="4" placeholder="0000" value="'+esc(QPIN)+'">'+
@@ -246,7 +246,7 @@ function home(){
   step=-1; bar.hidden=true;
   /* 방에 들어온 학생: 도구 목록 없이 대기 화면. 강사가 활동을 고르면 room.js가 그 화면으로 옮겨 줌 */
   var r=joined();
-  app.innerHTML='<header class="brand"><small>위듀케이션</small><h1>위듀케이션 취업 연구소</h1></header>'+
+  app.innerHTML='<header class="brand"><h1>취업 연구소</h1></header>'+
    '<div class="room" style="text-align:center;align-items:center"><span class="soft">들어온 수업 방</span><span class="pin">'+r.pin+'</span><b style="font-size:1.2rem">'+esc(r.nick)+' 님, 반가워요! 👋</b></div>'+
    (BEAM[VIEW]?'<div class="hero" style="text-align:center;align-items:center;padding:28px 16px"><span style="font-size:2.6rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span style="font-size:1.3rem;font-weight:800">'+BEAM[VIEW]+'</span><span style="opacity:.9">다음 활동으로 넘어가면 이 화면도 자동으로 바뀌어요.</span></div>':
    '<div class="hero" style="text-align:center;align-items:center;padding:28px 16px"><span style="font-size:2.6rem" aria-hidden="true">⏳</span><b>선생님이 활동을 고르면<br>이 화면이 자동으로 바뀌어요</b><span style="opacity:.9">화면을 켜 둔 채로 기다려 주세요.</span></div>')+
@@ -290,7 +290,7 @@ function bind(){
 var BR='\u0001';
 function lines(){return Array.prototype.slice.call(arguments).filter(function(x){return x===BR||(x&&String(x).trim())}).map(function(x){return x===BR?'':x}).join('\n')}
 /* 질문지 = 서버(tools/server/functions/index.js prompt)와 같은 내용. 고치면 두 곳 다 고칠 것.
-   작성 기준: 이지선 대표(위듀케이션) 「NCS 자기소개서 작성법」 + 자소서 컨설팅 메모(2026-11-15) */
+   작성 기준: 이지선 대표「NCS 자기소개서 작성법」 + 자소서 컨설팅 메모(2026-11-15) */
 function lenOf(){var n=+D.len;return LENS.indexOf(n)>=0?n:800}
 function minOf(n){return Math.max(300,n-300)}
 var GRP={solo:'혼자 한 일',team:'여럿이 함께 (협업)'};
