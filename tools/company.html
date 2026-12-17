@@ -225,7 +225,7 @@ function where(){
    '<a class="btn" href="sme.html#t1" style="text-decoration:none;text-align:center">더 꼼꼼히: 좋은 회사 12가지 체크 →</a></div>';
 }
 function render(){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 좋은 회사 찾기</small></div><a href="./">← 도구 모음</a></div><h1>좋은 회사 찾기</h1>'+
+  var h='<div class="top"><div class="brand"><small>좋은 회사 찾기</small></div><a href="./">← 도구 모음</a></div><h1>좋은 회사 찾기</h1>'+
     '<div class="tabs">'+['① 조건 경매','② 탐정 보고서','③ 찾는 곳'].map(function(t,i){return '<button data-tab="'+i+'" aria-pressed="'+(S.tab===i)+'">'+t+'</button>'}).join('')+'</div>';
   var B=TEACH||(!ROOM&&S.board);
   h+=[function(){return B?(A.end?aresult():board()):plan()},report,where][S.tab]();

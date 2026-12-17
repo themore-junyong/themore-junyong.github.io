@@ -213,7 +213,7 @@ function problem(){var m=D.m2;if(!m.who&&!m.pain)return '';
 var TEACH=!!(window.TM_ROOM&&TM_ROOM.teach);
 function tab(){var h=(location.hash||'').slice(1);return TABS.some(function(t){return t[0]===h})?h:''}
 function nav(){var c=tab();return '<nav class="nav" aria-label="단계">'+TABS.map(function(t){var d=t[0]&&D.sent[t[0]];return '<a href="#'+t[0]+'"'+(c===t[0]?' aria-current="page"':'')+(d?' class="done"':'')+'>'+t[1]+'</a>'}).join('')+'</nav>'}
-function head(){return '<div class="top"><div class="brand"><small>위듀케이션 · 창업 재도전 클리닉</small></div><a href="./">← 도구 모음</a></div>'+nav()}
+function head(){return '<div class="top"><div class="brand"><small>창업 재도전 클리닉</small></div><a href="./">← 도구 모음</a></div>'+nav()}
 function field(p,label,hint,o){if(typeof hint!=='string')hint='';o=o||{};var v=get(p),id='f_'+p.replace(/\./g,'_'),mx=o.max||(o.area?300:80);
   return '<div class="f"><label for="'+id+'">'+label+(o.opt?' <span class="soft">(선택)</span>':'')+'</label>'+(hint?'<span class="hint">'+hint+'</span>':'')+
    (o.area?'<textarea id="'+id+'" data-k="'+p+'" maxlength="'+mx+'" placeholder="'+esc(o.ph||'')+'"'+(o.h?' style="min-height:'+o.h+'px"':'')+'>'+esc(v)+'</textarea>'

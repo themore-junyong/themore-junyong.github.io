@@ -115,9 +115,9 @@ if(STU){
   var G=null,K='',S={p:[],u:0},sent=false,lastQ=null;
   function load(){K='line-s-'+G.id;S=lsGet(K,null)||{p:Array(G.n).fill(null),u:0};if(S.p.length!==G.n)S={p:Array(G.n).fill(null),u:0}}
   function stuRender(){
-    if(!G){app.innerHTML='<div class="top"><div class="brand"><small>위듀케이션 · 스트림 게임</small></div></div><div class="wait">👀 선생님이 게임을 시작하면 여기에 칸이 나와요</div>'+RULE;return}
+    if(!G){app.innerHTML='<div class="top"><div class="brand"><small>스트림 게임</small></div></div><div class="wait">👀 선생님이 게임을 시작하면 여기에 칸이 나와요</div>'+RULE;return}
     var pend=G.d.slice(S.u),cur=pend.length?pend[0]:null,R=runs(S.p),inRun={};R.forEach(function(r){if(r.length>1)r.forEach(function(i){inRun[i]=1})});
-    var h='<div class="top"><div class="brand"><small>위듀케이션 · 스트림 게임</small></div><span class="note">'+G.d.length+' / '+G.n+'번째 숫자</span></div>';
+    var h='<div class="top"><div class="brand"><small>스트림 게임</small></div><span class="note">'+G.d.length+' / '+G.n+'번째 숫자</span></div>';
     if(G.end&&cur==null)h+='<div class="card" style="text-align:center"><span class="soft">내 점수</span><div class="big">'+score(S.p)+'점</div><p>가장 긴 줄 <b>'+best(S.p)+'칸</b></p><p class="note">'+(sent?'✔ 선생님 화면에 보냈어요':'선생님 화면으로 보내는 중…')+'</p></div>';
     else if(cur!=null)h+='<div class="card" style="text-align:center;gap:4px"><span class="soft">이 숫자를 놓을 칸을 눌러요'+(pend.length>1?' (밀린 숫자 '+pend.length+'개)':'')+'</span><div class="now" style="font-size:5rem">'+cur+'</div></div>';
     else h+='<div class="wait">'+(G.d.length?'✔ 놓았어요! 다음 숫자를 기다려요':'👀 선생님이 첫 숫자를 부르면 시작해요')+'</div>';
@@ -157,7 +157,7 @@ function teamBars(){
     var am=Math.max.apply(null,av.map(function(x){return x.a}))||1;h+=av.map(function(x){return '<div class="tbar"><b style="color:'+COLORS[x.k%8]+'">'+esc(x.t)+'</b><span class="tr"><i style="width:'+(x.a/am*100)+'%;background:'+COLORS[x.k%8]+'"></i></span><span class="num">'+x.a+'점</span></div>'}).join('')}
   return h}
 function render(){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 수업 게임</small><h1>🔢 스트림 게임</h1></div><a href="./">← 도구 모음</a></div>'+tabs();
+  var h='<div class="top"><div class="brand"><small>수업 게임</small><h1>🔢 스트림 게임</h1></div><a href="./">← 도구 모음</a></div>'+tabs();
   if(TAB==='rule'){h+=ruleHtml()}
   else if(!G.id){
     h+='<div class="card">'+RULE+'<div class="row"><b>칸 수</b>'+[10,15,20].map(function(n){return '<button class="btn" data-n="'+n+'" aria-pressed="'+(PRE===n)+'">'+n+'칸</button>'}).join('')+'</div>'+

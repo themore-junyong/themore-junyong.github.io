@@ -186,7 +186,7 @@ function course(){
 }
 var app=document.getElementById('app');
 function render(){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 비즈니스 매너</small></div><a href="./">← 도구 모음</a></div><h1>첫 출근 미리 해 보기</h1>'+
+  var h='<div class="top"><div class="brand"><small>비즈니스 매너</small></div><a href="./">← 도구 모음</a></div><h1>첫 출근 미리 해 보기</h1>'+
     '<div class="tabs" style="grid-template-columns:1fr 1fr">'+['① 상황 퀴즈','② 첫 출근 3코스'].map(function(t,i){return '<button data-tab="'+i+'" aria-pressed="'+(S.tab===i)+'">'+t+'</button>'}).join('')+'</div>';
   app.innerHTML=h+[quiz,course][S.tab]();
 }

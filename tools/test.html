@@ -115,14 +115,14 @@ var id=new URLSearchParams(location.search).get('t'), T=TS[id];
 var LK=['전혀\n아니다','아니다','보통','그렇다','매우\n그렇다'];
 var PER=6;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(){return '<div class="top"><div class="brand"><small>위듀케이션 · 자가진단</small></div><a href="test.html">← 검사 목록</a></div>'+tabs()}
+function head(){return '<div class="top"><div class="brand"><small>자가진단</small></div><a href="test.html">← 검사 목록</a></div>'+tabs()}
 function tabs(){ // 같은 묶음(group)의 검사끼리 위에서 바로 넘어감
   if(!T)return '';var g=T.group,L=Object.keys(TS).filter(function(k){return TS[k].group===g});if(L.length<2)return '';
   return '<nav data-room-hide class="tabs noprint" aria-label="'+esc(g)+'">'+L.map(function(k){return '<a href="?t='+k+'"'+(k===id?' aria-current="page"':'')+'>'+TS[k].emoji+' '+esc(TS[k].title)+'</a>'}).join('')+'</nav>'}
 
 /* 검사 목록 */
 if(!T){
-  var h='<div class="top"><div class="brand"><small>위듀케이션 · 자가진단</small></div><a href="./">← 도구 모음</a></div><div><h1>나를 알아보는 검사</h1><p class="soft">수업용 자가진단이에요. 공식 검사는 아니지만, 심리학 이론을 바탕으로 문항을 새로 만들었어요. 응답은 이 휴대폰에만 저장돼요.</p></div>';
+  var h='<div class="top"><div class="brand"><small>자가진단</small></div><a href="./">← 도구 모음</a></div><div><h1>나를 알아보는 검사</h1><p class="soft">수업용 자가진단이에요. 공식 검사는 아니지만, 심리학 이론을 바탕으로 문항을 새로 만들었어요. 응답은 이 휴대폰에만 저장돼요.</p></div>';
   var groups={};Object.keys(TS).forEach(function(k){var g=TS[k].group||'기타';(groups[g]=groups[g]||[]).push(k)});
   Object.keys(groups).forEach(function(g){
     h+='<span class="label">'+esc(g)+'</span><div class="grid">'+groups[g].map(function(k){var t=TS[k],done=load(k).res;
@@ -218,7 +218,7 @@ function reliab(){ // 응답 신뢰도: 한 가지 답만 몰아 찍었는지, �
   return {lv:bad?'낮음':mid?'보통':'좋음',cls:bad?'bad':'ok',why:why,secs:secs}}
 function reportHead(){
   var r=reliab(),d=new Date(S.t1||Date.now()),pad=function(n){return ('0'+n).slice(-2)},nick=(window.TM_ROOM&&TM_ROOM.get&&TM_ROOM.get()&&TM_ROOM.get().nick)||'';
-  var h='<div class="card"><div class="rep-h"><div><span class="label">위듀케이션 자가진단 결과지</span><div class="t">'+T.emoji+' '+esc(T.title)+'</div></div><span class="soft" style="font-size:.85rem">No. '+esc(S.no||'-')+'</span></div>'+
+  var h='<div class="card"><div class="rep-h"><div><span class="label">자가진단 결과지</span><div class="t">'+T.emoji+' '+esc(T.title)+'</div></div><span class="soft" style="font-size:.85rem">No. '+esc(S.no||'-')+'</span></div>'+
    '<div class="rep-meta"><div><span>검사일</span>'+d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'</div>'+
    (nick?'<div><span>이름</span>'+esc(nick)+'</div>':'')+
    '<div><span>문항 수</span>'+ITEMS.length+'문항</div>'+
