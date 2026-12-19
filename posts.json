@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-19T06:18:06.150978+00:00",
+ "updated": "2026-12-19T13:13:35.497691+00:00",
  "posts": [
+  {
+   "kind": "강의",
+   "src": "naver",
+   "title": "특성화고 자기소개서 수업 후기 | 성장과정은 '최근 장면 하나'면 충분하다 (경주 고등학교 강의)",
+   "link": "https://blog.naver.com/fiveluck_/224523158796?fromRss=true&trackingCode=rss",
+   "date": "2026-12-19T12:17:51+00:00",
+   "summary": "성장과정은 몇 살 때 이야기부터 써야 할까요? 태어날 때부터? 초등학교 때부터? 이날 정답은 \"최근 장면 하나\"였어요. 안녕하세요, 강사 김준용입니다. 10월 1…",
+   "image": "https://blogthumb.pstatic.net/MjAyNjEyMTlfMjg1/MDAxNzk3NjgyNTkxMDkz.PQSQpv0oXPSPeGyBx9FRAD_wAnVu7Xa_RfJTXKWYAUQg.sX50Pnl6cV0zpogMU2q_rCzRmjcURl3YlKp7M4dy72Ag.PNG/image.png?type=s3",
+   "cat": "강의 후기"
+  },
   {
    "kind": "말씀",
    "src": "tistory",
@@ -1423,7 +1433,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
