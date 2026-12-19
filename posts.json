@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-19T01:16:41.845353+00:00",
+ "updated": "2026-12-19T06:18:06.150978+00:00",
  "posts": [
+  {
+   "kind": "말씀",
+   "src": "tistory",
+   "title": "메모리 두 세트 꽂았다가 컴퓨터가 꺼진 이야기, 더하기보다 빼기",
+   "link": "https://changenavigator.tistory.com/entry/%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%91%90-%EC%84%B8%ED%8A%B8-%EA%BD%82%EC%95%98%EB%8B%A4%EA%B0%80-%EC%BB%B4%ED%93%A8%ED%84%B0%EA%B0%80-%EA%BA%BC%EC%A7%84-%EC%9D%B4%EC%95%BC%EA%B8%B0-%EB%8D%94%ED%95%98%EA%B8%B0%EB%B3%B4%EB%8B%A4-%EB%B9%BC%EA%B8%B0",
+   "date": "2026-12-18T22:00:10+00:00",
+   "summary": "좋은 걸 더하면, 더 좋아질까요? 지난달 초 제 컴퓨터가 갑자기 꺼져 버렸어요. 강의 자료도, 영상 작업도 다 그 안에 있었죠. 새로 컴퓨터를 맞추면서 겪은 일이…",
+   "image": "https://blog.kakaocdn.net/dn/cVcEeN/dJMcabGFusv/uU2QAPKkkkJ6FArZbj4hLk/img.png",
+   "cat": "브랜딩"
+  },
   {
    "kind": "영상",
    "src": "youtube",
@@ -1414,6 +1424,6 @@
   }
  ],
  "errors": [
-  "tistory: <urlopen error timed out>"
+  "youtube: HTTP Error 503: Service Unavailable"
  ]
 }
