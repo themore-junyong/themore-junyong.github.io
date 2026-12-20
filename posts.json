@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:56:15.740369+00:00",
+ "updated": "2026-12-20T10:48:06.382899+00:00",
  "posts": [
   {
    "kind": "강의",
@@ -1433,7 +1433,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
