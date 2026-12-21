@@ -192,7 +192,7 @@ function result(){var s=scores(S.a),r=rank(s,S.isl),code=r[0]+r[1],same=S.isl.le
     ORD.map(function(k){return tbar(T[k].e+' '+T[k].n,s[k],100,s[k]+'점',T[k].c)}).join('')+'</div>';
   if(S.isl.length)h+='<div class="card"><h3>🏝 섬과 비교하기</h3><p>내가 고른 섬: '+S.isl.map(function(k,i){return (i+1)+'순위 <b>'+T[k].isl+'</b> = '+T[k].n}).join(', ')+'</p><p>'+(same?'✨ 고른 섬과 문항 결과가 맞아요. 흥미가 또렷한 편이에요.':'🤔 고른 섬과 문항 1위가 달라요. 둘 다 내 모습일 수 있어요. 두 유형의 직무를 함께 살펴봐요.')+'</p></div>';
   h+=[r[0],r[1]].map(function(k,i){var t=T[k];return '<div class="tc mine" style="border-left-color:'+t.c+'"><h3>'+(i+1)+'위 '+t.e+' '+t.n+' <span>'+t.like+'</span></h3><p><b>회사에서는:</b> '+t.dept+'</p><p><b>직무 예시:</b> '+t.jobs+'</p><p><b>강점:</b> '+t.good+'</p><p><b>면접 한 줄:</b> '+t.say+'</p></div>'}).join('');
-  h+=ONE+(ROOM?'<button class="btn pri" data-a="send">📤 강사님께 다시 보내기</button>':'')+'<button class="btn" data-a="redo">문항 다시 하기</button>';
+  h+=ONE+(ROOM?'<button class="btn pri" data-a="send">📤 강사에게 다시 보내기</button>':'')+'<button class="btn" data-a="redo">문항 다시 하기</button>';
   return h}
 function items(){
   if(TEACH){var n=HR.length,av={},c={};ORD.forEach(function(k){av[k]=n?Math.round(HR.reduce(function(a,x){return a+(x.s[k]||0)},0)/n):0;c[k]=0});HR.forEach(function(x){if(x.c)c[x.c[0]]=(c[x.c[0]]||0)+1});

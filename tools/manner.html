@@ -155,12 +155,12 @@ function tQuiz(){
   teams().forEach(function(t){var M=L.filter(function(x){return x.team===t}),m=[0,0,0];M.forEach(function(x){m[+x.p[S.i]]++});h+=bar(t,M.length?m.map(function(v,j){return seg(v,M.length,REV?(j===q.a?'#2e8b4c':'#9aa0ab'):COL[j],K[j]+' '+v)}).join(''):'',M.length+'명')});
   if(REV){var ok=n[q.a];h+='<div class="ans"><b>정답: '+K[q.a]+'</b> · 맞힌 교육생 '+ok+'명'+(L.length?' ('+Math.round(ok/L.length*100)+'%)':'')+'<br>'+q.e+'</div>'}
   return h+'<div style="display:flex;gap:8px;flex-wrap:wrap">'+(S.i?'<button class="btn" data-a="tprev">← 이전</button>':'')+'<button class="btn" data-a="trev">'+(REV?'정답 가리기':'정답 공개')+'</button><button class="btn pri" data-a="tnext">'+(S.i===Q.length-1?'결과 보기 →':'다음 상황 →')+'</button></div>'+
-   '<p class="note">교육생 폰은 강사님이 넘길 때 같이 넘어가요. 정답을 공개하면 교육생 답은 마감돼요. 정답이 나오면 그 자리에서 다 같이 한 번 해 보기(인사·명함·전화 첫마디).</p></div>';
+   '<p class="note">교육생 폰은 강사가 넘길 때 같이 넘어가요. 정답을 공개하면 교육생 답은 마감돼요. 정답이 나오면 그 자리에서 다 같이 한 번 해 보기(인사·명함·전화 첫마디).</p></div>';
 }
 function sQuiz(){
   if(S.i>=Q.length)return '<div class="card"><p class="soft" style="text-align:center">비즈니스 매너 퀴즈</p><div class="big">'+okN()+' / '+Q.length+'</div>'+ONE+'</div>';
   var q=Q[S.i],p=S.picks[S.i],done=p!=null,h='<div class="card">'+head(S.i)+choices(q,p,'live');
-  if(REV)h+='<div class="ans'+(p===q.a?'':' bad')+'"><b>'+(!done?'정답은 '+K[q.a]+'!':p===q.a?'정답!':'아쉬워요!')+'</b> '+q.e+'</div><p class="wait">강사님이 다음 상황으로 넘겨 줄 거예요</p>';
+  if(REV)h+='<div class="ans'+(p===q.a?'':' bad')+'"><b>'+(!done?'정답은 '+K[q.a]+'!':p===q.a?'정답!':'아쉬워요!')+'</b> '+q.e+'</div><p class="wait">강사가 다음 상황으로 넘겨 줄 거예요</p>';
   else h+='<p class="wait">'+(done?'✔ 보냈어요! 바꾸려면 다른 답을 눌러요':'답을 하나 골라요')+'</p>';
   return h+'</div>';
 }
@@ -181,7 +181,7 @@ function course(){
   h+='<div class="card"><h3>'+c.t+' <span class="note">'+c.who+'</span></h3><div class="f"><label for="who">해 본 친구 이름</label><input id="who" maxlength="12" value="'+esc(S.who)+'" placeholder="예: 민준"></div><div class="chk">'+
     c.k.map(function(t,j){return '<div class="ci"><div class="seg" style="grid-template-columns:1fr auto;align-items:center"><b>'+(j+1)+'. '+esc(t)+'</b><button data-k="'+j+'" data-v="'+(ck[j]?2:1)+'" aria-pressed="'+!!ck[j]+'" style="min-width:5.5em">'+(ck[j]?'✔ 해냄':'아직')+'</button></div></div>'}).join('')+
     '</div><div class="meter"><i style="width:'+(n/c.k.length*100)+'%;background:var(--ok)"></i></div><p><b style="font-size:1.3rem">'+n+' / '+c.k.length+'</b> '+(n===c.k.length?'🎉 완벽해요!':'<span class="soft">못 한 것은 한 번 더 해 보고 체크</span>')+'</p>'+
-    (ROOM?'<button class="btn pri" data-a="send">📤 강사님께 보내기</button>':'')+'<button class="btn" data-a="next">다음 친구 (체크 지우기)</button></div>';
+    (ROOM?'<button class="btn pri" data-a="send">📤 강사에게 보내기</button>':'')+'<button class="btn" data-a="next">다음 친구 (체크 지우기)</button></div>';
   return h+ONE;
 }
 var app=document.getElementById('app');

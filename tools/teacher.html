@@ -172,7 +172,7 @@ const GROUPS=[
  ['AI 수업',[
   ['q','ai.html','🤖 AI 수업 도구 6종','프롬프트 연습장 · AI 거짓말 찾기 · 요청문 만들기 등']]],
  ['창업 · 재도전 클리닉',[
-  ['q','startup.html','🚀 창업 재도전 클리닉 (처음 화면)','M1~M5 단계 목록 · 교육생이 단계마다 강사님께 보내기'],
+  ['q','startup.html','🚀 창업 재도전 클리닉 (처음 화면)','M1~M5 단계 목록 · 교육생이 단계마다 강사에게 보내기'],
   ['q','startup.html?h=m1','🧭 M1 진단 · 사전 역량 점검','지난 평가 지적 + 24문항 → 약한 곳 2곳 · 미리보기 탭에 반 통계'],
   ['q','startup.html?h=m2','💡 M2 아이디어 구체화','문제 정의 · 고객 페르소나 · BM 캔버스 9칸'],
   ['q','startup.html?h=m3','📈 M3 시장 검증','TAM·SAM·SOM 계산 · 경쟁 분석 · 고객 인터뷰 질문'],
@@ -199,7 +199,7 @@ function render(){
      '<button class="btn pri big" data-a="make"'+(S.busy?' disabled':'')+'>'+(S.busy?'만드는 중…':'🏠 방 만들기')+'</button>'+(S.note?'<p class="bad">'+esc(S.note)+'</p>':'')+'</div>';
   }else{
     const left=Math.max(0,Math.round((S.exp-Date.now())/60000));
-    h+='<div class="card" style="align-items:center;text-align:center"><span class="soft">'+esc(S.name||'강사')+' 강사님의 오늘 방</span><div class="pinbig">'+S.pin+'</div>'+
+    h+='<div class="card" style="align-items:center;text-align:center"><span class="soft">'+esc(S.name||'강사')+' 강사의 오늘 방</span><div class="pinbig">'+S.pin+'</div>'+
      '<span class="soft">교육생 입장 주소: '+esc(SITE.replace('https://',''))+'?r='+S.pin+' · '+Math.floor(left/60)+'시간 '+(left%60)+'분 남음</span>'+
      '<div class="row" style="justify-content:center"><button class="btn pri big" data-a="qr">📱 빔에 교육생 QR 크게 띄우기</button><button class="btn" data-a="new">⏹ 방 종료</button></div>'+
      '<span class="note">이 탭을 켜 두는 동안 방이 열려 있어요. 방 종료를 누르거나 이 탭을 닫으면 3분 안에 교육생 화면도 "수업이 끝났어요"로 끊겨요.</span></div>'+
@@ -210,7 +210,7 @@ function render(){
      '<div class="chips" role="group" aria-label="누르면"><button data-mode="push" aria-pressed="'+(S.mode!=='qr')+'">📲 교육생 화면 바로 바꾸기</button><button data-mode="qr" aria-pressed="'+(S.mode==='qr')+'">🔳 활동 QR 띄우기 (늦게 온 교육생)</button>'+
      '<button data-q="home" data-qn="🏠 첫 화면">🏠 교육생 화면 첫 화면으로</button></div>'+
      (S.goName?'<p class="note">지금 교육생 화면: <b>'+esc(S.goName)+'</b></p>':'')+
-     (MY?'<div class="row" style="justify-content:space-between;align-items:center"><span class="note">☁️ <b>'+esc(S.name||'')+' 강사님의 수업함</b> · 초대코드에 저장돼요(다른 컴퓨터에서도 그대로)</span><button class="btn" data-a="fav">'+(S.favEdit?'✔ 다 골랐어요':'⭐ 자주 쓰는 것 고르기')+'</button></div>':'')+
+     (MY?'<div class="row" style="justify-content:space-between;align-items:center"><span class="note">☁️ <b>'+esc(S.name||'')+' 강사의 수업함</b> · 초대코드에 저장돼요(다른 컴퓨터에서도 그대로)</span><button class="btn" data-a="fav">'+(S.favEdit?'✔ 다 골랐어요':'⭐ 자주 쓰는 것 고르기')+'</button></div>':'')+
      '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="gord">'+(S.gEdit?'✔ 순서 다 바꿨어요':'↕ 묶음 순서 바꾸기')+'</button></div>'+
      (S.gEdit?'<div class="list">'+GSORT().map((g,i,L)=>'<div class="gord"><b>'+g[0]+' <span class="note">'+g[1].length+'</span></b><span class="row" style="gap:6px"><button class="btn" data-gm="'+i+'" data-gd="-1" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button class="btn" data-gm="'+i+'" data-gd="1" aria-label="아래로"'+(i<L.length-1?'':' disabled')+'>▼</button></span></div>').join('')+'<span class="note">💻 이 컴퓨터에 저장돼요</span></div>':'')+
      (!S.favEdit&&FAV().length?(()=>{const all=[].concat.apply([],GROUPS.map(g=>g[1])),L=FAV().map(k=>all.filter(a=>(a[1]||'pick')===k)[0]).filter(Boolean);return L.length?'<span class="glabel">⭐ 자주 쓰는 것</span><div class="list">'+L.map(item).join('')+'</div>':''})():'')+

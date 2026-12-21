@@ -73,7 +73,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function left(){return M&&M.end?Math.max(0,(M.end-Date.now())/1000):null}
 function fmt(s){if(M.clock==='mmss'){s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}return Math.ceil(s)+'초'}
 function render(){
-  if(!M){app.innerHTML='<div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span>강사님이 게임을 시작하면 여기에도 똑같이 보여요.</span></div>';return}
+  if(!M){app.innerHTML='<div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span>강사가 게임을 시작하면 여기에도 똑같이 보여요.</span></div>';return}
   var A=M.ask&&M.teams&&M.teams.length?M.ask:null;
   if(A){var me=window.TM_ROOM&&TM_ROOM.get(),ix=me&&me.team?M.teams.map(function(t){return t.n}).indexOf(me.team):-1;TEAM=ix>=0?ix:(TEAM!=null&&TEAM<M.teams.length?TEAM:null)}
   /* 방에 조가 있으면(강사가 방 만들 때 정함) 들어올 때 고른 조를 그대로 씀 → 여기서 다시 묻지 않음. 조가 없는 방만 여기서 고름 */

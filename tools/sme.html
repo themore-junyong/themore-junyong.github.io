@@ -144,17 +144,17 @@ function tQuiz(){
   teams().forEach(function(t){var M=L.filter(function(x){return x.team===t}),o=M.filter(function(x){return x.p[S.i]==1}).length;h+=bar(t,M.length?seg(o,M.length,'#2e8b4c','⭕ '+o)+seg(M.length-o,M.length,'#c8432f','❌ '+(M.length-o)):'',M.length+'명')});
   if(REV){var ok=q.a?nO:nX;h+='<div class="ans"><b>정답: '+(q.a?'⭕':'❌')+'</b> · 맞힌 교육생 '+ok+'명'+(L.length?' ('+Math.round(ok/L.length*100)+'%)':'')+'<br>'+q.e+'</div>'}
   return h+'<div style="display:flex;gap:8px;flex-wrap:wrap">'+(S.i?'<button class="btn" data-a="tprev">← 이전</button>':'')+'<button class="btn" data-a="trev">'+(REV?'정답 가리기':'정답 공개')+'</button><button class="btn pri" data-a="tnext">'+(S.i===OX.length-1?'결과 보기 →':'다음 문제 →')+'</button></div>'+
-   '<p class="note">교육생 폰은 강사님이 넘길 때 같이 넘어가요. 정답을 공개하면 교육생 답은 마감돼요.</p></div>';
+   '<p class="note">교육생 폰은 강사가 넘길 때 같이 넘어가요. 정답을 공개하면 교육생 답은 마감돼요.</p></div>';
 }
-/* 교육생 폰: 강사님이 넘기는 대로 */
+/* 교육생 폰: 강사가 넘기는 대로 */
 function sQuiz(){
   if(S.i>=OX.length){var ok=S.picks.filter(function(p,i){return p===OX[i].a}).length;
     return '<div class="card"><p class="soft" style="text-align:center">오해 깨기 결과</p><div class="big">'+ok+' / '+OX.length+'</div><div class="why"><b>오늘의 한 줄:</b> 중소기업은 "작고 나쁜 회사"가 아니라 <b>우리나라 일자리의 대부분</b>이에요. 중요한 건 <b>좋은 회사를 고르는 눈</b>이에요.</div><p class="wait">앞 화면에서 반 결과를 함께 봐요</p></div>'}
   var q=OX[S.i],p=S.picks[S.i],done=p!=null;
   var h='<div class="card"><span class="qno">Q'+(S.i+1)+' / '+OX.length+' · O일까 X일까?</span><p class="q">'+esc(q.q)+'</p><div class="ox">'+
     [true,false].map(function(v){var c=REV?(v===q.a?'right':(v===p?'wrong':'')):(v===p?'mine':'');return '<button data-sox="'+v+'" class="'+c+'"'+(REV?' disabled':'')+'>'+(v?'⭕':'❌')+'</button>'}).join('')+'</div>';
-  if(REV)h+='<div class="ans'+(p===q.a?'':' bad')+'"><b>'+(!done?'정답은 '+(q.a?'⭕':'❌')+'!':p===q.a?'정답!':'아쉬워요!')+'</b> '+q.e+'</div><p class="wait">강사님이 다음 문제로 넘겨 줄 거예요</p>';
-  else h+='<p class="wait">'+(done?'✔ 보냈어요! 바꾸려면 다른 쪽을 눌러요. 강사님이 정답을 공개할 때까지 기다려요':'⭕ 또는 ❌를 눌러 골라요')+'</p>';
+  if(REV)h+='<div class="ans'+(p===q.a?'':' bad')+'"><b>'+(!done?'정답은 '+(q.a?'⭕':'❌')+'!':p===q.a?'정답!':'아쉬워요!')+'</b> '+q.e+'</div><p class="wait">강사가 다음 문제로 넘겨 줄 거예요</p>';
+  else h+='<p class="wait">'+(done?'✔ 보냈어요! 바꾸려면 다른 쪽을 눌러요. 강사가 정답을 공개할 때까지 기다려요':'⭕ 또는 ❌를 눌러 골라요')+'</p>';
   return h+'</div>';
 }
 var app=document.getElementById('app');

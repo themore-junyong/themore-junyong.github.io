@@ -448,7 +448,7 @@ const CARD=L=>`
     </button>`;
 function home(){
   clearInterval(timer); G=null;
-  if(STU){app.innerHTML='<div class="stubar">👀 강사님이 단계를 고르면 여기서 바로 풀 수 있어요</div>';return}
+  if(STU){app.innerHTML='<div class="stubar">👀 강사가 단계를 고르면 여기서 바로 풀 수 있어요</div>';return}
   app.innerHTML=`
   <header class="hero">
     <h1>문제해결 <em>강건너기</em></h1>
@@ -664,7 +664,7 @@ function askRiver(){if(!window.TM_SYNC||!TM_SYNC.on||HOST)return;const id=rq();
   TM_SYNC.onAns(id,(id2,A)=>{if(id2!==RQ)return;RA=A;const b=document.getElementById('stuR');if(b)b.innerHTML=stuR()})}
 if(window.TM_SYNC&&TM_SYNC.on&&TM_SYNC.teams&&!HOST){const rt=()=>TM_SYNC.teams(T=>{RT=T||[];const b=document.getElementById('stuR');if(b)b.innerHTML=stuR()});rt();setInterval(rt,20000)}
 function stuPub(){if(!window.TM_SYNC||!TM_SYNC.on||HOST)return;askRiver();
-  if(!G){RA=[];TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',big:'단계를 고르는 중…',sub:'강사님이 단계를 고르면 내 폰으로 직접 풀어요'});return}
+  if(!G){RA=[];TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',big:'단계를 고르는 중…',sub:'강사가 단계를 고르면 내 폰으로 직접 풀어요'});return}
   TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:lab(G.L),q:G.L.title,play:'river.html?stu=1&lv='+G.li+'&q='+rq()});return;
   const L=G.L,side=k=>L.people.filter(p=>G.pos[p.i]===k).map(p=>p.e+' '+p.name);
   TM_SYNC.pub('river',{game:'🚣 문제해결 강건너기',num:lab(L),q:L.title,sub:L.short,

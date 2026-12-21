@@ -250,7 +250,7 @@ function step3(v){
       h+='<p class="wait">모인 답 '+L.length+'개</p><div class="feelL">'+L.map(function(x){return '<div>'+esc(x.f[t.id][i])+'</div>'}).join('')+'</div>'}
     else h+='<textarea data-feel="'+i+'" maxlength="80" placeholder="한 줄로 적어요">'+esc(f[i]||'')+'</textarea>';
     h+='</div>'});
-  if(!TEACH&&ROOM)h+='<button class="btn pri" data-a="feelSend">📤 강사님께 보내기 (이름 없이)</button>';
+  if(!TEACH&&ROOM)h+='<button class="btn pri" data-a="feelSend">📤 강사에게 보내기 (이름 없이)</button>';
   return h;
 }
 function step4(v){
@@ -303,7 +303,7 @@ function cert(){
     '<tr><td>📝 확인 퀴즈</td><td style="text-align:right;font-weight:900">'+(S.quizChk?qOk()+' / '+Q.length:'-')+'</td></tr></table>'+
     '<p><b>나의 다짐:</b> <span id="cP">'+esc(S.promise||'')+'</span></p><p style="text-align:right">'+today()+'</p>'+
     '<p class="note">이 확인서는 수업에서 배운 것을 스스로 정리한 기록이에요. 회사의 법정교육 이수증이 아닙니다.</p></div>';
-  h+='<div class="navb noprint"><button class="btn pri" data-a="print">🖨 인쇄 · PDF로 저장</button>'+(ROOM?'<button class="btn" data-a="certSend">📤 강사님께 보내기</button>':'')+'<button class="btn" data-go="">처음 화면</button></div>';
+  h+='<div class="navb noprint"><button class="btn pri" data-a="print">🖨 인쇄 · PDF로 저장</button>'+(ROOM?'<button class="btn" data-a="certSend">📤 강사에게 보내기</button>':'')+'<button class="btn" data-go="">처음 화면</button></div>';
   return h;
 }
 

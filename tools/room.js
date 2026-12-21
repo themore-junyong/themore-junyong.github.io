@@ -39,10 +39,10 @@
     return '연결이 잠깐 끊겼어요. 다시 눌러 주세요'}
   function alive(r){ // 방 문서 → 살아 있나
     if(!r)return '없는 방 번호예요. 강사 화면의 번호를 다시 확인해 주세요.';
-    if(r.closed)return '강사님이 방을 종료했어요.';
+    if(r.closed)return '강사가 방을 종료했어요.';
     var now=Date.now();
     if(!r.exp||r.exp.toMillis()<now)return '시간이 지나 끝난 방이에요.';
-    if(!r.hb||now-r.hb.toMillis()>STALE)return '강사 화면이 꺼져 있어요. 강사님이 방을 열면 다시 들어와 주세요.';
+    if(!r.hb||now-r.hb.toMillis()>STALE)return '강사 화면이 꺼져 있어요. 강사가 방을 열면 다시 들어와 주세요.';
     return '';
   }
   function info(pin){ // 방 문서(조 이름 teams 포함). 없거나 끝났으면 bad에 이유
@@ -70,7 +70,7 @@
     var r=get();if(!r||TEACH)return Promise.resolve(false);
     return boot().then(function(b){
       return write(b,b.F.doc(b.db,'rooms',r.pin,'work',b.uid+'_'+tool),{tool:tool,nick:r.nick,team:r.team||'',title:String(title||'').slice(0,80),body:String(body||'').slice(0,6000),t:b.F.serverTimestamp()});
-    }).then(function(){if(!quiet)toast('✔ 강사님께 보냈어요');return true},function(e){if(!quiet)toast('강사님께 보내지 못했어요. '+why(e),true);return false});
+    }).then(function(){if(!quiet)toast('✔ 강사에게 보냈어요');return true},function(e){if(!quiet)toast('강사에게 보내지 못했어요. '+why(e),true);return false});
   }
   /* 게임 응답(아이스브레이킹 밸런스 선택·퀴즈 답): 방 문서 q가 열려 있을 때 ans/{q.id}_{uid} 1개(다시 보내면 덮어씀). 강사 노트북만 읽음 */
   function answer(qid,v){
@@ -102,7 +102,7 @@
     if(g.to===here())return;
     var dest=g.to==='home'?'./':g.to.charAt(0)==='#'?'./'+g.to:g.to+(g.to.indexOf('?')<0?'?':'&')+'r='+r.pin;
     if(window.TM_HOLD){var e=document.getElementById('tmNext');if(e)e.remove();e=document.createElement('a');e.id='tmNext';e.href=dest;
-      e.textContent='👉 강사님이 다음 활동을 열었어요. 결과를 다 봤으면 눌러요';
+      e.textContent='👉 강사가 다음 활동을 열었어요. 결과를 다 봤으면 눌러요';
       e.style.cssText='position:fixed;left:8px;right:8px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:60;background:#4e6bf1;color:#fff;font:700 15px system-ui;padding:14px;border-radius:10px;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)';
       document.body.appendChild(e);return}
     location.href=g.to==='home'?'./':g.to.charAt(0)==='#'?'./'+g.to:g.to+(g.to.indexOf('?')<0?'?':'&')+'r='+r.pin;
@@ -140,7 +140,7 @@
     o.addEventListener('click',function(e){var t=e.target;if(t===o||t.tagName==='BUTTON'&&!t.dataset.t){o.remove();return}if(t.dataset&&t.dataset.t!=null){setTeam(t.dataset.t);o.remove();toast('✔ '+t.dataset.t+'(으)로 바꿨어요');try{window.dispatchEvent(new Event('tm-team'))}catch(x){}}});
     document.body.appendChild(o);
     info(r.pin).then(function(x){var b=document.getElementById('tmTP');if(!b)return;
-      b.innerHTML=x.teams.length?x.teams.map(function(n){var on=n===r.team;return '<button data-t="'+String(n).replace(/[&<>"]/g,'')+'" style="border:2px solid #4e6bf1;background:'+(on?'#4e6bf1':'#fff')+';color:'+(on?'#fff':'#222')+';border-radius:8px;padding:14px;font:900 17px system-ui">'+String(n).replace(/[&<>"]/g,'')+'</button>'}).join(''):'<span style="grid-column:1/-1;color:#666">강사님이 아직 조 이름을 정하지 않았어요.</span>'},function(){});
+      b.innerHTML=x.teams.length?x.teams.map(function(n){var on=n===r.team;return '<button data-t="'+String(n).replace(/[&<>"]/g,'')+'" style="border:2px solid #4e6bf1;background:'+(on?'#4e6bf1':'#fff')+';color:'+(on?'#fff':'#222')+';border-radius:8px;padding:14px;font:900 17px system-ui">'+String(n).replace(/[&<>"]/g,'')+'</button>'}).join(''):'<span style="grid-column:1/-1;color:#666">강사가 아직 조 이름을 정하지 않았어요.</span>'},function(){});
   }
   function onRoom(cb){ // 방 문서 실시간(play.html: 강사 게임 화면 따라 보기)
     var r=get();if(!r)return;boot().then(function(b){b.F.onSnapshot(b.F.doc(b.db,'rooms',r.pin),function(d){cb(d.exists()?d.data():null)},function(){})}).catch(function(){});

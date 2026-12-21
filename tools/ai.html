@@ -152,7 +152,7 @@ function statBox(kind){if(!statOn())return '';var R=(SW||[]).filter(function(x){
 function head(t){return '<div class="top"><div class="brand"><small>AI 수업 도구</small></div><a href="'+(V==='home'?'./':'#')+'">← '+(V==='home'?'도구 모음':'AI 수업 도구')+'</a></div>'+(t?'<h1>'+t+'</h1>':'')}
 function codeCard(){
   if(CODE.ok)return '<p class="note ok">✔ 초대코드 '+esc(CODE.code)+(CODE.name?' · '+esc(CODE.name):'')+' <button class="btn" data-a="recode" style="padding:2px 8px;font-size:.8rem">바꾸기</button></p>';
-  return '<div class="card"><h3>초대코드</h3><p class="soft">AI를 쓰는 활동이라 강사님이 알려 준 코드가 필요해요.</p><div class="btns"><input id="code" value="'+esc(CODE.code||'')+'" placeholder="예: OSAN-1106" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:10px 12px;text-transform:uppercase"><button class="btn pri" data-a="code">확인</button></div>'+(CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'')+(!AI?'<p class="note">연결 준비 중…</p>':'')+'</div>';
+  return '<div class="card"><h3>초대코드</h3><p class="soft">AI를 쓰는 활동이라 강사가 알려 준 코드가 필요해요.</p><div class="btns"><input id="code" value="'+esc(CODE.code||'')+'" placeholder="예: OSAN-1106" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:10px 12px;text-transform:uppercase"><button class="btn pri" data-a="code">확인</button></div>'+(CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'')+(!AI?'<p class="note">연결 준비 중…</p>':'')+'</div>';
 }
 function lab(p){busy=true;note='';render();return AI.lab(Object.assign({code:CODE.code},p)).finally(function(){busy=false})}
 
@@ -276,7 +276,7 @@ function future(){
   var F=st.fut||(st.fut={job:'',r:''});
   var h=head('⚡ 내 직무 미래 지도')+'<div class="why">AI가 들어오면 일자리가 "사라진다"보다 <b>일의 내용이 바뀐다</b>가 더 정확해요. 내 직무에서 무엇이 바뀌고, 지금 무엇을 키워야 할지 알아봐요.</div>'+codeCard();
   h+='<div class="card"><div class="f"><label for="job">관심 직무</label><input id="job" maxlength="60" value="'+esc(F.job)+'" placeholder="예: 반도체 장비 엔지니어, 간호조무사, 사무직"></div><button class="btn pri" data-a="fut"'+(CODE.ok&&!busy?'':' disabled')+'>🗺️ 미래 지도 그리기</button>'+(busy?'<p class="note">AI가 생각하는 중… (10~30초)</p>':'')+(note?'<p class="note bad">'+esc(note)+'</p>':'')+'</div>';
-  if(F.r)h+='<div class="card"><h3>'+esc(F.job)+'의 미래 지도</h3><div class="out">'+esc(F.r)+'</div><p class="note">AI가 일반적인 흐름으로 예상한 내용이에요. 정답이 아니니 강사님·현직자 이야기와 함께 보세요.</p></div>'+
+  if(F.r)h+='<div class="card"><h3>'+esc(F.job)+'의 미래 지도</h3><div class="out">'+esc(F.r)+'</div><p class="note">AI가 일반적인 흐름으로 예상한 내용이에요. 정답이 아니니 강사·현직자 이야기와 함께 보세요.</p></div>'+
     '<div class="card"><h3>✍ 나의 다짐 한 줄</h3><p class="soft">위 "키울 역량" 중 하나를 골라, 이번 달에 할 행동으로 적어 보세요. 예) "엑셀 자격증 시험을 12월에 접수한다"</p></div>';
   return h;
 }

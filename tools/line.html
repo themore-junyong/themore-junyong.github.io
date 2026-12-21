@@ -87,13 +87,13 @@ function runs(P){var R=[],cur=[];for(var i=0;i<P.length;i++){var v=P[i];if(v==nu
   if(cur.length&&v>P[i-1])cur.push(i);else{if(cur.length)R.push(cur);cur=[i]}}if(cur.length)R.push(cur);return R}
 function score(P){return runs(P).reduce(function(s,r){return s+r.length*r.length},0)}
 function best(P){return runs(P).reduce(function(m,r){return Math.max(m,r.length)},0)}
-var RULE='<div class="why"><b>규칙</b> · 강사님이 1~40 중 숫자를 하나씩 불러요. 부를 때마다 <b>내 칸 중 한 곳</b>에 써요. <b>한 번 쓰면 못 바꿔요.</b><br>다 부르면 <b>왼쪽 → 오른쪽으로 계속 커지는 줄</b>마다 점수: 줄 길이 × 줄 길이 (3칸 줄 = 9점, 5칸 줄 = 25점). 빈칸이나 작아지는 곳에서 줄이 끊겨요.</div>';
+var RULE='<div class="why"><b>규칙</b> · 강사가 1~40 중 숫자를 하나씩 불러요. 부를 때마다 <b>내 칸 중 한 곳</b>에 써요. <b>한 번 쓰면 못 바꿔요.</b><br>다 부르면 <b>왼쪽 → 오른쪽으로 계속 커지는 줄</b>마다 점수: 줄 길이 × 줄 길이 (3칸 줄 = 9점, 5칸 줄 = 25점). 빈칸이나 작아지는 곳에서 줄이 끊겨요.</div>';
 /* 📖 설명 탭: 진행 순서 + 예시 판(10칸) + 점수표 + 잘하는 법 */
 var EX=[3,8,12,15,22,19,5,26,31,38],EXR=[0,0,0,0,0,1,2,2,2,2];
 function ruleHtml(){
   return '<div class="card"><h2>📖 스트림 게임, 이렇게 해요</h2><ol class="steps">'+
    '<li>각자 <b>빈칸 10~20개</b>를 받아요. (폰 화면 또는 종이에 칸 그리기)</li>'+
-   '<li>강사님이 <b>1~40 중 숫자를 하나</b> 뽑아요. 같은 숫자는 두 번 안 나와요.</li>'+
+   '<li>강사가 <b>1~40 중 숫자를 하나</b> 뽑아요. 같은 숫자는 두 번 안 나와요.</li>'+
    '<li>모두 그 숫자를 <b>내 칸 중 아무 곳</b>에 써요. <b>한 번 쓰면 못 바꿔요.</b></li>'+
    '<li>칸이 다 찰 때까지 반복해요. 그다음 점수를 세요.</li></ol></div>'+
   '<div class="card"><h2>🧮 점수 세는 법</h2><p style="font-size:1.15rem">왼쪽 → 오른쪽으로 <b>계속 커지는 줄</b>을 찾아요. 줄마다 <b>칸 수 × 칸 수</b>가 점수예요. 작아지는 곳에서 줄이 끊겨요.</p>'+
@@ -115,12 +115,12 @@ if(STU){
   var G=null,K='',S={p:[],u:0},sent=false,lastQ=null;
   function load(){K='line-s-'+G.id;S=lsGet(K,null)||{p:Array(G.n).fill(null),u:0};if(S.p.length!==G.n)S={p:Array(G.n).fill(null),u:0}}
   function stuRender(){
-    if(!G){app.innerHTML='<div class="top"><div class="brand"><small>스트림 게임</small></div></div><div class="wait">👀 강사님이 게임을 시작하면 여기에 칸이 나와요</div>'+RULE;return}
+    if(!G){app.innerHTML='<div class="top"><div class="brand"><small>스트림 게임</small></div></div><div class="wait">👀 강사가 게임을 시작하면 여기에 칸이 나와요</div>'+RULE;return}
     var pend=G.d.slice(S.u),cur=pend.length?pend[0]:null,R=runs(S.p),inRun={};R.forEach(function(r){if(r.length>1)r.forEach(function(i){inRun[i]=1})});
     var h='<div class="top"><div class="brand"><small>스트림 게임</small></div><span class="note">'+G.d.length+' / '+G.n+'번째 숫자</span></div>';
     if(G.end&&cur==null)h+='<div class="card" style="text-align:center"><span class="soft">내 점수</span><div class="big">'+score(S.p)+'점</div><p>가장 긴 줄 <b>'+best(S.p)+'칸</b></p><p class="note">'+(sent?'✔ 강사 화면에 보냈어요':'강사 화면으로 보내는 중…')+'</p></div>';
     else if(cur!=null)h+='<div class="card" style="text-align:center;gap:4px"><span class="soft">이 숫자를 놓을 칸을 눌러요'+(pend.length>1?' (밀린 숫자 '+pend.length+'개)':'')+'</span><div class="now" style="font-size:5rem">'+cur+'</div></div>';
-    else h+='<div class="wait">'+(G.d.length?'✔ 놓았어요! 다음 숫자를 기다려요':'👀 강사님이 첫 숫자를 부르면 시작해요')+'</div>';
+    else h+='<div class="wait">'+(G.d.length?'✔ 놓았어요! 다음 숫자를 기다려요':'👀 강사가 첫 숫자를 부르면 시작해요')+'</div>';
     h+='<div class="card"><div class="slots">'+S.p.map(function(v,i){var c=v!=null?'full'+(inRun[i]?' run':''):(cur!=null?'go':'');return '<button data-s="'+i+'" class="'+c+'"'+(v!=null||cur==null?' aria-disabled="true"':'')+' aria-label="'+(i+1)+'번 칸'+(v!=null?' '+v:' 빈칸')+'"><small>'+(i+1)+'</small>'+(v!=null?v:'')+'</button>'}).join('')+
       '</div><p class="note">지금 점수 <b>'+score(S.p)+'점</b> · 초록 테두리 = 이어진 줄</p></div>'+(G.rule?ruleHtml():G.d.length<2?RULE:'');
     app.innerHTML=h;

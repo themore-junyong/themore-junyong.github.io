@@ -147,7 +147,7 @@ function render(){
 }
 function codeCard(){
   if(!AI)return '<div class="card"><p>잠시만요, 연결하는 중이에요…</p></div>';
-  return '<div class="card"><div class="f"><label for="codeIn">초대코드</label><span class="hint">강사님이 알려 준 코드를 넣으세요.</span>'+
+  return '<div class="card"><div class="f"><label for="codeIn">초대코드</label><span class="hint">강사가 알려 준 코드를 넣으세요.</span>'+
    '<div class="btns"><input type="text" id="codeIn" value="'+esc(CODE.code)+'" placeholder="예: OSAN-1106" autocapitalize="characters" style="flex:1;min-width:0;max-width:240px"><button class="btn pri" id="codeBtn">확인</button></div>'+
    (CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'')+'</div></div>';
 }

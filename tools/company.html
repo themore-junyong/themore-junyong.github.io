@@ -113,7 +113,7 @@ button{cursor:pointer}
 (function(){
 /* 좋은 회사 찾기 (11/19 강릉 6·7교시와 같은 흐름)
    ① 조건 경매: 강사 화면 = 경매판(조마다 가짜 100만 원, 카드 10장, 10만 원씩, 기록은 강사 노트북). 교육생 폰 = 작전 회의(꼭 살 3장·낼 돈) + 우리 조가 산 조건 체크
-   ② 기업 탐정 보고서: 산 조건으로 진짜 회사 1곳 → 7칸 보고서 → 강사님께 보내기(work company) → 강사 화면에서 조별로 크게 띄워 2분 발표
+   ② 기업 탐정 보고서: 산 조건으로 진짜 회사 1곳 → 7칸 보고서 → 강사에게 보내기(work company) → 강사 화면에서 조별로 크게 띄워 2분 발표
    ③ 찾는 곳: 고용24 강소기업 등 */
 var CARDS=['첫 월급이 세후 280만 원 이상','집에서 20분 안에 출근','선배가 1:1로 기술을 제대로 가르쳐 준다','회사가 대학 학비를 대 준다','기숙사·밥 제공','야근이 거의 없다 (6시 퇴근)','매년 매출이 커지는 회사','팀 분위기가 좋다 (선배들이 오래 다님)','주 4.5일 근무','자격증을 따면 수당이 나온다'];
 var EM=['💰','🏠','🛠','🎓','🍚','🌙','📈','🤝','📅','📜'];
@@ -201,7 +201,7 @@ function report(){
   h+='<div class="card"><h3>7. 리뷰 · 결론</h3>'+F('good','리뷰 좋은 말 1개','예: 선배들이 친절하게 가르쳐 줌',r.good,1)+F('bad','리뷰 걱정되는 말 1개','예: 바쁜 달에는 야근이 있음',r.bad,1)+
     '<b>우리 결론: 이 회사,</b><div class="chips"><button data-end="y" aria-pressed="'+(r.end==='y')+'">👍 가 볼 만하다</button><button data-end="n" aria-pressed="'+(r.end==='n')+'">🙅 아니다</button></div>'+F('why','왜냐하면','예: 기술을 1:1로 가르쳐 주고, 직원 수가 3년째 늘고 있어서',r.why,1)+
     '<p class="note">"아니다"도 훌륭한 탐정 결과예요. 이유만 있으면 돼요.</p></div>';
-  h+='<div class="row">'+(ROOM?'<button class="btn pri" data-a="rsend">📤 강사님께 보내기</button>':'')+'<button class="btn" data-a="rbig">🖥 발표 화면으로 크게</button><button class="btn" data-a="rclear">새로 쓰기</button></div>';
+  h+='<div class="row">'+(ROOM?'<button class="btn pri" data-a="rsend">📤 강사에게 보내기</button>':'')+'<button class="btn" data-a="rbig">🖥 발표 화면으로 크게</button><button class="btn" data-a="rclear">새로 쓰기</button></div>';
   return h;
 }
 function treports(){
@@ -260,7 +260,7 @@ app.addEventListener('click',function(e){
   if(d.a==='bigx'){BIG=null;render();return}
   if(d.a==='rclear'){if(!confirm('보고서 칸을 모두 지울까요?'))return;S.r={co:'',job:'',loc:'',size:'',fit:{},gk:'',gt:'',good:'',bad:'',end:'',why:''};save();render();return}
   if(d.a==='rsend'){if(!S.r.co.trim()){toast('회사 이름을 먼저 써 주세요');return}
-    TM_ROOM.send('company','🕵️ '+S.r.co.trim()+' · '+(S.r.end==='y'?'가 볼 만하다':S.r.end==='n'?'아니다':'결론 미정'),rtext()).then(function(){toast('✔ 강사님께 보냈어요')},function(){toast('보내지 못했어요. 다시 눌러 주세요')})}
+    TM_ROOM.send('company','🕵️ '+S.r.co.trim()+' · '+(S.r.end==='y'?'가 볼 만하다':S.r.end==='n'?'아니다':'결론 미정'),rtext()).then(function(){toast('✔ 강사에게 보냈어요')},function(){toast('보내지 못했어요. 다시 눌러 주세요')})}
 });
 app.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.r;if(k){S.r[k]=e.target.value;save()}});
 render();
