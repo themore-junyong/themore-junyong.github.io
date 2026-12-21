@@ -107,7 +107,7 @@ var V=(location.hash||'').slice(1)||'home', busy=false, note='';
 window.addEventListener('hashchange',function(){V=(location.hash||'').slice(1)||'home';note='';render();window.scrollTo(0,0)});
 var st={};try{st=JSON.parse(localStorage.getItem('ai-v1')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ai-v1',JSON.stringify(st))}catch(e){}push()}
-/* 학생: 거짓말 찾기·AI vs 사람·윤리 딜레마에서 고른 것을 선생님 화면으로(조용히, 바뀔 때마다 1초 모아서). 강사 미리보기 탭은 반 통계를 봄 */
+/* 교육생: 거짓말 찾기·AI vs 사람·윤리 딜레마에서 고른 것을 강사 화면으로(조용히, 바뀔 때마다 1초 모아서). 강사 미리보기 탭은 반 통계를 봄 */
 var pushT=null,pushed={};
 function push(){if(!window.TM_ROOM||TM_ROOM.teach||!TM_ROOM.get())return;clearTimeout(pushT);pushT=setTimeout(function(){
   var out=[];
@@ -127,21 +127,21 @@ function tlist(R){var t=STM.slice();R.forEach(function(r){var k=r.team&&t.indexO
 function tof(r){return r.team&&STM.indexOf(r.team)>=0?r.team:'조 없음'}
 function statBox(kind){if(!statOn())return '';var R=(SW||[]).filter(function(x){return x.tool===kind}),h;
   if(!SW)return '<div class="stat"><h3>📊 반 통계 <span>불러오는 중…</span></h3></div>';
-  h='<div class="stat"><h3>📊 반 통계 (선생님만 보여요) <span>참여 '+R.length+'명</span></h3>';
-  if(!R.length)return h+'<p class="note">학생이 고르면 여기에 바로 모여요.</p></div>';
+  h='<div class="stat"><h3>📊 반 통계 (강사만 보여요) <span>참여 '+R.length+'명</span></h3>';
+  if(!R.length)return h+'<p class="note">교육생이 고르면 여기에 바로 모여요.</p></div>';
   if(kind==='ai-plan'){var TP=tlist(R);
     h+=TP.map(function(t){var M=R.filter(function(r){return tof(r)===t});if(!M.length)return '';return '<div class="sq"><b>'+esc(t)+' ('+M.length+'명)</b><div class="plist">'+M.map(function(r){return '<details><summary>'+esc(r.nick)+' · '+esc(r.b.t||'')+'</summary><div class="out">'+esc(r.b.r||'')+'</div></details>'}).join('')+'</div></div>'}).join('');
     return h+'<p class="note">요청문을 눌러 펼쳐 보세요. 빔에 띄워 "이 요청문에서 빠진 것은?"을 함께 찾아보면 좋아요.</p></div>'}
   if(kind==='ai-lie'){var T=tlist(R);
     h+='<div class="sq"><b>조별 평균 점수</b>'+T.map(function(t){var M=R.filter(function(r){return tof(r)===t});if(!M.length)return '';var a=M.reduce(function(s,r){return s+(+r.b.s||0)},0)/M.length;return '<div class="sb"><span>'+esc(t)+'</span><span class="tr"><i style="width:'+Math.max(0,Math.min(100,a/3*100))+'%;background:var(--blue)"></i></span><span class="n">'+a.toFixed(1)+'점</span></div>'}).join('')+'</div>';
     LIE.forEach(function(Q,i){var M=R.filter(function(r){return r.b.d&&r.b.d[i]});if(!M.length)return;
-      h+='<div class="sq"><b>'+(i+1)+'. '+esc(Q.t)+'</b> <span class="note">확인한 학생 '+M.length+'명 · 거짓 문장을 찾은 비율</span>'+Q.s.map(function(x,j){if(!x[1])return '';var n=M.filter(function(r){return r.b.d[i].indexOf(j)>=0}).length;return sbar(esc(x[0].slice(0,26))+'…',n,M.length,'var(--ok)')}).join('')+
+      h+='<div class="sq"><b>'+(i+1)+'. '+esc(Q.t)+'</b> <span class="note">확인한 교육생 '+M.length+'명 · 거짓 문장을 찾은 비율</span>'+Q.s.map(function(x,j){if(!x[1])return '';var n=M.filter(function(r){return r.b.d[i].indexOf(j)>=0}).length;return sbar(esc(x[0].slice(0,26))+'…',n,M.length,'var(--ok)')}).join('')+
         (function(){var w=Q.s.map(function(x,j){return [j,x]}).filter(function(z){return !z[1][1]}).map(function(z){return [z[1][0],M.filter(function(r){return r.b.d[i].indexOf(z[0])>=0}).length]}).filter(function(z){return z[1]}).sort(function(a,b){return b[1]-a[1]})[0];return w?'<p class="note">참인데 거짓으로 고른 문장 1위: "'+esc(w[0].slice(0,30))+'…" ('+w[1]+'명)</p>':''})()+'</div>'});
   }else if(kind==='ai-who'){var T2=tlist(R);
     h+='<div class="sq"><b>조별 정답률</b>'+T2.map(function(t){var M=R.filter(function(r){return tof(r)===t}),ok=0,n=0;M.forEach(function(r){Object.keys(r.b.p||{}).forEach(function(i){n++;if(r.b.p[i]==='ai')ok++})});return n?sbar(esc(t)+' ('+M.length+'명)',ok,n).replace(/>\d+명 /,'>'+ok+'/'+n+' '):''}).join('')+'</div>';
     WHO.forEach(function(Q,i){var M=R.filter(function(r){return r.b.p&&r.b.p[i]});if(!M.length)return;var ok=M.filter(function(r){return r.b.p[i]==='ai'}).length;
       h+='<div class="sq">'+sbar((i+1)+'. '+esc(Q.q),ok,M.length,ok/M.length>=.5?'var(--ok)':'var(--bad)')+'</div>'});
-    h+='<p class="note">막대 = AI 글을 맞힌 학생 비율이에요.</p>';
+    h+='<p class="note">막대 = AI 글을 맞힌 교육생 비율이에요.</p>';
   }else{var T3=tlist(R);
     ETH.forEach(function(Q,i){var M=R.filter(function(r){return r.b.v&&r.b.v[i]});if(!M.length)return;var y=M.filter(function(r){return r.b.v[i]==='y'}).length;
       h+='<div class="sq"><b>'+(i+1)+'. '+esc(Q.q)+'</b>'+sbar('👍 된다',y,M.length,'var(--ok)')+sbar('👎 안 된다',M.length-y,M.length,'var(--bad)')+
@@ -152,7 +152,7 @@ function statBox(kind){if(!statOn())return '';var R=(SW||[]).filter(function(x){
 function head(t){return '<div class="top"><div class="brand"><small>AI 수업 도구</small></div><a href="'+(V==='home'?'./':'#')+'">← '+(V==='home'?'도구 모음':'AI 수업 도구')+'</a></div>'+(t?'<h1>'+t+'</h1>':'')}
 function codeCard(){
   if(CODE.ok)return '<p class="note ok">✔ 초대코드 '+esc(CODE.code)+(CODE.name?' · '+esc(CODE.name):'')+' <button class="btn" data-a="recode" style="padding:2px 8px;font-size:.8rem">바꾸기</button></p>';
-  return '<div class="card"><h3>초대코드</h3><p class="soft">AI를 쓰는 활동이라 선생님이 알려 준 코드가 필요해요.</p><div class="btns"><input id="code" value="'+esc(CODE.code||'')+'" placeholder="예: OSAN-1106" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:10px 12px;text-transform:uppercase"><button class="btn pri" data-a="code">확인</button></div>'+(CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'')+(!AI?'<p class="note">연결 준비 중…</p>':'')+'</div>';
+  return '<div class="card"><h3>초대코드</h3><p class="soft">AI를 쓰는 활동이라 강사님이 알려 준 코드가 필요해요.</p><div class="btns"><input id="code" value="'+esc(CODE.code||'')+'" placeholder="예: OSAN-1106" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:10px 12px;text-transform:uppercase"><button class="btn pri" data-a="code">확인</button></div>'+(CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'')+(!AI?'<p class="note">연결 준비 중…</p>':'')+'</div>';
 }
 function lab(p){busy=true;note='';render();return AI.lab(Object.assign({code:CODE.code},p)).finally(function(){busy=false})}
 
@@ -165,7 +165,7 @@ function home(){
     ['ethics','⚖️ AI 윤리 딜레마','"AI로 자소서를 써도 될까?" 찬반 투표와 생각해 볼 점'],
     ['future','⚡ 내 직무 미래 지도','내 직무에서 AI가 대신할 일·사람이 할 일·키울 역량'],
     ['plan','📝 요청문 만들기 · 기획하는 법','무엇을·누구에게·어떤 화면으로·완성 기준 6단계 → AI에게 줄 요청문 완성 + 고치기 요청문']].map(function(x){return '<a class="g" href="#'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></a>'}).join('')+'</div>'+
-   '<div class="why"><b>선생님 팁:</b> 윤리 딜레마 질문은 <a href="live.html?host">실시간 마인드맵</a>에 바로 넣어 반 전체 투표로 할 수 있어요(윤리 딜레마 화면 맨 아래 버튼).</div>';
+   '<div class="why"><b>강사 팁:</b> 윤리 딜레마 질문은 <a href="live.html?host">실시간 마인드맵</a>에 바로 넣어 반 전체 투표로 할 수 있어요(윤리 딜레마 화면 맨 아래 버튼).</div>';
 }
 
 /* ---------- ① 프롬프트 연습장 ---------- */
@@ -276,13 +276,13 @@ function future(){
   var F=st.fut||(st.fut={job:'',r:''});
   var h=head('⚡ 내 직무 미래 지도')+'<div class="why">AI가 들어오면 일자리가 "사라진다"보다 <b>일의 내용이 바뀐다</b>가 더 정확해요. 내 직무에서 무엇이 바뀌고, 지금 무엇을 키워야 할지 알아봐요.</div>'+codeCard();
   h+='<div class="card"><div class="f"><label for="job">관심 직무</label><input id="job" maxlength="60" value="'+esc(F.job)+'" placeholder="예: 반도체 장비 엔지니어, 간호조무사, 사무직"></div><button class="btn pri" data-a="fut"'+(CODE.ok&&!busy?'':' disabled')+'>🗺️ 미래 지도 그리기</button>'+(busy?'<p class="note">AI가 생각하는 중… (10~30초)</p>':'')+(note?'<p class="note bad">'+esc(note)+'</p>':'')+'</div>';
-  if(F.r)h+='<div class="card"><h3>'+esc(F.job)+'의 미래 지도</h3><div class="out">'+esc(F.r)+'</div><p class="note">AI가 일반적인 흐름으로 예상한 내용이에요. 정답이 아니니 선생님·현직자 이야기와 함께 보세요.</p></div>'+
+  if(F.r)h+='<div class="card"><h3>'+esc(F.job)+'의 미래 지도</h3><div class="out">'+esc(F.r)+'</div><p class="note">AI가 일반적인 흐름으로 예상한 내용이에요. 정답이 아니니 강사님·현직자 이야기와 함께 보세요.</p></div>'+
     '<div class="card"><h3>✍ 나의 다짐 한 줄</h3><p class="soft">위 "키울 역량" 중 하나를 골라, 이번 달에 할 행동으로 적어 보세요. 예) "엑셀 자격증 시험을 12월에 접수한다"</p></div>';
   return h;
 }
 
 /* ---------- ⑥ 요청문 만들기 (기획하는 법) : #plan 소개 · #plan1~5 기획 단계 · #plan6 요청문 완성 · #plan7 고치기 요청문 ----------
-   강사가 단계를 누르면 학생도 같은 단계로 따라감(해시). 완성한 요청문은 선생님 화면 📊에 조별로 모임(ai-plan). AI는 기존 run·coach만 씀(서버 변경 없음). */
+   강사가 단계를 누르면 교육생도 같은 단계로 따라감(해시). 완성한 요청문은 강사 화면 📊에 조별로 모임(ai-plan). AI는 기존 run·coach만 씀(서버 변경 없음). */
 var PT=[
  {k:'iv',e:'🎤',n:'면접 질문 뽑기 + 타이머',what:'면접 질문 랜덤 뽑기와 60초 답변 타이머',who:'취업 면접을 앞둔 고등학생',when:'면접 전날 밤 혼자',why:'실제 면접처럼 질문에 소리 내어 답해 보려고',
   s:[['앱 이름, 한 줄 설명, "시작" 버튼','"시작"을 누르면 질문 화면으로 간다'],['가운데 큰 글씨로 면접 질문 하나, 남은 시간 60초','"질문 뽑기"를 누르면 새 질문이 나오고 60초 타이머가 시작된다. 10초 남으면 숫자가 빨간색'],['오늘 연습한 질문 개수와 응원 한마디','"처음으로"를 누르면 처음 화면으로 간다']],

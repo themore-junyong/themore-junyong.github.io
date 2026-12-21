@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>취업 연구소 · 선생님</title>
+<title>취업 연구소 · 강사</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="font.css"><style>
-/* 강사 입구: 방 만들기(필수) → 방 번호·학생 QR·수업 활동 모음 */
+/* 강사 입구: 방 만들기(필수) → 방 번호·교육생 QR·수업 활동 모음 */
 :root{
   --bg:#f6f6f6; --ink:#333; --soft:#6f7480; --card:#fff; --line:#e2e3e8; --field:#fbfbfc;
   --blue:#4e6bf1; --blue-ink:#fff; --blue-soft:#e9edfe; --ok:#2e8b4c; --bad:#c8432f;
@@ -90,7 +90,7 @@ input.w{width:100%}
 </style>
 <script src="brand.js?v=2"></script></head><body>
 <div class="wrap" id="app"><p class="soft">불러오는 중…</p></div>
-<div id="qrov" hidden role="dialog" aria-label="학생 입장 QR"><button class="x" id="qrX" aria-label="닫기">✕</button><h2 id="qrH">📱 휴대폰 카메라로 찍고 들어오세요</h2><div class="p" id="qrP"></div><div id="qrbox"></div><div id="qrU" style="font-weight:700"></div></div>
+<div id="qrov" hidden role="dialog" aria-label="교육생 입장 QR"><button class="x" id="qrX" aria-label="닫기">✕</button><h2 id="qrH">📱 휴대폰 카메라로 찍고 들어오세요</h2><div class="p" id="qrP"></div><div id="qrbox"></div><div id="qrU" style="font-weight:700"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="tests.js"></script>
 <script type="module">
@@ -111,13 +111,13 @@ async function boot(){
   call=(name,data)=>Fn.httpsCallable(Fn.getFunctions(fa,'asia-northeast3'),name,{timeout:20000})(data).then(r=>r.data);
 }
 const msg=e=>(e&&e.message&&!/^(internal|INTERNAL)$/.test(e.message))?e.message:'연결이 끊겼어요. 다시 눌러 주세요';
-/* 학생 AI 초대코드: 방을 만든 강사 코드(ak)를 방 문서에 둠 → 방에 들어온 학생은 코드 입력 없이 AI 도구를 씀 (room.js) */
+/* 교육생 AI 초대코드: 방을 만든 강사 코드(ak)를 방 문서에 둠 → 방에 들어온 교육생은 코드 입력 없이 AI 도구를 씀 (room.js) */
 /* 방 = 실시간 마인드맵과 같은 rooms/{번호}. 이 노트북에 기억(live-host)해서 마인드맵 강사 화면도 같은 방을 씀 */
-/* 조: 강사가 방을 만들 때 조 개수·이름을 정함 → 방 문서 teams. 학생은 들어올 때 그중에서 고름 */
+/* 조: 강사가 방을 만들 때 조 개수·이름을 정함 → 방 문서 teams. 교육생은 들어올 때 그중에서 고름 */
 const dflT=n=>Array.from({length:n},(_,i)=>(i+1)+'조');
 let TM=(()=>{const t=lsGet('tm-teams',null);return Array.isArray(t)&&t.length>=2&&t.length<=8?t:dflT(4)})();
 function teamsForm(){
-  return '<div class="f"><b>조 나누기</b><span class="note">학생이 들어올 때 "나는 몇 조?"를 골라요. 결과·게임 통계가 조별로 모여요.</span>'+
+  return '<div class="f"><b>조 나누기</b><span class="note">교육생이 들어올 때 "나는 몇 조?"를 골라요. 결과·게임 통계가 조별로 모여요.</span>'+
    '<div class="chips" role="group" aria-label="조 개수"><span class="note" style="align-self:center">조 개수</span>'+[0,2,3,4,5,6,7,8].map(n=>'<button data-tn="'+n+'" aria-pressed="'+(n===TM.length)+'">'+(n?n+'개':'조 없음')+'</button>').join('')+'</div>'+
    (TM.length?'<div class="tnames">'+TM.map((n,i)=>'<input data-ti="'+i+'" value="'+esc(n)+'" maxlength="12" aria-label="'+(i+1)+'번째 조 이름">').join('')+'</div><span class="note">칸을 눌러 조 이름을 바꿀 수 있어요. 예: 열정조, 1모둠</span>':'')+'</div>'}
 function readTM(){document.querySelectorAll('[data-ti]').forEach(x=>{const v=x.value.trim().slice(0,12);TM[+x.dataset.ti]=v||((+x.dataset.ti+1)+'조')});
@@ -138,22 +138,22 @@ const FAV=()=>(MY&&Array.isArray(MY.fav))?MY.fav:[];
 const GORDER=()=>{const o=lsGet('tm-gorder',[]);return Array.isArray(o)?o:[]};
 function GSORT(){const o=GORDER(),pos=n=>{const i=o.indexOf(n);return i<0?1e3+GROUPS.findIndex(g=>g[0]===n):i};return GROUPS.slice().sort((a,b)=>pos(a[0])-pos(b[0]))}
 function gMove(i,d){const L=GSORT().map(g=>g[0]),j=i+d;if(j<0||j>=L.length)return;const t=L[i];L[i]=L[j];L[j]=t;lsSet('tm-gorder',L);render()}
-/* 수업 활동 목록(학생 첫 화면과 같은 묶음). 누르면 방에 들어온 학생 화면이 따라오고, 강사 노트북엔 같은 화면이 새 탭으로 열림
-   q: 학생 도구(학생 화면 전환 + 강사 미리보기 탭) · live: 마인드맵(진행 화면 새 탭 + 학생은 답하기 화면) · b: 빔으로 하는 게임(게임 화면 새 탭 + 학생 폰은 play.html로 같은 문제·점수를 실시간으로) · pick: 검사 고르기 */
+/* 수업 활동 목록(교육생 첫 화면과 같은 묶음). 누르면 방에 들어온 교육생 화면이 따라오고, 강사 노트북엔 같은 화면이 새 탭으로 열림
+   q: 교육생 도구(교육생 화면 전환 + 강사 미리보기 탭) · live: 마인드맵(진행 화면 새 탭 + 교육생은 답하기 화면) · b: 빔으로 하는 게임(게임 화면 새 탭 + 교육생 폰은 play.html로 같은 문제·점수를 실시간으로) · pick: 검사 고르기 */
 const GROUPS=[
  ['자소서 · 면접 준비',[
-  ['q','#jaso','📝 AI 자소서 만들기','8단계 질문(지식·기술·태도) → AI 초안 5항목 · 써 둔 자소서 첨삭 · 결과가 학생 결과로'],
-  ['q','interview.html','🎤 AI 모의면접','질문 → 피드백 → 꼬리질문 · 점수표가 학생 결과로'],
-  ['q','color.html','🎨 퍼스널컬러 진단','옷 색(천 드레이핑) · 립 색(사진 속 입술 색 바꾸기) 두 가지 → 진단서가 학생 결과로'],
+  ['q','#jaso','📝 AI 자소서 만들기','8단계 질문(지식·기술·태도) → AI 초안 5항목 · 써 둔 자소서 첨삭 · 결과가 교육생 결과로'],
+  ['q','interview.html','🎤 AI 모의면접','질문 → 피드백 → 꼬리질문 · 점수표가 교육생 결과로'],
+  ['q','color.html','🎨 퍼스널컬러 진단','옷 색(천 드레이핑) · 립 색(사진 속 입술 색 바꾸기) 두 가지 → 진단서가 교육생 결과로'],
   ['q','intro.html','🗣 1분 자기소개 꼬꼬무','질문에 답하면 1분 멘트 완성']]],
  ['수업 게임 · 참여',[
-  ['live','live.html?host','📊 실시간 마인드맵 · 투표','진행 화면이 새 탭으로 · 학생은 휴대폰으로 답하기'],
-  ['b','icebreak.html','🎲 아이스브레이킹','밸런스 · 초성 · 이모지 · 몸으로 말해요 · 학생 폰에도 같은 문제'],
-  ['b','river.html?set=job','🚣 문제해결 강건너기','현장실습 · 면접 가는 길 · 신입 연수 중 한 판 골라 쓰기 · 최소 17번 · 학생 폰에도 같은 상황'],
-  ['b','line.html','🔢 스트림 게임','숫자 줄 세우기 · 강사가 숫자를 부르면 학생은 폰 칸에 하나씩 · 이어 커지는 줄 점수 · 조별 순위'],
-  ['b','class.html','👥 교실 도구','팀 나누기 · 한 명 뽑기 · 타이머 · 학생 폰에도 같이']]],
+  ['live','live.html?host','📊 실시간 마인드맵 · 투표','진행 화면이 새 탭으로 · 교육생은 휴대폰으로 답하기'],
+  ['b','icebreak.html','🎲 아이스브레이킹','밸런스 · 초성 · 이모지 · 몸으로 말해요 · 교육생 폰에도 같은 문제'],
+  ['b','river.html?set=job','🚣 문제해결 강건너기','현장실습 · 면접 가는 길 · 신입 연수 중 한 판 골라 쓰기 · 최소 17번 · 교육생 폰에도 같은 상황'],
+  ['b','line.html','🔢 스트림 게임','숫자 줄 세우기 · 강사가 숫자를 부르면 교육생은 폰 칸에 하나씩 · 이어 커지는 줄 점수 · 조별 순위'],
+  ['b','class.html','👥 교실 도구','팀 나누기 · 한 명 뽑기 · 타이머 · 교육생 폰에도 같이']]],
  ['나를 알아보는 검사',[
-  ['pick','','🧭 자가진단 검사 10종','누르면 검사를 골라요 · 결과가 학생 결과로'],
+  ['pick','','🧭 자가진단 검사 10종','누르면 검사를 골라요 · 결과가 교육생 결과로'],
   ['q','health.html','💪 생활습관 점검','33문항 → 내 약점 2곳 · 7일 실천']]],
  ['비즈니스',[
   ['q','sme.html','🏭 중소기업 이해','오해 깨기 O/X 10문제 · 반·조별 정답률 · 회사 조사 체크'],
@@ -168,11 +168,11 @@ const GROUPS=[
   ['q','law.html?h=bully-1','🛑 직장 내 괴롭힘 예방','괴롭힘일까 업무 지시일까 4장면 · 세 가지 기준 · 신고 16,373건 · 과태료·벌칙'],
   ['q','law.html?h=disab-1','🤝 장애인 인식개선','신문지 탑 세 판 · 안내견 거부 사례 · 88.1% · 먼저 묻고 돕기'],
   ['q','law.html?h=privacy-1','🔒 개인정보보호','출근 인증샷 속 정보 찾기 · 카카오 696명 유출 · 118'],
-  ['q','law.html?h=quiz','📝 법정교육 확인 퀴즈','10문제 · 반 평균·조별 점수 → 학습 확인서(학생 결과로)']]],
+  ['q','law.html?h=quiz','📝 법정교육 확인 퀴즈','10문제 · 반 평균·조별 점수 → 학습 확인서(교육생 결과로)']]],
  ['AI 수업',[
   ['q','ai.html','🤖 AI 수업 도구 6종','프롬프트 연습장 · AI 거짓말 찾기 · 요청문 만들기 등']]],
  ['창업 · 재도전 클리닉',[
-  ['q','startup.html','🚀 창업 재도전 클리닉 (처음 화면)','M1~M5 단계 목록 · 학생이 단계마다 선생님께 보내기'],
+  ['q','startup.html','🚀 창업 재도전 클리닉 (처음 화면)','M1~M5 단계 목록 · 교육생이 단계마다 강사님께 보내기'],
   ['q','startup.html?h=m1','🧭 M1 진단 · 사전 역량 점검','지난 평가 지적 + 24문항 → 약한 곳 2곳 · 미리보기 탭에 반 통계'],
   ['q','startup.html?h=m2','💡 M2 아이디어 구체화','문제 정의 · 고객 페르소나 · BM 캔버스 9칸'],
   ['q','startup.html?h=m3','📈 M3 시장 검증','TAM·SAM·SOM 계산 · 경쟁 분석 · 고객 인터뷰 질문'],
@@ -190,49 +190,49 @@ function item(a){
 }
 const TST=[['riasec','직업흥미'],['big5','Big Five 성격'],['enneagram','에니어그램'],['values','직업가치관'],['strength','강점 24'],['conflict','갈등 대처'],['resil','회복탄력성'],['coping','스트레스 대처'],['mindset','성장 마인드셋'],['literacy','직장 문해력'],['mbti','MBTI형 16유형'],['animal','DISC 행동유형'],['teamrole','팀 역할'],['eq','감성지능 EQ'],['attach','관계 애착'],['appreciate','인정의 언어'],['selfesteem','자존감'],['grit','그릿(끈기)'],['burnout','번아웃'],['stressidx','스트레스 지수'],['study','공부 스타일'],['timetype','시간 관리']];
 function render(){
-  let h='<div class="top"><div class="brand"><small>취업 연구소</small></div><a href="./">학생 첫 화면 보기 →</a></div>';
+  let h='<div class="top"><div class="brand"><small>취업 연구소</small></div><a href="./">교육생 첫 화면 보기 →</a></div>';
   if(!S.pin){
-    h+='<div class="card"><h1>오늘 수업 방 만들기</h1><p class="soft">여러 반이 동시에 써도 섞이지 않도록 <b>수업마다 방을 먼저 만들어요.</b> 학생은 빔에 띄운 QR(방 번호가 들어 있어요)로 들어와요. 방은 8시간 뒤 자동으로 닫혀요.</p>'+
+    h+='<div class="card"><h1>오늘 수업 방 만들기</h1><p class="soft">여러 반이 동시에 써도 섞이지 않도록 <b>수업마다 방을 먼저 만들어요.</b> 교육생은 빔에 띄운 QR(방 번호가 들어 있어요)로 들어와요. 방은 8시간 뒤 자동으로 닫혀요.</p>'+
      '<div class="f"><label for="who"><b>강사 이름</b></label><input id="who" class="w" placeholder="예: 김준용" value="'+esc(S.name)+'" maxlength="12"></div>'+
      '<div class="f"><label for="code"><b>초대코드</b> <span class="note">(받은 코드를 넣어야 방이 열려요)</span></label><input id="code" class="w" value="'+esc(S.code)+'" placeholder="받은 코드" autocomplete="off"></div>'+
      teamsForm()+
      '<button class="btn pri big" data-a="make"'+(S.busy?' disabled':'')+'>'+(S.busy?'만드는 중…':'🏠 방 만들기')+'</button>'+(S.note?'<p class="bad">'+esc(S.note)+'</p>':'')+'</div>';
   }else{
     const left=Math.max(0,Math.round((S.exp-Date.now())/60000));
-    h+='<div class="card" style="align-items:center;text-align:center"><span class="soft">'+esc(S.name||'강사')+' 선생님의 오늘 방</span><div class="pinbig">'+S.pin+'</div>'+
-     '<span class="soft">학생 입장 주소: '+esc(SITE.replace('https://',''))+'?r='+S.pin+' · '+Math.floor(left/60)+'시간 '+(left%60)+'분 남음</span>'+
-     '<div class="row" style="justify-content:center"><button class="btn pri big" data-a="qr">📱 빔에 학생 QR 크게 띄우기</button><button class="btn" data-a="new">⏹ 방 종료</button></div>'+
-     '<span class="note">이 탭을 켜 두는 동안 방이 열려 있어요. 방 종료를 누르거나 이 탭을 닫으면 3분 안에 학생 화면도 "수업이 끝났어요"로 끊겨요.</span></div>'+
+    h+='<div class="card" style="align-items:center;text-align:center"><span class="soft">'+esc(S.name||'강사')+' 강사님의 오늘 방</span><div class="pinbig">'+S.pin+'</div>'+
+     '<span class="soft">교육생 입장 주소: '+esc(SITE.replace('https://',''))+'?r='+S.pin+' · '+Math.floor(left/60)+'시간 '+(left%60)+'분 남음</span>'+
+     '<div class="row" style="justify-content:center"><button class="btn pri big" data-a="qr">📱 빔에 교육생 QR 크게 띄우기</button><button class="btn" data-a="new">⏹ 방 종료</button></div>'+
+     '<span class="note">이 탭을 켜 두는 동안 방이 열려 있어요. 방 종료를 누르거나 이 탭을 닫으면 3분 안에 교육생 화면도 "수업이 끝났어요"로 끊겨요.</span></div>'+
      '<div class="card"><div class="row" style="justify-content:space-between"><h3>조 ('+(S.teams&&S.teams.length?S.teams.map(esc).join(' · '):'조 없음')+')</h3><button class="btn" data-a="tedit">'+(S.tedit?'닫기':'✏️ 조 바꾸기')+'</button></div>'+
-       (S.tedit?teamsForm()+'<button class="btn pri" data-a="tsave">조 저장하기</button><span class="note">이미 들어온 학생은 오른쪽 위 방 표시를 눌러 조를 다시 고를 수 있어요.</span>':'')+'</div>'+
+       (S.tedit?teamsForm()+'<button class="btn pri" data-a="tsave">조 저장하기</button><span class="note">이미 들어온 교육생은 오른쪽 위 방 표시를 눌러 조를 다시 고를 수 있어요.</span>':'')+'</div>'+
      '<div class="card"><h3>수업 활동</h3>'+
-     '<p class="soft">처음 한 번만 위의 <b>학생 QR</b>로 들어오게 하세요. 그다음부터는 아래 활동을 누르면 <b>학생 화면이 자동으로 따라오고</b>, 선생님 노트북에도 같은 화면이 새 탭으로 열려요.</p>'+
-     '<div class="chips" role="group" aria-label="누르면"><button data-mode="push" aria-pressed="'+(S.mode!=='qr')+'">📲 학생 화면 바로 바꾸기</button><button data-mode="qr" aria-pressed="'+(S.mode==='qr')+'">🔳 활동 QR 띄우기 (늦게 온 학생)</button>'+
-     '<button data-q="home" data-qn="🏠 첫 화면">🏠 학생 화면 첫 화면으로</button></div>'+
-     (S.goName?'<p class="note">지금 학생 화면: <b>'+esc(S.goName)+'</b></p>':'')+
-     (MY?'<div class="row" style="justify-content:space-between;align-items:center"><span class="note">☁️ <b>'+esc(S.name||'')+' 선생님의 수업함</b> · 초대코드에 저장돼요(다른 컴퓨터에서도 그대로)</span><button class="btn" data-a="fav">'+(S.favEdit?'✔ 다 골랐어요':'⭐ 자주 쓰는 것 고르기')+'</button></div>':'')+
+     '<p class="soft">처음 한 번만 위의 <b>교육생 QR</b>로 들어오게 하세요. 그다음부터는 아래 활동을 누르면 <b>교육생 화면이 자동으로 따라오고</b>, 강사 노트북에도 같은 화면이 새 탭으로 열려요.</p>'+
+     '<div class="chips" role="group" aria-label="누르면"><button data-mode="push" aria-pressed="'+(S.mode!=='qr')+'">📲 교육생 화면 바로 바꾸기</button><button data-mode="qr" aria-pressed="'+(S.mode==='qr')+'">🔳 활동 QR 띄우기 (늦게 온 교육생)</button>'+
+     '<button data-q="home" data-qn="🏠 첫 화면">🏠 교육생 화면 첫 화면으로</button></div>'+
+     (S.goName?'<p class="note">지금 교육생 화면: <b>'+esc(S.goName)+'</b></p>':'')+
+     (MY?'<div class="row" style="justify-content:space-between;align-items:center"><span class="note">☁️ <b>'+esc(S.name||'')+' 강사님의 수업함</b> · 초대코드에 저장돼요(다른 컴퓨터에서도 그대로)</span><button class="btn" data-a="fav">'+(S.favEdit?'✔ 다 골랐어요':'⭐ 자주 쓰는 것 고르기')+'</button></div>':'')+
      '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="gord">'+(S.gEdit?'✔ 순서 다 바꿨어요':'↕ 묶음 순서 바꾸기')+'</button></div>'+
      (S.gEdit?'<div class="list">'+GSORT().map((g,i,L)=>'<div class="gord"><b>'+g[0]+' <span class="note">'+g[1].length+'</span></b><span class="row" style="gap:6px"><button class="btn" data-gm="'+i+'" data-gd="-1" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button class="btn" data-gm="'+i+'" data-gd="1" aria-label="아래로"'+(i<L.length-1?'':' disabled')+'>▼</button></span></div>').join('')+'<span class="note">💻 이 컴퓨터에 저장돼요</span></div>':'')+
      (!S.favEdit&&FAV().length?(()=>{const all=[].concat.apply([],GROUPS.map(g=>g[1])),L=FAV().map(k=>all.filter(a=>(a[1]||'pick')===k)[0]).filter(Boolean);return L.length?'<span class="glabel">⭐ 자주 쓰는 것</span><div class="list">'+L.map(item).join('')+'</div>':''})():'')+
      (S.gEdit?'':GSORT().map(g=>'<details class="gfold" data-gf="'+esc(g[0])+'"'+(S.favEdit||GOPEN[g[0]]?' open':'')+'><summary class="glabel">'+g[0]+' <span class="note">'+g[1].length+'</span></summary><div class="list">'+g[1].map(item).join('')+'</div>'+
        (g[1][0][0]==='pick'&&S.pick?'<div id="pick" style="border:2px solid var(--blue);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px"><b>🧭 어떤 검사를 할까요?</b><div class="grid">'+TST.map(t=>'<button class="g" data-q="test.html?t='+t[0]+'" data-qn="🧭 '+t[1]+' 검사" style="text-align:left;font:inherit"><b>'+t[1]+'</b></button>').join('')+
-       '</div><button class="btn" data-q="test.html" data-qn="🧭 검사 목록(학생이 고르기)">학생이 직접 고르게 하기 (검사 목록)</button></div>':'')+'</details>').join(''))+
+       '</div><button class="btn" data-q="test.html" data-qn="🧭 검사 목록(교육생이 고르기)">교육생이 직접 고르게 하기 (검사 목록)</button></div>':'')+'</details>').join(''))+
      '</div>'+works();
   }
   app.innerHTML=h;
 }
-/* 학생 결과(work): 자소서·검사·면접·퍼스널컬러·1분 자기소개. 학생이 마치면 실시간으로 쌓임 */
+/* 교육생 결과(work): 자소서·검사·면접·퍼스널컬러·1분 자기소개. 교육생이 마치면 실시간으로 쌓임 */
 const TOOL={jaso:'📝 자소서',interview:'🎤 모의면접',color:'🎨 퍼스널컬러',intro:'🗣 1분 자기소개',company:'🕵️ 기업 탐정',health:'💪 생활습관','su-m1':'🧭 창업 M1 진단','su-m2':'💡 창업 M2 아이디어','su-m3':'📈 창업 M3 시장 검증','su-m4':'🤖 창업 M4 AI','su-m5':'🗺 창업 M5 로드맵','su-post':'✅ 창업 사후 진단',law:'🛡 법정교육 확인서',holland:'🧩 흥미 6유형'};
 const toolName=t=>TOOL[t]||(t.indexOf('test-')===0?'🧭 검사':t.indexOf('manner-c')===0?'🤝 매너 코스':t);
 let J=[],W=[],wUnsub=null,hbT=null,openW={};
 const clean=b=>String(b||'').replace(/\n?⟦[\s\S]*⟧\s*$/,'');
-/* 검사 반 통계: 학생 검사 결과 끝의 ⟦{k,s,c}⟧ 점수를 검사마다 모아 반 전체·조별로 보여 줌 */
+/* 검사 반 통계: 교육생 검사 결과 끝의 ⟦{k,s,c}⟧ 점수를 검사마다 모아 반 전체·조별로 보여 줌 */
 let openS={};
 function stats(){
   const TS=window.TESTS||{},by={};let old=0;
   W.forEach(w=>{if(w.tool.indexOf('test-')!==0)return;const m=/⟦([\s\S]*)⟧\s*$/.exec(w.body||'');let d=null;try{d=m&&JSON.parse(m[1])}catch(e){}
     if(!d||!TS[d.k]){old++;return}(by[d.k]=by[d.k]||[]).push({team:w.team||'조 없음',nick:w.nick,s:d.s,c:d.c})});
-  const ks=Object.keys(by);if(!ks.length)return old?'<div class="card"><h3>📊 검사 반 통계</h3><p class="note">통계 기능이 생기기 전에 받은 결과 '+old+'개는 통계에 넣지 못했어요. 지금부터 검사를 마치는 학생은 여기 모여요.</p></div>':'';
+  const ks=Object.keys(by);if(!ks.length)return old?'<div class="card"><h3>📊 검사 반 통계</h3><p class="note">통계 기능이 생기기 전에 받은 결과 '+old+'개는 통계에 넣지 못했어요. 지금부터 검사를 마치는 교육생은 여기 모여요.</p></div>':'';
   const teams=(S.teams||[]).concat(['조 없음']);
   const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
   const bar=(lab,v,max,txt,hi)=>'<div style="display:grid;grid-template-columns:minmax(7em,11em) 1fr 4.5em;gap:8px;align-items:center;font-size:.92rem"><span>'+lab+'</span><span style="height:14px;background:var(--line);border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:'+(max&&v?Math.max(2,v/max*100):0)+'%;background:'+(hi?'var(--ok,#2e8b4c)':'var(--blue)')+';border-radius:7px"></i></span><b style="text-align:right">'+txt+'</b></div>';
@@ -240,7 +240,7 @@ function stats(){
   const teamTable=(L,cols,val,fmt)=>{const T2=teams.filter(t=>L.some(x=>x.team===t));if(T2.length<2)return '';
     return '<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.9rem"><thead><tr><th style="text-align:left;padding:6px">조</th><th style="padding:6px">인원</th>'+cols.map(c=>'<th style="padding:6px">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+
       T2.map(t=>{const M=L.filter(x=>x.team===t);return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px;font-weight:700">'+esc(t)+'</td><td style="padding:6px;text-align:center">'+M.length+'</td>'+cols.map(c=>'<td style="padding:6px;text-align:center">'+fmt(M,c[0])+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div>'};
-  let h='<div class="card"><div class="row" style="justify-content:space-between"><h3>📊 검사 반 통계</h3><span class="note">검사를 마친 학생 점수를 모아 보여 줘요. 학생이 마칠 때마다 바로 바뀌어요.</span></div>';
+  let h='<div class="card"><div class="row" style="justify-content:space-between"><h3>📊 검사 반 통계</h3><span class="note">검사를 마친 교육생 점수를 모아 보여 줘요. 교육생이 마칠 때마다 바로 바뀌어요.</span></div>';
   ks.forEach((k,ix)=>{const T=TS[k],L=by[k],n=L.length,op=openS[k]!=null?openS[k]:ix===0,dk=Object.keys(T.dims||{});
     let b='';
     if(T.kind==='quiz'){const pc=L.map(x=>Math.round(x.s.ok/x.s.n*100));
@@ -267,16 +267,16 @@ function works(){
   const names=Object.keys(by).sort((a,b)=>ti(a)-ti(b)||String(tOf[a]||'').localeCompare(String(tOf[b]||''),'ko')||a.localeCompare(b,'ko',{numeric:true}));
   let lastT=null;const head=n=>{const t=tOf[n]||'조 없음';if(!T.length&&!tOf[n])return '';if(t===lastT)return '';lastT=t;const c=names.filter(x=>(tOf[x]||'조 없음')===t).length;return '<h4 style="margin:10px 0 0;color:var(--blue)">'+esc(t)+' <span class="note">'+c+'명</span></h4>'};
   const T2=(S.teams||[]).concat(J.some(j=>!j.team||(S.teams||[]).indexOf(j.team)<0)?['조 없음']:[]);
-  const roll='<div class="card"><h3>들어온 학생 '+J.length+'명</h3>'+(J.length?'<div class="tnames" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">'+(T2.length?T2:['전체']).map(t=>{const M=J.filter(j=>t==='전체'||(t==='조 없음'?(!j.team||(S.teams||[]).indexOf(j.team)<0):j.team===t)).map(j=>j.nick).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
-      return '<div style="border:1px solid var(--line);border-radius:6px;padding:8px 10px"><b style="color:var(--blue)">'+esc(t)+'</b> <span class="note">'+M.length+'명</span><div class="note" style="color:var(--ink)">'+(M.map(esc).join(', ')||'-')+'</div></div>'}).join('')+'</div>':'<p class="soft">학생이 QR로 들어오면 여기에 조별로 떠요.</p>')+'</div>';
-  return roll+stats()+'<div class="card"><div class="row" style="justify-content:space-between"><h3>학생 결과 ('+names.length+'명 · '+W.length+'개)</h3><span class="note">학생이 마치면 여기 바로 쌓여요. 이 방 강사만 볼 수 있어요.</span></div>'+
+  const roll='<div class="card"><h3>들어온 교육생 '+J.length+'명</h3>'+(J.length?'<div class="tnames" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">'+(T2.length?T2:['전체']).map(t=>{const M=J.filter(j=>t==='전체'||(t==='조 없음'?(!j.team||(S.teams||[]).indexOf(j.team)<0):j.team===t)).map(j=>j.nick).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+      return '<div style="border:1px solid var(--line);border-radius:6px;padding:8px 10px"><b style="color:var(--blue)">'+esc(t)+'</b> <span class="note">'+M.length+'명</span><div class="note" style="color:var(--ink)">'+(M.map(esc).join(', ')||'-')+'</div></div>'}).join('')+'</div>':'<p class="soft">교육생이 QR로 들어오면 여기에 조별로 떠요.</p>')+'</div>';
+  return roll+stats()+'<div class="card"><div class="row" style="justify-content:space-between"><h3>교육생 결과 ('+names.length+'명 · '+W.length+'개)</h3><span class="note">교육생이 마치면 여기 바로 쌓여요. 이 방 강사만 볼 수 있어요.</span></div>'+
    (names.length?names.map(n=>head(n)+'<div style="border-top:1px solid var(--line);padding-top:8px"><b>'+esc(n)+'</b><div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">'+by[n].map(w=>{const k=w.id,o=openW[k];
      return '<div><button class="btn" data-w="'+esc(k)+'" style="padding:4px 10px;text-align:left;width:100%">'+toolName(w.tool)+' · '+esc(w.title)+' <span class="note">'+(w.t?new Date(w.t.toMillis()).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'')+'</span> '+(o?'▲':'▼')+'</button>'+
       (o?'<pre style="white-space:pre-wrap;font:inherit;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:10px;margin:4px 0 0">'+esc(clean(w.body))+'</pre>':'')+'</div>'}).join('')+'</div></div>').join('')
-    :'<p class="soft">아직 없어요. 학생이 방에 들어와 자소서 초안·검사·면접·퍼스널컬러를 마치면 자동으로 들어와요.</p>')+
+    :'<p class="soft">아직 없어요. 교육생이 방에 들어와 자소서 초안·검사·면접·퍼스널컬러를 마치면 자동으로 들어와요.</p>')+
    (W.length?'<button class="btn" data-a="csv">⬇ 엑셀(CSV)로 받기</button>':'')+'</div>';
 }
-function live(){ // 방이 정해지면: hb(살아 있음) 1분마다 찍기 + 학생 결과 듣기
+function live(){ // 방이 정해지면: hb(살아 있음) 1분마다 찍기 + 교육생 결과 듣기
   clearInterval(hbT);if(wUnsub)wUnsub();
   const ref=F.doc(db,'rooms',S.pin),beat=()=>F.updateDoc(ref,{hb:F.serverTimestamp()}).catch(()=>{});
   beat();hbT=setInterval(beat,60e3);if(!window.__tmVis){window.__tmVis=1;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.pin)F.updateDoc(F.doc(db,'rooms',S.pin),{hb:F.serverTimestamp()}).catch(()=>{})})}
@@ -284,7 +284,7 @@ function live(){ // 방이 정해지면: hb(살아 있음) 1분마다 찍기 + �
 }
 function csv(){const rows=[['조','이름','도구','제목','시각','내용']].concat(W.map(w=>[w.team||'',w.nick,toolName(w.tool).replace(/^\S+ /,''),w.title,w.t?new Date(w.t.toMillis()).toLocaleString('ko-KR'):'',clean(w.body)]));
   const t='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='방'+S.pin+'_학생결과.csv';a.click()}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='방'+S.pin+'_교육생결과.csv';a.click()}
 async function make(){
   readTM();S.name=document.getElementById('who').value.trim();
   S.code=document.getElementById('code').value.trim().toUpperCase();S.note='';
@@ -306,15 +306,15 @@ async function resume(){ // 이 노트북에서 만든 방이 아직 살아 있�
     if(r&&r.owner===me&&!r.closed&&r.exp.toMillis()>Date.now()){S.pin=pin;S.exp=r.exp.toMillis();S.teams=Array.isArray(r.teams)?r.teams:[];lsSet('live-host',{pin});live();
       const k=S.code||'';if(k&&r.ak!==k)F.updateDoc(F.doc(db,'rooms',pin),{ak:k}).catch(()=>{})}}catch(e){}
 }
-/* 학생 화면 바꾸기: 방 문서 go={to,t}. 학생 room.js가 보고 그 활동으로 넘어감 */
-/* 강사도 학생이 보는 화면을 같이 봄: 탭 하나('tm-view')를 계속 재사용. 미리보기라 결과는 안 보냄 */
+/* 교육생 화면 바꾸기: 방 문서 go={to,t}. 교육생 room.js가 보고 그 활동으로 넘어감 */
+/* 강사도 교육생이 보는 화면을 같이 봄: 탭 하나('tm-view')를 계속 재사용. 미리보기라 결과는 안 보냄 */
 function view(to){
   if(to==='home')return;
   const u=to==='live.html'?'live.html?host':to==='#jaso'?'index.html?teach=1#jaso':to+(to.indexOf('?')<0?'?':'&')+'teach=1';
   const w=window.open(u,'tm-view');if(w)try{w.focus()}catch(e){}
 }
 function push(to,name){
-  F.updateDoc(F.doc(db,'rooms',S.pin),{go:{to,t:F.serverTimestamp()}}).then(()=>{S.goName=name;render();flash('✔ 학생 화면을 「'+name+'」(으)로 바꿨어요')},
+  F.updateDoc(F.doc(db,'rooms',S.pin),{go:{to,t:F.serverTimestamp()}}).then(()=>{S.goName=name;render();flash('✔ 교육생 화면을 「'+name+'」(으)로 바꿨어요')},
     e=>flash('바꾸지 못했어요: '+msg(e),true));
 }
 function flash(t,bad){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:'+(bad?'#c8432f':'#2e8b4c')+';color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -331,7 +331,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('[data-gm],[data-fv],[
   if(t.dataset.mode){S.mode=t.dataset.mode;render();return}
   if(t.dataset.tn!=null){const w=document.getElementById('who'),c=document.getElementById('code');if(w)S.name=w.value;if(c)S.code=c.value;readTM();const n=+t.dataset.tn;TM=n?Array.from({length:n},(_,i)=>TM[i]||(i+1)+'조'):[];render();return}
   if(t.dataset.pick){S.pick=!S.pick;render();if(S.pick)document.getElementById('pick').scrollIntoView({behavior:'smooth',block:'center'});return}
-  if(t.dataset.live){ // 새 탭(진행 화면)은 링크 그대로 열리고, 학생 화면도 따라감: 마인드맵은 답하기 화면, 게임·교실 도구는 '앞 화면을 보세요'
+  if(t.dataset.live){ // 새 탭(진행 화면)은 링크 그대로 열리고, 교육생 화면도 따라감: 마인드맵은 답하기 화면, 게임·교실 도구는 '앞 화면을 보세요'
     const l=t.dataset.live;if(S.mode==='qr'){if(l==='live.html?host')qr('live.html',t.dataset.qn);return}
     push(l==='live.html?host'?'live.html':'play.html',t.dataset.qn);return}
   if(t.dataset.q){if(S.mode==='qr'&&t.dataset.q!=='home')qr(t.dataset.q,t.dataset.qn);else{if(t.dataset.q.indexOf('test.html')===0)S.pick=false;push(t.dataset.q,t.dataset.qn);view(t.dataset.q)}return}
@@ -340,9 +340,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('[data-gm],[data-fv],[
   if(a==='fav'){S.favEdit=!S.favEdit;render();return}
   if(a==='gord'){S.gEdit=!S.gEdit;render();return}
   if(a==='tedit'){S.tedit=!S.tedit;if(S.tedit)TM=(S.teams&&S.teams.length?S.teams:TM).slice();render();return}
-  if(a==='tsave'){saveTeams().then(()=>{S.teams=TM.slice();S.tedit=false;render();flash('✔ 조를 저장했어요. 새로 들어오는 학생은 이 조에서 골라요')},e=>flash('저장하지 못했어요: '+msg(e),true));return}
+  if(a==='tsave'){saveTeams().then(()=>{S.teams=TM.slice();S.tedit=false;render();flash('✔ 조를 저장했어요. 새로 들어오는 교육생은 이 조에서 골라요')},e=>flash('저장하지 못했어요: '+msg(e),true));return}
   if(a==='make')make();else if(a==='qr')qr();else if(a==='csv')csv();
-  else if(a==='new'){if(!confirm('방을 종료할까요? 들어와 있던 학생 화면도 "수업이 끝났어요"로 끊겨요. (받은 결과는 먼저 CSV로 받아 두세요)'))return;
+  else if(a==='new'){if(!confirm('방을 종료할까요? 들어와 있던 교육생 화면도 "수업이 끝났어요"로 끊겨요. (받은 결과는 먼저 CSV로 받아 두세요)'))return;
     F.updateDoc(F.doc(db,'rooms',S.pin),{closed:true,q:null}).catch(()=>{});clearInterval(hbT);if(wUnsub)wUnsub();W=[];S.pin='';lsSet('live-host',{});lsSet('tm-room',{});render()}});
 document.getElementById('qrX').onclick=()=>document.getElementById('qrov').hidden=true;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('qrov').hidden=true});

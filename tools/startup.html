@@ -7,7 +7,7 @@
 /* 창업 재도전 클리닉 (2026-11-18)
    흐름: M1 사전 진단·재도전 방향 → M2 문제정의·페르소나·BM 캔버스 → M3 TAM·SAM·SOM·경쟁·인터뷰 설계
         → M4 AI 요청문(시장조사·사업계획서·예상 질문·노코드 시제품) → M5 보완계획·4주 로드맵·1:1 상담 → 사후 진단(전후 비교)
-   탭은 #m1~#m5·#post·#all (강사가 누르면 학생 화면이 따라감). 내용은 이 휴대폰(localStorage su-v1)에만, '선생님께 보내기'를 누르면 방 강사 화면으로.
+   탭은 #m1~#m5·#post·#all (강사가 누르면 교육생 화면이 따라감). 내용은 이 휴대폰(localStorage su-v1)에만, '강사님께 보내기'를 누르면 방 강사 화면으로.
    강사 미리보기(?teach=1)에서는 사전·사후 진단 반 통계가 위에 보임 */
 :root{
   --bg:#f6f6f6; --ink:#333; --soft:#6f7480; --card:#fff; --line:#e2e3e8; --field:#fbfbfc;
@@ -218,7 +218,7 @@ function field(p,label,hint,o){if(typeof hint!=='string')hint='';o=o||{};var v=g
   return '<div class="f"><label for="'+id+'">'+label+(o.opt?' <span class="soft">(선택)</span>':'')+'</label>'+(hint?'<span class="hint">'+hint+'</span>':'')+
    (o.area?'<textarea id="'+id+'" data-k="'+p+'" maxlength="'+mx+'" placeholder="'+esc(o.ph||'')+'"'+(o.h?' style="min-height:'+o.h+'px"':'')+'>'+esc(v)+'</textarea>'
     :'<input id="'+id+'" data-k="'+p+'" maxlength="'+mx+'" value="'+esc(v)+'" placeholder="'+esc(o.ph||'')+'"'+(o.num?' inputmode="numeric"':'')+'>')+'</div>'}
-function sendBtn(k,label){var t=D.sent[k];return '<div class="btns"><button class="btn pri" data-send="'+k+'">'+(label||'✔ 다 썼어요 · 선생님께 보내기')+'</button>'+
+function sendBtn(k,label){var t=D.sent[k];return '<div class="btns"><button class="btn pri" data-send="'+k+'">'+(label||'✔ 다 썼어요 · 강사님께 보내기')+'</button>'+
   (t?'<span class="note ok" style="align-self:center">보냄 '+new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' · 고친 뒤 다시 보내면 바뀌어요</span>':'')+'</div>'}
 function bar(lab,v,cls,extra){return '<div class="sb'+(cls?' '+cls:'')+'"><span>'+lab+'</span><span class="tr"><i class="'+(extra&&extra.post?'post':'')+'" style="width:'+(v==null?0:Math.max(2,v))+'%"></i>'+
   (extra&&extra.pre!=null?'<i class="pre2" style="width:'+extra.pre+'%" title="사전 '+extra.pre+'점"></i>':'')+'</span><b>'+(v==null?'-':v+'점')+'</b></div>'}
@@ -235,10 +235,10 @@ if(TEACH&&TM_ROOM.teachWork)TM_ROOM.teachWork(['su-m1','su-post'],function(A,T){
   SW=A.map(function(x){var m=/⟦([\s\S]*)⟧\s*$/.exec(x.body||''),d=null;try{d=m&&JSON.parse(m[1])}catch(e){}return {tool:x.tool,nick:x.nick,team:x.team||'',d:d}}).filter(function(x){return x.d});
   var y=window.scrollY;render();window.scrollTo(0,y)});
 function statBox(){if(!TEACH)return '';
-  if(!SW)return '<div class="stat"><h3>📊 반 통계 (선생님만 보여요) <span>방을 연 노트북에서 보면 학생 진단이 모여요</span></h3></div>';
+  if(!SW)return '<div class="stat"><h3>📊 반 통계 (강사만 보여요) <span>방을 연 노트북에서 보면 교육생 진단이 모여요</span></h3></div>';
   var pre=SW.filter(function(x){return x.tool==='su-m1'}),post=SW.filter(function(x){return x.tool==='su-post'});
-  var h='<div class="stat"><h3>📊 반 통계 (선생님만 보여요) <span>사전 '+pre.length+'명 · 사후 '+post.length+'명</span></h3>';
-  if(!pre.length&&!post.length)return h+'<p class="note">학생이 진단을 마치고 보내면 여기 바로 모여요.</p></div>';
+  var h='<div class="stat"><h3>📊 반 통계 (강사만 보여요) <span>사전 '+pre.length+'명 · 사후 '+post.length+'명</span></h3>';
+  if(!pre.length&&!post.length)return h+'<p class="note">교육생이 진단을 마치고 보내면 여기 바로 모여요.</p></div>';
   var avg=function(L,k){var v=L.map(function(x){return x.d.s&&x.d.s[k]}).filter(function(v){return v!=null});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length):null};
   h+='<b>영역별 반 평균'+(post.length?' (초록 = 사후, 검은 선 = 사전)':'')+'</b>';
   var low=AREAS.slice().sort(function(a,b){return (avg(pre,a.k)||0)-(avg(pre,b.k)||0)}).slice(0,2).map(function(a){return a.k});
@@ -248,9 +248,9 @@ function statBox(){if(!TEACH)return '';
   var fc={};pre.forEach(function(x){(x.d.f||[]).forEach(function(i){fc[i]=(fc[i]||0)+1})});
   var fk=Object.keys(fc).sort(function(a,b){return fc[b]-fc[a]});
   if(fk.length)h+='<b>지난 평가에서 지적받은 점 (많은 순)</b>'+fk.slice(0,6).map(function(i){var n=fc[i],p=Math.round(n/pre.length*100);return '<div class="sb"><span>'+esc((FEED[i]||[''])[0])+'</span><span class="tr"><i style="width:'+p+'%"></i></span><b>'+n+'명</b></div>'}).join('');
-  if(pre.length)h+='<details><summary>학생별 약한 영역 ('+pre.length+'명)</summary><div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.92rem">'+pre.map(function(x){var s=x.d.s||{},w=AREAS.slice().sort(function(a,b){return (s[a.k]==null?99:s[a.k])-(s[b.k]==null?99:s[b.k])}).slice(0,2);
+  if(pre.length)h+='<details><summary>교육생별 약한 영역 ('+pre.length+'명)</summary><div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:.92rem">'+pre.map(function(x){var s=x.d.s||{},w=AREAS.slice().sort(function(a,b){return (s[a.k]==null?99:s[a.k])-(s[b.k]==null?99:s[b.k])}).slice(0,2);
     return '<span>'+(x.team?esc(x.team)+' · ':'')+'<b>'+esc(x.nick)+'</b> '+total(s)+'점 · 약한 곳: '+w.map(function(a){return a.e+' '+a.n+' '+s[a.k]}).join(', ')+'</span>'}).join('')+'</div></details>';
-  return h+'<p class="note">1:1 상담 순서를 정할 때 쓰세요. 학생별 전체 내용은 강사 화면 "학생 결과"에 있어요.</p></div>'}
+  return h+'<p class="note">1:1 상담 순서를 정할 때 쓰세요. 교육생별 전체 내용은 강사 화면 "교육생 결과"에 있어요.</p></div>'}
 
 /* ───── 홈 ───── */
 function homeView(){
@@ -258,7 +258,7 @@ function homeView(){
    ['m3','📈 M3 시장 검증','TAM·SAM·SOM 계산 · 경쟁 분석 · 고객 인터뷰 설계','2시간'],['m4','🤖 M4 AI 도구 활용','시장조사 · 사업계획서 · 노코드 시제품 요청문','2시간'],
    ['m5','🗺 M5 재도전 로드맵','개인별 보완계획 · 4주 할 일 · 1:1 상담','1시간'],['post','✅ 사후 진단','교육 전과 후 비교','10분']];
   return head()+statBox()+'<h1>🚀 창업 재도전 클리닉</h1>'+
-   '<div class="why">떨어졌던 사업계획을 <b>진단 → 아이디어 다시 쓰기 → 시장 검증 → AI로 다듬기 → 재도전 로드맵</b> 순서로 고쳐요. 쓴 내용은 <b>이 휴대폰에 저장</b>되고, 단계마다 <b>선생님께 보내기</b>를 누르면 1:1 상담 때 선생님이 같이 봐요.</div>'+
+   '<div class="why">떨어졌던 사업계획을 <b>진단 → 아이디어 다시 쓰기 → 시장 검증 → AI로 다듬기 → 재도전 로드맵</b> 순서로 고쳐요. 쓴 내용은 <b>이 휴대폰에 저장</b>되고, 단계마다 <b>강사님께 보내기</b>를 누르면 1:1 상담 때 강사님이 같이 봐요.</div>'+
    '<div class="card">'+field('item','내 창업 아이템 한 줄','',{ph:'예: 1인 가구 직장인용 소포장 반찬 정기배송',max:100})+
     field('prev','지난번에 지원했던 사업',{},{opt:1,ph:'예: 2026 예비창업패키지',max:60})+'</div>'+
    '<div class="home">'+L.map(function(x){var d=D.sent[x[0]];return '<a href="#'+x[0]+'"'+(d?' class="done"':'')+'><b>'+x[1]+'</b><span>'+x[2]+'</span><i>'+(d?'✔ 보냄':x[3])+'</i></a>'}).join('')+'</div>'+

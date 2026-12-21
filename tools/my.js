@@ -1,5 +1,5 @@
 /* 내 수업함(teachers/{강사 초대코드}) 읽기·쓰기 — 강사 노트북에서만.
-   강사가 teacher.html·live.html에서 넣은 초대코드(localStorage tm-code, 학생 폰의 room 표시가 없는 것)를 씀.
+   강사가 teacher.html·live.html에서 넣은 초대코드(localStorage tm-code, 교육생 폰의 room 표시가 없는 것)를 씀.
    TM_MY.code() · TM_MY.load() → 문서 내용 또는 null · TM_MY.save({필드:값}) → true/false (merge) */
 (function(){
   var V='10.12.2', G='https://www.gstatic.com/firebasejs/'+V, fb=null;

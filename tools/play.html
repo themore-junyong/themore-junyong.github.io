@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="font.css"><style>
-/* 학생 폰: 강사가 빔에 띄운 게임(아이스브레이킹·징검다리·강건너기·교실 도구)을 실시간으로 같이 봄. 정답은 강사가 공개했을 때만 보임 */
+/* 교육생 폰: 강사가 빔에 띄운 게임(아이스브레이킹·징검다리·강건너기·교실 도구)을 실시간으로 같이 봄. 정답은 강사가 공개했을 때만 보임 */
 :root{
   --bg:#f6f6f6; --ink:#333; --soft:#6f7480; --card:#fff; --line:#e2e3e8;
   --blue:#4e6bf1; --blue-ink:#fff; --ok:#2e8b4c; --bad:#c8432f;
@@ -60,7 +60,7 @@ button.opt:disabled{cursor:default}
 .mine{text-align:center;font-weight:700}.mine.ok{color:var(--ok)}.mine.no{color:var(--bad)}
 </style><script src="brand.js?v=2"></script></head><body>
 <script src="room.js?v=236" data-guard></script>
-<main class="wrap" id="app"><div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>선생님 화면과 연결하는 중…</b></div></main>
+<main class="wrap" id="app"><div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>강사 화면과 연결하는 중…</b></div></main>
 <script>
 (function(){
 var app=document.getElementById('app'),M=null,tick=null,lastS=null,draft='';
@@ -73,7 +73,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function left(){return M&&M.end?Math.max(0,(M.end-Date.now())/1000):null}
 function fmt(s){if(M.clock==='mmss'){s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}return Math.ceil(s)+'초'}
 function render(){
-  if(!M){app.innerHTML='<div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span>선생님이 게임을 시작하면 여기에도 똑같이 보여요.</span></div>';return}
+  if(!M){app.innerHTML='<div class="wait"><span style="font-size:2.4rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span>강사님이 게임을 시작하면 여기에도 똑같이 보여요.</span></div>';return}
   var A=M.ask&&M.teams&&M.teams.length?M.ask:null;
   if(A){var me=window.TM_ROOM&&TM_ROOM.get(),ix=me&&me.team?M.teams.map(function(t){return t.n}).indexOf(me.team):-1;TEAM=ix>=0?ix:(TEAM!=null&&TEAM<M.teams.length?TEAM:null)}
   /* 방에 조가 있으면(강사가 방 만들 때 정함) 들어올 때 고른 조를 그대로 씀 → 여기서 다시 묻지 않음. 조가 없는 방만 여기서 고름 */
@@ -118,7 +118,7 @@ if(window.TM_ROOM&&TM_ROOM.onRoom)TM_ROOM.onRoom(function(r){
   RT=r&&Array.isArray(r.teams)?r.teams:[];var g=r&&r.g,s=g&&g.s&&g.t&&g.t.toMillis&&Date.now()-g.t.toMillis()<6*3600e3?g.s:null;
   var rk=JSON.stringify(RT);if(s===lastS&&rk===app.dataset.rt&&app.dataset.r)return;app.dataset.rt=rk;lastS=s;app.dataset.r=1;  /* 강사 화면 1분 신호(hb)마다 다시 그리지 않음(답 쓰는 중 끊김 방지) */
   var pid=M&&M.ask&&M.ask.id;M=null;if(s){try{M=JSON.parse(s)}catch(e){M=null}}
-  if(M&&M.play&&/^[a-z]+\.html\?[\w=&.-]+$/.test(M.play)){location.replace(M.play);return} /* 학생이 직접 하는 게임(강건너기): 그 화면으로 */
+  if(M&&M.play&&/^[a-z]+\.html\?[\w=&.-]+$/.test(M.play)){location.replace(M.play);return} /* 교육생이 직접 하는 게임(강건너기): 그 화면으로 */
   if((M&&M.ask&&M.ask.id)!==pid)draft='';
   keep();
 });

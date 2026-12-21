@@ -203,9 +203,9 @@ var STEPS=[
  {t:'AI 초안 만들기',why:'',body:function(){return resultView()}}
 ];
 
-/* 수업 방: 강사가 teacher.html에서 방을 만들어야 학생이 쓸 수 있음. 선생님 QR(?r=번호)이면 번호가 미리 채워짐 (공통 스크립트 room.js) */
+/* 수업 방: 강사가 teacher.html에서 방을 만들어야 교육생이 쓸 수 있음. 강사 QR(?r=번호)이면 번호가 미리 채워짐 (공통 스크립트 room.js) */
 var QPIN=(new URLSearchParams(location.search).get('r')||'').replace(/\D/g,'').slice(0,4), RNOTE='', RBUSY=false;
-/* v = 강사가 빔으로 진행하는 활동(게임·교실 도구) → 학생은 '앞 화면을 보세요' */
+/* v = 강사가 빔으로 진행하는 활동(게임·교실 도구) → 교육생은 '앞 화면을 보세요' */
 var VIEW=new URLSearchParams(location.search).get('v')||'', BEAM={icebreak:'🎲 아이스브레이킹',safety:'🦺 안전 징검다리',river:'🚣 문제해결 강건너기',class:'👥 교실 도구'};
 /* go = 들어온 뒤 바로 열 도구(강사 화면의 활동별 QR). 같은 폴더의 도구만 허용 */
 var GO=(function(g){g=g||'';return /^([a-z]+\.html)?(\?[\w=&-]*)?(#[\w-]*)?$/.test(g)&&g?g:''})(new URLSearchParams(location.search).get('go'));
@@ -213,9 +213,9 @@ function goNext(){if(!GO)return false;location.replace(GO.charAt(0)==='#'?locati
 function joined(){return window.TM_ROOM&&TM_ROOM.get()}
 function lastNick(){try{return (JSON.parse(localStorage.getItem('tm-room-s-last')||'null')||{}).nick||''}catch(e){return ''}}
 function roomCard(){var r=joined();
-  return '<div class="room"><span class="soft">들어온 수업 방</span><span class="pin">'+r.pin+'</span><span>'+(r.team?'<b>'+esc(r.team)+'</b> ':'')+esc(r.nick)+' 님, 반가워요. 여기서 하는 자소서·검사·면접 결과는 <b>이 방 선생님 화면</b>으로 보낼 수 있어요.</span>'+
-   '<a class="btn pri" style="text-align:center;text-decoration:none" href="live.html?r='+r.pin+'">📊 선생님 실시간 활동 참여하기 →</a><a href="#" id="roomOut" class="note">다른 방으로 들어가기</a></div>'}
-/* 강사가 방을 만들 때 정한 조 이름(rooms.teams) → 학생은 들어올 때 "나는 몇 조?"를 먼저 고름 */
+  return '<div class="room"><span class="soft">들어온 수업 방</span><span class="pin">'+r.pin+'</span><span>'+(r.team?'<b>'+esc(r.team)+'</b> ':'')+esc(r.nick)+' 님, 반가워요. 여기서 하는 자소서·검사·면접 결과는 <b>이 방 강사 화면</b>으로 보낼 수 있어요.</span>'+
+   '<a class="btn pri" style="text-align:center;text-decoration:none" href="live.html?r='+r.pin+'">📊 강사 실시간 활동 참여하기 →</a><a href="#" id="roomOut" class="note">다른 방으로 들어가기</a></div>'}
+/* 강사가 방을 만들 때 정한 조 이름(rooms.teams) → 교육생은 들어올 때 "나는 몇 조?"를 먼저 고름 */
 var TEAMS=[],TSEL='',TPIN='';
 function teamHtml(){return TEAMS.length?'<label class="soft">나는 몇 조인가요?</label><div class="tpick">'+TEAMS.map(function(n){return '<button type="button" data-tm="'+esc(n)+'" aria-pressed="'+(n===TSEL)+'">'+esc(n)+'</button>'}).join('')+'</div>':''}
 function loadTeams(pin){pin=String(pin||'').replace(/\D/g,'');if(pin.length!==4||pin===TPIN||!window.TM_ROOM||!TM_ROOM.info)return;TPIN=pin;
@@ -223,13 +223,13 @@ function loadTeams(pin){pin=String(pin||'').replace(/\D/g,'');if(pin.length!==4|
 function gate(){
   step=-1; bar.hidden=true;
   app.innerHTML='<header class="brand"><h1>취업 연구소</h1><p class="soft">자소서 · 면접 · 나를 알아보는 검사 · 수업 도구</p></header>'+
-   '<div class="hero"><b>반가워요! 👋</b><span>선생님이 연 <strong>수업 방</strong>에 들어오면 오늘 수업 도구를 쓸 수 있어요.</span></div>'+
-   '<div class="room"><b>수업 방 들어가기</b><span class="soft">선생님 화면의 QR을 찍었다면 방 번호가 이미 들어가 있어요.</span>'+
+   '<div class="hero"><b>반가워요! 👋</b><span>강사님이 연 <strong>수업 방</strong>에 들어오면 오늘 수업 도구를 쓸 수 있어요.</span></div>'+
+   '<div class="room"><b>수업 방 들어가기</b><span class="soft">강사 화면의 QR을 찍었다면 방 번호가 이미 들어가 있어요.</span>'+
    '<label class="soft" for="roomIn">방 번호 4자리</label><input id="roomIn" inputmode="numeric" maxlength="4" placeholder="0000" value="'+esc(QPIN)+'">'+
    '<div id="teamArea" style="display:flex;flex-direction:column;gap:8px">'+teamHtml()+'</div>'+
    '<label class="soft" for="roomNick">이름 (또는 번호)</label><input id="roomNick" maxlength="12" placeholder="예: 3번 홍길동" value="'+esc(lastNick())+'" style="width:100%;letter-spacing:0;text-align:left;font-size:1.1rem">'+
    '<button class="btn pri" id="roomGo"'+(RBUSY?' disabled':'')+'>'+(RBUSY?'확인 중…':'들어가기')+'</button>'+(RNOTE?'<p class="note" style="color:#c8432f">'+esc(RNOTE)+'</p>':'')+'</div>'+
-   '<a href="teacher.html" class="note">👩‍🏫 선생님이세요? 수업 방 만들기 →</a>';
+   '<a href="teacher.html" class="note">👩‍🏫 강사님이세요? 수업 방 만들기 →</a>';
   loadTeams(document.getElementById('roomIn').value);
 }
 document.addEventListener('input',function(e){if(e.target.id==='roomIn')loadTeams(e.target.value)});
@@ -244,12 +244,12 @@ document.addEventListener('click',function(e){
 function home(){
   if(!joined()){gate();return}
   step=-1; bar.hidden=true;
-  /* 방에 들어온 학생: 도구 목록 없이 대기 화면. 강사가 활동을 고르면 room.js가 그 화면으로 옮겨 줌 */
+  /* 방에 들어온 교육생: 도구 목록 없이 대기 화면. 강사가 활동을 고르면 room.js가 그 화면으로 옮겨 줌 */
   var r=joined();
   app.innerHTML='<header class="brand"><h1>취업 연구소</h1></header>'+
    '<div class="room" style="text-align:center;align-items:center"><span class="soft">들어온 수업 방</span><span class="pin">'+r.pin+'</span><b style="font-size:1.2rem">'+esc(r.nick)+' 님, 반가워요! 👋</b></div>'+
    (BEAM[VIEW]?'<div class="hero" style="text-align:center;align-items:center;padding:28px 16px"><span style="font-size:2.6rem" aria-hidden="true">👀</span><b>지금은 앞 화면(빔)을 보세요</b><span style="font-size:1.3rem;font-weight:800">'+BEAM[VIEW]+'</span><span style="opacity:.9">다음 활동으로 넘어가면 이 화면도 자동으로 바뀌어요.</span></div>':
-   '<div class="hero" style="text-align:center;align-items:center;padding:28px 16px"><span style="font-size:2.6rem" aria-hidden="true">⏳</span><b>선생님이 활동을 고르면<br>이 화면이 자동으로 바뀌어요</b><span style="opacity:.9">화면을 켜 둔 채로 기다려 주세요.</span></div>')+
+   '<div class="hero" style="text-align:center;align-items:center;padding:28px 16px"><span style="font-size:2.6rem" aria-hidden="true">⏳</span><b>강사님이 활동을 고르면<br>이 화면이 자동으로 바뀌어요</b><span style="opacity:.9">화면을 켜 둔 채로 기다려 주세요.</span></div>')+
    '<a href="#" id="roomOut" class="note" style="text-align:center">방 번호를 잘못 넣었어요 (다른 방으로 들어가기)</a>';
 }
 
@@ -398,10 +398,10 @@ function resultView(){
    '<pre class="out" id="promptBox" hidden></pre></div>'+
    '<div class="f"><span class="lb">AI 초안</span><span class="hint">방법 ②로 받은 답도 여기에 붙여넣어 두면 이 휴대폰에 저장돼요.</span>'+
    '<textarea id="draft" data-k="draft" style="min-height:260px" placeholder="여기에 초안이 나와요">'+esc(D.draft)+'</textarea><span class="count" data-c="draft">'+(D.draft||'').length+'자</span>'+
-   '<p class="note" id="genNote" role="status"></p><div class="btns"><button class="btn" id="copyDraft">초안 복사</button><button class="btn" id="sendDraft">📤 선생님께 보내기</button></div></div>'+
+   '<p class="note" id="genNote" role="status"></p><div class="btns"><button class="btn" id="copyDraft">초안 복사</button><button class="btn" id="sendDraft">📤 강사님께 보내기</button></div></div>'+
    '<div class="f fixsec" id="fixSec"><span class="lb">✍️ 써 둔 자소서 첨삭 받기</span><span class="hint">이미 쓴 자소서(또는 위 초안을 고친 글)를 붙여넣고, 첨삭 질문지를 복사해 AI에 보내세요. 잘한 점·고칠 점·빠진 지식/기술/태도를 알려 줘요.</span>'+
    '<textarea id="mine" data-k="mine" style="min-height:200px" placeholder="여기에 내 자소서를 붙여넣기">'+esc(D.mine)+'</textarea><span class="count" data-c="mine">'+(D.mine||'').length+'자</span>'+
-   '<div class="btns"><button class="btn pri" id="copyFix">📋 첨삭 질문지 복사</button><button class="btn" id="sendMine">📤 선생님께 첨삭 요청</button></div></div>'+
+   '<div class="btns"><button class="btn pri" id="copyFix">📋 첨삭 질문지 복사</button><button class="btn" id="sendMine">📤 강사님께 첨삭 요청</button></div></div>'+
    '<div class="f"><span class="lb">제출 전 체크 12 (꼭!)</span><ul class="checks">'+
    ['지원 직무가 원하는 능력을 중심으로 썼다','항목마다 핵심을 담은 소제목을 달았다','이 회사(직무)에서 일하고 싶은 마음이 보인다','없는 경험을 지어내거나 부풀리지 않았다','다른 회사 이름이 들어가 있지 않다',
     '숫자(몇 개, 몇 %, 몇 시간)로 구체적으로 썼다','나만의 장면이 있어 다른 사람 글과 다르다','회사가 낸 문항과 글자 수를 지켰다','문장이 짧고 하고 싶은 말이 분명하다','맞춤법·오타를 검사했다 (네이버 맞춤법 검사기 등)',
@@ -411,7 +411,7 @@ function resultView(){
 function ok(){return !!(AI&&CODE.code&&CODE.ok)}
 function codeView(){
   if(!AI)return '<span class="hint">지금은 준비 중이에요. 아래 방법 ②를 쓰세요.</span>';
-  if(!ok())return '<span class="hint">선생님이 알려 준 초대코드를 넣으세요. 코드가 없으면 방법 ②를 쓰세요.</span>'+
+  if(!ok())return '<span class="hint">강사님이 알려 준 초대코드를 넣으세요. 코드가 없으면 방법 ②를 쓰세요.</span>'+
     '<div class="btns"><input type="text" id="codeIn" value="'+esc(CODE.code)+'" placeholder="예: OSAN-1106" autocapitalize="characters" style="flex:1;min-width:0;max-width:220px"><button class="btn" id="codeBtn">확인</button></div>'+
     (CODE.err?'<p class="note bad">'+esc(CODE.err)+'</p>':'');
   return '<span class="hint">'+esc(CODE.name||'초대코드 확인됨')+(CODE.left!=null?' · 오늘 '+CODE.left+'번 더 만들 수 있어요':'')+' · <button class="link" id="codeOut" style="background:none;border:0;padding:0;color:var(--blue);text-decoration:underline">코드 바꾸기</button></span>'+

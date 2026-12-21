@@ -529,7 +529,7 @@ app.addEventListener('change',function(e){
 });
 document.body.addEventListener('click',function(e){var b=e.target.closest('.bar button');if(b)go(b.dataset.go)});
 function setHash(h){try{history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''));window.dispatchEvent(new HashChangeEvent('hashchange'))}catch(e){location.hash=h}}
-/* 강사가 #lip / #cloth 를 고르면 학생도 따라감 (진단 중이 아닐 때만 바뀜) */
+/* 강사가 #lip / #cloth 를 고르면 교육생도 따라감 (진단 중이 아닐 때만 바뀜) */
 window.addEventListener('hashchange',function(){var m=(location.hash||'').slice(1);if(!(S.step<0||S.step==='report'))return;
   if(m==='lip'||m==='cloth'){if(PICKED&&m===MODE)return;PICKED=true;useMode(m);S.step=-1;render()}else if(PICKED&&!m){PICKED=false;S.step=-1;render()}});
 render();
