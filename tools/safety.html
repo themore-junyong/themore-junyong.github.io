@@ -155,7 +155,7 @@ function hostDraw(){
    <div class="opts">${s.o.map((o,i)=>`<button class="opt ${i===s.a?'right':''}" data-hp="${i}" ${s.answered!==null?'disabled':''}><span class="k">${keys[i]}</span><span>${o}${i===s.a?' ✔ 정답':''}</span></button>`).join('')}</div>
    <p class="exp">${s.answered!==null?(s.answered===s.a?'<b class="ok">빔: 정답 처리됨</b> ':'<b class="bad">빔: 오답 처리됨</b> '):'<b>팀이 외친 답을 누르면 빔에 바로 채점돼요.</b> '}${s.e}</p>
    <div class="small" style="display:flex;gap:8px;flex-wrap:wrap"><button class="next" data-ha="next">다음 팀 ▶</button><button class="btn" data-ha="skip">문제 넘기기</button><button class="btn" data-ha="reset">처음부터</button></div></div>
-  <p class="foot">이 창은 학생에게 보이지 않는 노트북 화면에 두세요. 키보드 1·2·3 = 답 고르기, → = 다음 팀.</p>`;
+  <p class="foot">이 창은 교육생에게 보이지 않는 노트북 화면에 두세요. 키보드 1·2·3 = 답 고르기, → = 다음 팀.</p>`;
 }
 if(BC)BC.onmessage=e=>{const m=e.data||{};if(HOST){if(m.s){HS=m.s;hostDraw()}return}if(m.hello)return pub();if(m.d)act(m.d)};
 if(HOST){

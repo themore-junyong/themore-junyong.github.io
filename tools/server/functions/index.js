@@ -30,7 +30,7 @@ async function codeOf(raw) {
     const p = code === PASS ? null : (await db.doc(`codes/${PASS}`).get()).data();
     if (p && s(p.pass, 40).trim().toUpperCase() === code) { id = PASS; c = p; }
   }
-  if (!c || c.on !== true) fail('permission-denied', '쓸 수 없는 초대코드예요. 선생님께 확인해 주세요');
+  if (!c || c.on !== true) fail('permission-denied', '쓸 수 없는 초대코드예요. 강사에게 확인해 주세요');
   if (c.until && kst() > c.until) fail('permission-denied', '기간이 끝난 초대코드예요');
   return { code: id, c };
 }
@@ -116,7 +116,7 @@ exports.jasoDraft = onCall({ region: 'asia-northeast3', secrets: [GEMINI_KEY], m
     const u = (await t.get(ref)).data() || {}, cd = (await t.get(cRef)).data() || {};
     mine = (u.u || {})[uid] || 0;
     if (mine >= per) return `오늘은 ${per}번 다 만들었어요. 지금 초안을 고쳐 쓰고 내일 다시 해 보세요`;
-    if (cd.max && (cd.used || 0) >= cd.max) return '이 초대코드의 횟수를 다 썼어요. 선생님께 말씀해 주세요';
+    if (cd.max && (cd.used || 0) >= cd.max) return '이 초대코드의 횟수를 다 썼어요. 강사에게 말씀해 주세요';
     if ((u.all || 0) >= ALL_MAX) return '오늘은 사용하는 사람이 많아 쉬어요. 질문지 복사로 만들어 주세요';
     t.set(ref, { all: FieldValue.increment(1), u: { [uid]: FieldValue.increment(1) }, c: { [code]: FieldValue.increment(1) } }, { merge: true });
     t.update(cRef, { used: FieldValue.increment(1) });
@@ -218,7 +218,7 @@ exports.introChat = onCall({ region: 'asia-northeast3', secrets: [GEMINI_KEY], m
     }
     mine = (u.iw || {})[uid] || 0;
     if (mine >= per) return `오늘은 멘트를 ${per}번 다 만들었어요. 지금 멘트로 연습해 보세요`;
-    if (cd.max && (cd.used || 0) >= cd.max) return '이 초대코드의 횟수를 다 썼어요. 선생님께 말씀해 주세요';
+    if (cd.max && (cd.used || 0) >= cd.max) return '이 초대코드의 횟수를 다 썼어요. 강사에게 말씀해 주세요';
     t.set(ref, { all: inc, iw: { [uid]: inc }, c: { [code]: inc } }, { merge: true });
     t.update(cRef, { used: inc });
     return '';

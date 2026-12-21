@@ -83,9 +83,9 @@ button{cursor:pointer}
 (function(){
 /* 흥미 6유형 · 회사 속 내 자리 찾기 (홀랜드 RIASEC 이론 바탕, 문항은 이 수업용으로 새로 씀. 공식 검사 아님)
    ① 6개 섬 여행: 1·2순위 섬 고르기 → work/{uid}_holland-i 하나에 조용히(quiet) → 강사 미리보기에 섬별 인원 실시간
-   ② 흥미 문항 18: 다 답하면 흥미 코드(1·2위) + 육각형 → work/{uid}_holland (학생 결과에 쌓임, 끝 ⟦…⟧에 점수)
-   ③ 회사 속 6유형: 학생은 부서·직무 지도, 강사는 '우리 반으로 회사를 차린다면' 부서별 인원
-   강사 미리보기가 #t0~#t2로 넘기면 학생 폰도 같은 탭으로 따라옴(room.js) */
+   ② 흥미 문항 18: 다 답하면 흥미 코드(1·2위) + 육각형 → work/{uid}_holland (교육생 결과에 쌓임, 끝 ⟦…⟧에 점수)
+   ③ 회사 속 6유형: 교육생은 부서·직무 지도, 강사는 '우리 반으로 회사를 차린다면' 부서별 인원
+   강사 미리보기가 #t0~#t2로 넘기면 교육생 폰도 같은 탭으로 따라옴(room.js) */
 var ORD=['R','I','A','S','E','C'];
 var T={
  R:{n:'실재형',e:'🔧',c:'#c0622b',isl:'만들기 섬',islD:'공방·농장·정비소가 많은 섬. 다들 직접 만들고, 고치고, 키우며 지내요.',
@@ -156,7 +156,7 @@ function hexa(s,size){var R=size/2-34,cx=size/2,cy=size/2,pt=function(i,r){var a
 function tbar(lab,v,max,txt,col){return '<div class="tb"><span>'+lab+'</span><span class="tr"><i style="width:'+(max&&v?Math.max(2,v/max*100):0)+'%;background:'+(col||'var(--blue)')+'"></i></span><span class="num">'+txt+'</span></div>'}
 var NOTE='<p class="note">⚠ <b>공식 검사가 아닌 흥미 탐색 활동</b>이에요. 홀랜드(J. Holland)의 흥미 6유형 이론을 바탕으로 이 수업을 위해 새로 만든 문항이에요. 정식 검사는 커리어넷·고용24의 직업흥미검사로 해 볼 수 있어요.</p>';
 var ONE='<div class="why"><b>오늘의 한 줄:</b> 흥미는 능력이 아니라 <b>오래 버티는 힘</b>이에요. 좋아하는 일을 할 때 배우는 속도가 빨라요.</div>';
-/* 학생 → 선생님 */
+/* 교육생 → 강사 */
 function pushI(){if(!ROOM||!window.TM_ROOM||!S.isl.length)return;TM_ROOM.send('holland-i','섬 고르기 '+S.isl.map(function(k){return T[k].isl}).join(' · '),JSON.stringify({p:S.isl}),true)}
 function pushR(quiet){if(!ROOM||!window.TM_ROOM||nA()<Q.length)return Promise.resolve(false);
   var s=scores(S.a),r=rank(s,S.isl),code=r[0]+r[1];
@@ -172,17 +172,17 @@ function teams(L){var t=STM.slice();L.forEach(function(x){if(x.team&&t.indexOf(x
 /* ① 6개 섬 여행 */
 function island(){
   if(TEACH){var n=HI.length,c={},c2={};ORD.forEach(function(k){c[k]=0;c2[k]=0});HI.forEach(function(x){c[x.p[0]]++;if(x.p[1])c2[x.p[1]]++});var mx=Math.max(1,Math.max.apply(null,ORD.map(function(k){return c[k]})));
-    var h='<div class="card"><h2>🏝 6개 섬 여행 · 반 현황</h2><p class="wait">📱 학생 폰에 같은 화면 · 고른 학생 <b>'+n+'</b>명</p><b>1순위 섬</b>'+
+    var h='<div class="card"><h2>🏝 6개 섬 여행 · 반 현황</h2><p class="wait">📱 교육생 폰에 같은 화면 · 고른 교육생 <b>'+n+'</b>명</p><b>1순위 섬</b>'+
       ORD.map(function(k){return tbar(T[k].e+' '+T[k].isl,c[k],mx,c[k]+'명',T[k].c)}).join('')+
       '<p class="note">2순위까지 합치면: '+ORD.map(function(k){return T[k].isl+' '+(c[k]+c2[k])}).join(' · ')+'</p>';
     var tt=teams(HI);if(tt.length){h+='<table class="st"><tr><th>조</th>'+ORD.map(function(k){return '<th>'+T[k].e+'</th>'}).join('')+'</tr>'+tt.map(function(t){var M=HI.filter(function(x){return x.team===t});return '<tr><td>'+esc(t)+'</td>'+ORD.map(function(k){var v=M.filter(function(x){return x.p[0]===k}).length;return '<td>'+(v||'·')+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
     h+='<div class="why"><b>진행 (10분)</b><ol style="margin:6px 0 0;padding-left:20px"><li>교실 여섯 구역에 섬 이름을 붙이고, <b>1순위 섬</b>끼리 모여요.</li><li>섬마다 돌아가며 "나는 ___ 때문에 이 섬을 골랐다" 한 문장씩.</li><li>섬 대표가 "우리 섬 사람들은 ___을 좋아한다" 발표.</li><li>그다음 ② 문항으로 진짜 흥미 코드를 확인해요. 섬과 같은지 비교!</li></ol></div>'+
-      '<details><summary style="cursor:pointer;font-weight:700">섬 ↔ 유형 정답 보기 (학생에게는 ②를 마치면 공개)</summary><p style="margin-top:8px">'+ORD.map(function(k){return T[k].e+' '+T[k].isl+' = <b>'+T[k].n+'</b>'}).join('<br>')+'</p></details>'+
+      '<details><summary style="cursor:pointer;font-weight:700">섬 ↔ 유형 정답 보기 (교육생에게는 ②를 마치면 공개)</summary><p style="margin-top:8px">'+ORD.map(function(k){return T[k].e+' '+T[k].isl+' = <b>'+T[k].n+'</b>'}).join('<br>')+'</p></details>'+
       '<button class="btn pri" data-tab="1">다음: ② 흥미 문항 →</button></div>';
     return h+NOTE}
   var h='<div class="card"><h2>🏝 6개 섬 여행</h2><p>1년 동안 섬 한 곳에서 살게 됐어요. <b>가장 살고 싶은 섬</b>을 먼저 누르고, <b>두 번째</b>도 눌러요. 일·돈 걱정은 빼고, 끌리는 대로!</p><div class="isl">'+
     ORD.map(function(k){var r=S.isl.indexOf(k);return '<button data-is="'+k+'"'+(r>=0?' data-rk="'+(r+1)+'"':'')+' aria-pressed="'+(r>=0)+'"><span class="em">'+T[k].e+'</span><b>'+T[k].isl+'</b><span>'+T[k].islD+'</span>'+(r>=0?'<i class="rk" style="font-style:normal">'+(r+1)+'순위</i>':'')+'</button>'}).join('')+'</div>';
-  if(S.isl.length===2)h+='<p class="wait">✔ 골랐어요! '+(ROOM?'선생님 화면에 올라갔어요. ':'')+'같은 1순위 섬 친구를 찾아 모여 보세요</p>';
+  if(S.isl.length===2)h+='<p class="wait">✔ 골랐어요! '+(ROOM?'강사 화면에 올라갔어요. ':'')+'같은 1순위 섬 친구를 찾아 모여 보세요</p>';
   else h+='<p class="note">'+(S.isl.length?'두 번째 섬을 골라요':'첫 번째 섬을 골라요')+' · 다시 누르면 취소돼요</p>';
   if(!ROOM&&S.isl.length===2)h+='<button class="btn pri" data-tab="1">다음: ② 흥미 문항 →</button>';
   return h+'</div>'+NOTE}
@@ -192,12 +192,12 @@ function result(){var s=scores(S.a),r=rank(s,S.isl),code=r[0]+r[1],same=S.isl.le
     ORD.map(function(k){return tbar(T[k].e+' '+T[k].n,s[k],100,s[k]+'점',T[k].c)}).join('')+'</div>';
   if(S.isl.length)h+='<div class="card"><h3>🏝 섬과 비교하기</h3><p>내가 고른 섬: '+S.isl.map(function(k,i){return (i+1)+'순위 <b>'+T[k].isl+'</b> = '+T[k].n}).join(', ')+'</p><p>'+(same?'✨ 고른 섬과 문항 결과가 맞아요. 흥미가 또렷한 편이에요.':'🤔 고른 섬과 문항 1위가 달라요. 둘 다 내 모습일 수 있어요. 두 유형의 직무를 함께 살펴봐요.')+'</p></div>';
   h+=[r[0],r[1]].map(function(k,i){var t=T[k];return '<div class="tc mine" style="border-left-color:'+t.c+'"><h3>'+(i+1)+'위 '+t.e+' '+t.n+' <span>'+t.like+'</span></h3><p><b>회사에서는:</b> '+t.dept+'</p><p><b>직무 예시:</b> '+t.jobs+'</p><p><b>강점:</b> '+t.good+'</p><p><b>면접 한 줄:</b> '+t.say+'</p></div>'}).join('');
-  h+=ONE+(ROOM?'<button class="btn pri" data-a="send">📤 선생님께 다시 보내기</button>':'')+'<button class="btn" data-a="redo">문항 다시 하기</button>';
+  h+=ONE+(ROOM?'<button class="btn pri" data-a="send">📤 강사에게 다시 보내기</button>':'')+'<button class="btn" data-a="redo">문항 다시 하기</button>';
   return h}
 function items(){
   if(TEACH){var n=HR.length,av={},c={};ORD.forEach(function(k){av[k]=n?Math.round(HR.reduce(function(a,x){return a+(x.s[k]||0)},0)/n):0;c[k]=0});HR.forEach(function(x){if(x.c)c[x.c[0]]=(c[x.c[0]]||0)+1});
     var codes={};HR.forEach(function(x){codes[x.c]=(codes[x.c]||0)+1});var top=Object.keys(codes).sort(function(a,b){return codes[b]-codes[a]}).slice(0,5);
-    return '<div class="card"><h2>📝 흥미 문항 18 · 반 현황</h2><p class="wait">📱 학생은 폰으로 18문항에 답해요(3~4분) · 마친 학생 <b>'+n+'</b>명</p><b>유형별 반 평균</b>'+
+    return '<div class="card"><h2>📝 흥미 문항 18 · 반 현황</h2><p class="wait">📱 교육생은 폰으로 18문항에 답해요(3~4분) · 마친 교육생 <b>'+n+'</b>명</p><b>유형별 반 평균</b>'+
       ORD.map(function(k){return tbar(T[k].e+' '+T[k].n,av[k],100,n?av[k]+'점':'-',T[k].c)}).join('')+
       (top.length?'<p><b>많이 나온 흥미 코드:</b> '+top.map(function(k){return esc(k)+' '+codes[k]+'명'}).join(' · ')+'</p>':'')+
       '<details><summary style="cursor:pointer;font-weight:700">문항 18개 보기</summary><ol style="margin:8px 0 0;padding-left:22px">'+Q.map(function(q){return '<li>'+esc(q[1])+' <span class="note">'+T[q[0]].n+'</span></li>'}).join('')+'</ol></details>'+

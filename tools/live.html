@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="font.css"><style>
-/* 두 화면: 강사(?host) = 빔에 띄우는 큰 화면, 학생 = 휴대폰 한 줄 화면. 방 번호 4자리로 연결 */
+/* 두 화면: 강사(?host) = 빔에 띄우는 큰 화면, 교육생 = 휴대폰 한 줄 화면. 방 번호 4자리로 연결 */
 :root{
   --bg:#f6f6f6; --ink:#333; --soft:#6f7480; --card:#fff; --line:#e2e3e8; --field:#fbfbfc;
   --blue:#4e6bf1; --blue-ink:#fff; --blue-soft:#e9edfe; --ok:#2e8b4c; --bad:#c8432f;
@@ -42,7 +42,7 @@ button{cursor:pointer}
 .note{font-size:.9rem;color:var(--soft)} .note.bad{color:var(--bad)} .note.ok{color:var(--ok)}
 .why{background:var(--blue-soft);border-radius:4px;padding:12px 14px;font-size:.95rem}
 
-/* 학생 */
+/* 교육생 */
 .pin{font-size:2.2rem;letter-spacing:.3em;text-align:center;font-weight:900}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--field);border-radius:6px;padding:14px;text-align:left;font-size:1.1rem;font-weight:700}
@@ -68,7 +68,7 @@ button{cursor:pointer}
 .bar.right .lab::after{content:" ✔";color:var(--ok)}
 .cloud{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;min-height:240px;padding:12px}
 .cloud span{font-weight:900;line-height:1.1}
-/* 마인드맵: 가운데 주제 → 가지 → 학생 단어 */
+/* 마인드맵: 가운데 주제 → 가지 → 교육생 단어 */
 .mm{width:100%;height:auto;max-height:70vh;display:block}
 .mm text{font-family:var(--f);font-weight:900;dominant-baseline:middle}
 .mm .w{cursor:pointer}
@@ -112,7 +112,7 @@ button{cursor:pointer}
 <div class="wrap" id="app"><p class="soft">불러오는 중…</p></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="room.js?v=236"></script>
-<script>/* 학생: 강사가 다른 활동으로 화면을 바꾸면 따라감 */if(!/[?&]host/.test(location.search))TM_ROOM.watch(true)</script>
+<script>/* 교육생: 강사가 다른 활동으로 화면을 바꾸면 따라감 */if(!/[?&]host/.test(location.search))TM_ROOM.watch(true)</script>
 <script type="module">
 import { firebaseConfig } from './firebase-config.js';
 const V='10.12.2', G=`https://www.gstatic.com/firebasejs/${V}`;
@@ -132,8 +132,8 @@ const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}ca
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 async function boot(){
-  /* 학생: 수업 방(room.js)과 같은 익명 계정 하나만 씀. 예전엔 room.js용 + 이 화면용으로 학생 1명당 익명 계정을 2개 만들었음
-     → Firebase는 같은 IP(학교 와이파이 하나)에서 새 익명 계정을 1시간에 100개까지만 만들어 줘서, 반 2개만 지나도 뒤에 들어온 학생은 접속이 막혔음 */
+  /* 교육생: 수업 방(room.js)과 같은 익명 계정 하나만 씀. 예전엔 room.js용 + 이 화면용으로 교육생 1명당 익명 계정을 2개 만들었음
+     → Firebase는 같은 IP(학교 와이파이 하나)에서 새 익명 계정을 1시간에 100개까지만 만들어 줘서, 반 2개만 지나도 뒤에 들어온 교육생은 접속이 막혔음 */
   if(!HOST&&window.TM_ROOM&&TM_ROOM.fb){const b=await TM_ROOM.fb();F=b.F;db=b.db;me=b.uid;return}
   const { initializeApp, getApps } = await import(`${G}/firebase-app.js`);
   const A=await import(`${G}/firebase-auth.js`), D=await import(`${G}/firebase-firestore.js`), Fn=await import(`${G}/firebase-functions.js`);
@@ -148,7 +148,7 @@ const msg=e=>{const t=((e&&e.code)||'')+' '+((e&&e.message)||'');
 /* 답 저장: 연결이 멈춰 있으면 8초 뒤 다시 붙여서 보냄(room.js write). room.js가 없으면 그냥 저장 */
 const put=(ref,data)=>window.TM_ROOM&&TM_ROOM.write?TM_ROOM.write({F,db},ref,data):F.setDoc(ref,data);
 
-/* ================= 학생 ================= */
+/* ================= 교육생 ================= */
 const ST={pin:(P.get('r')||'').replace(/\D/g,'').slice(0,4),nick:lsGet('live-nick',''),room:null,mine:{},note:'',joined:false,unsub:null,draft:''};
 function stuKeep(){ // 다시 그려도 입력 중이던 칸·커서 그대로
   const a=document.activeElement,id=a&&a.id,st=a&&a.selectionStart,en=a&&a.selectionEnd;stuRender();
@@ -157,17 +157,17 @@ function stuKeep(){ // 다시 그려도 입력 중이던 칸·커서 그대로
 function stuRender(){
   let h='<div class="top"><div class="brand"><small>실시간 마인드맵</small></div></div>';
   if(!ST.joined){
-    h+='<div class="card"><h2>수업 참여하기</h2><div class="f"><label for="pin">방 번호 (선생님 화면의 4자리)</label><input id="pin" class="pin" inputmode="numeric" maxlength="4" value="'+esc(ST.pin)+'" placeholder="0000"></div>'+
+    h+='<div class="card"><h2>수업 참여하기</h2><div class="f"><label for="pin">방 번호 (강사 화면의 4자리)</label><input id="pin" class="pin" inputmode="numeric" maxlength="4" value="'+esc(ST.pin)+'" placeholder="0000"></div>'+
       '<div class="f"><label for="nick">닉네임 (퀴즈 점수판에 나와요)</label><input id="nick" maxlength="12" value="'+esc(ST.nick)+'" placeholder="예: 번개 / 3번"></div>'+
       '<button class="btn pri" data-a="join">들어가기</button>'+(ST.note?'<p class="note bad">'+esc(ST.note)+'</p>':'')+'</div>'+
-      '<a class="card" href="teacher.html" style="text-decoration:none;color:inherit;flex-direction:row;justify-content:space-between;align-items:center"><span><b>👩‍🏫 선생님이세요?</b><br><span class="soft">초대코드로 방 만들기 (강사 화면)</span></span><b style="color:var(--blue)">방 만들기 →</b></a>';
+      '<a class="card" href="teacher.html" style="text-decoration:none;color:inherit;flex-direction:row;justify-content:space-between;align-items:center"><span><b>👩‍🏫 강사세요?</b><br><span class="soft">초대코드로 방 만들기 (강사 화면)</span></span><b style="color:var(--blue)">방 만들기 →</b></a>';
     app.innerHTML=h;return;
   }
   const r=ST.room, q=r&&r.q;
   h+='<p class="soft">방 '+ST.pin+' · '+esc(ST.nick||'익명')+'</p>';
   if(!r){h+='<div class="card"><p class="big">방이 끝났어요</p></div>';app.innerHTML=h;return}
   const emo='<div class="card"><span class="soft">수업 반응 보내기 (익명, 여러 번 눌러도 돼요)</span><div class="emo">'+EMO.map(([e,l])=>'<button data-e="'+e+'">'+e+'<small>'+l+'</small></button>').join('')+'</div></div>';
-  if(!q||!q.id){h+='<div class="card"><p class="big">곧 질문이 떠요 👀</p><p class="soft" style="text-align:center">선생님 화면을 봐 주세요</p></div>'+emo+'<button class="btn" data-a="resync" style="opacity:.75">🔄 선생님 화면에 질문이 떴는데 안 보이면 눌러요</button>';app.innerHTML=h;return}
+  if(!q||!q.id){h+='<div class="card"><p class="big">곧 질문이 떠요 👀</p><p class="soft" style="text-align:center">강사 화면을 봐 주세요</p></div>'+emo+'<button class="btn" data-a="resync" style="opacity:.75">🔄 강사 화면에 질문이 떴는데 안 보이면 눌러요</button>';app.innerHTML=h;return}
   const mine=ST.mine[q.id];
   h+='<div class="card"><span class="soft">'+TYPES[q.type]+'</span><h2>'+esc(q.text)+'</h2>';
   if(q.type==='poll'||q.type==='quiz'){
@@ -185,10 +185,10 @@ function stuRender(){
     h+='<div class="f"><input id="txt" maxlength="'+(q.type==='word'?40:80)+'" placeholder="'+ph+'" value="'+esc(ST.draft)+'"'+(q.open?'':' disabled')+'></div><button class="btn pri" data-a="send"'+(q.open&&!ST.busy?'':' disabled')+'>'+(ST.busy?'보내는 중…':mine?'고쳐 보내기':'보내기')+'</button>';
     if(mine)h+='<p class="note ok">보냈어요: '+esc(mine)+'</p>';
   }
-  if(!q.open&&!q.reveal)h+='<p class="note">마감됐어요. 선생님 화면을 봐 주세요.</p>';
+  if(!q.open&&!q.reveal)h+='<p class="note">마감됐어요. 강사 화면을 봐 주세요.</p>';
   else if(q.open&&mine!=null&&(q.type==='poll'||q.type==='quiz'))h+='<p class="note ok">보냈어요! 마감 전까지 바꿀 수 있어요.</p>';
   if(ST.note)h+='<p class="note bad">'+esc(ST.note)+'</p>';
-  app.innerHTML=h+'</div>'+emo+'<button class="btn" data-a="resync" style="opacity:.75">🔄 선생님 화면과 질문이 다르면 눌러요</button>';
+  app.innerHTML=h+'</div>'+emo+'<button class="btn" data-a="resync" style="opacity:.75">🔄 강사 화면과 질문이 다르면 눌러요</button>';
 }
 let lastE=0;
 function react(e){
@@ -253,7 +253,7 @@ async function send2(q,v){
     ST.mine[q.id]=v;lsSet('live-mine-'+ST.pin,ST.mine);
   }catch(e){
     const nw=await resync(true);
-    if(nw){ST.note='선생님이 새 질문을 띄웠어요. 아래 칸에 다시 써서 보내 주세요';return}
+    if(nw){ST.note='강사가 새 질문을 띄웠어요. 아래 칸에 다시 써서 보내 주세요';return}
     const c=ST.room&&ST.room.q;
     if(c&&c.id===q.id&&c.open){ // 같은 질문이 아직 열려 있음 = 잠깐 끊긴 것 → 한 번 더 보내 봄
       try{await put(F.doc(db,'rooms',ST.pin,'ans',q.id+'_'+me),{q:q.id,v,nick:(ST.nick||'익명').slice(0,12),t:F.serverTimestamp()});
@@ -322,7 +322,7 @@ function hostRender(){
   h+='<div class="stage"><div class="card" style="min-height:60vh">';
   if(H.view==='rank')h+=rankHtml();
   else if(H.view==='edit')h+=editHtml();
-  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">① 무엇을 할지 고르고 → 질문을 쓰고 → "저장하고 띄우기"를 누르면 학생 화면에 떠요.</p>'+ /* 대기 화면 맨 앞: 활동 종류 고르기(단어 구름·마인드맵·투표·퀴즈·한 줄) */
+  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">① 무엇을 할지 고르고 → 질문을 쓰고 → "저장하고 띄우기"를 누르면 교육생 화면에 떠요.</p>'+ /* 대기 화면 맨 앞: 활동 종류 고르기(단어 구름·마인드맵·투표·퀴즈·한 줄) */
     '<div class="kinds">'+Object.keys(TYPES).map(k=>'<button data-nt="'+k+'"><span>'+TICON[k]+'</span>'+TYPES[k]+'</button>').join('')+'</div>'+
     (H.qs.length?'<h3 style="margin-top:26px">② 저장해 둔 질문 바로 띄우기</h3><div class="pick">'+H.qs.map((x,i)=>'<button data-show="'+i+'"><small>'+(i+1)+'. '+(TICON[x.type]||'')+' '+TYPES[x.type]+'</small>'+esc(x.text)+'</button>').join('')+'</div>':'<p class="note">이 묶음엔 아직 질문이 없어요. 오른쪽 + 추가를 눌러요.</p>');
   else h+='<span class="soft">'+TYPES[q.type]+'</span><p class="qtext">'+esc(q.text)+'</p><div id="res">'+resInner(q,live)+'</div>';
@@ -446,7 +446,7 @@ function watchAns(){
     H.ans=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(H.view==='q')paintRes();
   },e=>{H.note=msg(e);hostRender()});
 }
-// 강사 화면이 켜져 있는 동안 1분마다 hb(살아 있음)를 찍음 → 학생 화면이 수업 중인지 앎
+// 강사 화면이 켜져 있는 동안 1분마다 hb(살아 있음)를 찍음 → 교육생 화면이 수업 중인지 앎
 setInterval(()=>{if(HOST&&H.pin&&db)F.updateDoc(F.doc(db,'rooms',H.pin),{hb:F.serverTimestamp()}).catch(()=>{})},60e3);
 const setQ=q=>F.updateDoc(F.doc(db,'rooms',H.pin),{q}).catch(e=>{H.note=msg(e);hostRender()});
 function show(i){
@@ -474,7 +474,7 @@ function hostClick(e){
   if(a==='snew'){const n=(prompt('새 묶음 이름 (예: 울산 건강관리, 자소서 특강)','')||'').trim().slice(0,30);if(!n)return;if(H.sets.length>=30){H.note='묶음은 30개까지예요';return hostRender()}H.sets.push({n,qs:[]});H.si=H.sets.length-1;H.qs=H.sets[H.si].qs;H.cur=-1;saveQs();return hostRender()}
   if(a==='sren'){const n=(prompt('묶음 이름',H.sets[H.si].n)||'').trim().slice(0,30);if(!n)return;H.sets[H.si].n=n;saveQs();return hostRender()}
   if(a==='sdel'){if(H.sets.length<2){H.note='묶음이 하나뿐이라 지울 수 없어요';return hostRender()}if(!confirm('「'+H.sets[H.si].n+'」 묶음(질문 '+H.qs.length+'개)을 지울까요?'))return;H.sets.splice(H.si,1);H.si=0;H.qs=H.sets[0].qs;H.cur=-1;saveQs();return hostRender()}
-  if(a==='pick'){H.picking=true;H.cur=-1;H.view='q';H.note='';return hostRender()} // 활동 고르는 첫 화면으로 (학생 화면은 지금 질문 그대로)
+  if(a==='pick'){H.picking=true;H.cur=-1;H.view='q';H.note='';return hostRender()} // 활동 고르는 첫 화면으로 (교육생 화면은 지금 질문 그대로)
   if(d.nt){H.edit={i:-1,type:d.nt,text:'',opts:/^(poll|quiz|map)$/.test(d.nt)?['','']:[],correct:0};H.view='edit';H.note='';return hostRender()}
   if(a==='new'){H.edit={i:-1,type:'poll',text:'',opts:['',''],correct:0};H.view='edit'}
   else if(a==='save'||a==='saveShow'){readEdit();const e=H.edit,ok=e.text&&((e.type!=='poll'&&e.type!=='quiz'&&e.type!=='map')||e.opts.length>=2);
@@ -492,7 +492,7 @@ function hostClick(e){
   else if(a==='rank')H.view='rank';
   else if(a==='rx0'){RX.n={};RX.log=[]}
   else if(a==='back')H.view='q';
-  else if(a==='end'){if(!confirm('방을 닫을까요? 학생 화면도 끝나요.'))return;F.updateDoc(F.doc(db,'rooms',H.pin),{q:null,closed:true}).catch(()=>{});H.pin='';H.cur=-1;lsSet('live-host',{});if(H.unsub)H.unsub();if(rxUnsub){rxUnsub();rxUnsub=null}}
+  else if(a==='end'){if(!confirm('방을 닫을까요? 교육생 화면도 끝나요.'))return;F.updateDoc(F.doc(db,'rooms',H.pin),{q:null,closed:true}).catch(()=>{});H.pin='';H.cur=-1;lsSet('live-host',{});if(H.unsub)H.unsub();if(rxUnsub){rxUnsub();rxUnsub=null}}
   hostRender();
 }
 app.addEventListener('change',e=>{if(e.target.id==='setsel'){H.si=+e.target.value;H.qs=H.sets[H.si].qs;H.cur=-1;H.view='q';saveQs();return hostRender()}
@@ -518,7 +518,7 @@ app.addEventListener('keydown',e=>{if(!HOST&&e.target.id==='txt'&&e.key==='Enter
 let bootN=0;
 function start(){boot().then(()=>{
   if(HOST){if(H.pin)watchRoom();applySet();hostRender();myLoad().then(hostRender)}
-  else{ // 수업 방에 들어와 있는 학생(강사가 화면을 넘겨줌)은 번호·이름 다시 안 넣고 바로 참여
+  else{ // 수업 방에 들어와 있는 교육생(강사가 화면을 넘겨줌)은 번호·이름 다시 안 넣고 바로 참여
     const rs=window.TM_ROOM&&TM_ROOM.get();
     if(rs&&(!ST.pin||ST.pin===rs.pin)){ST.pin=rs.pin;ST.nick=rs.nick;join()}else stuRender()}
 }).catch(e=>{ /* 접속 실패: 죽은 화면 대신 이유 + 다시 시도 버튼, 처음 두 번은 5초 뒤 저절로 다시 */

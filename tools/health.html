@@ -159,8 +159,8 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var TC=['#e5484d','#2f80ed','#2e9e5b','#f2994a','#9b51e0','#14a3b8','#d6409f','#8d6e3f'];
 function statHtml(){
   var T=STM.slice();SW.forEach(function(x){if(x.team&&T.indexOf(x.team)<0)T.push(x.team)});
-  var h='<h2 style="margin:0">📊 반 통계 <span class="soft" style="font-size:1rem">결과까지 마친 학생 '+SW.length+'명</span></h2>';
-  if(!SW.length)return h+'<p class="soft">학생이 점검을 끝내면 여기에 영역별 평균이 모여요.</p>';
+  var h='<h2 style="margin:0">📊 반 통계 <span class="soft" style="font-size:1rem">결과까지 마친 교육생 '+SW.length+'명</span></h2>';
+  if(!SW.length)return h+'<p class="soft">교육생이 점검을 끝내면 여기에 영역별 평균이 모여요.</p>';
   function avg(L,i){return L.length?Math.round(L.reduce(function(a,x){return a+x.b.sc[i]},0)/L.length):null}
   var G=[{n:'반 전체',c:'var(--blue)',L:SW}].concat(T.map(function(t,k){return {n:t,c:TC[k%8],L:SW.filter(function(x){return x.team===t})}}).filter(function(g){return g.L.length}));
   h+='<p class="soft" style="margin:0">'+G.map(function(g){return '<b style="color:'+g.c+'">■</b> '+esc(g.n)+'('+g.L.length+'명) · 평균 '+Math.round(g.L.reduce(function(a,x){return a+x.b.tot},0)/g.L.length)+'점'}).join(' &nbsp; ')+'</p>';
