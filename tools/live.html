@@ -119,8 +119,8 @@ const V='10.12.2', G=`https://www.gstatic.com/firebasejs/${V}`;
 const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
-const WORD_ORDER={}; /* 단어 구름 자리 고정용: 질문 id → {단어: 처음 나온 순번} */
-const TYPES={poll:'투표',quiz:'퀴즈',word:'단어 구름',map:'마인드맵',text:'한 줄 답변'};
+const WORD_ORDER={}; /* 패들렛 단어 자리 고정용: 질문 id → {단어: 처음 나온 순번} */
+const TYPES={poll:'투표',quiz:'퀴즈',word:'패들렛',map:'마인드맵',text:'한 줄 답변'};
 const TICON={poll:'📊',quiz:'❓',word:'☁️',map:'🧠',text:'✏️'};
 const MC=['#4e6bf1','#f08a24','#2e9e6b','#d6457a','#8a5cd6','#2aa3b8','#b8860b','#e0533d'];
 // 마인드맵 답 v = "가지번호:단어" 줄바꿈으로 여러 개 (80자 안)
@@ -322,7 +322,7 @@ function hostRender(){
   h+='<div class="stage"><div class="card" style="min-height:60vh">';
   if(H.view==='rank')h+=rankHtml();
   else if(H.view==='edit')h+=editHtml();
-  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">① 무엇을 할지 고르고 → 질문을 쓰고 → "저장하고 띄우기"를 누르면 교육생 화면에 떠요.</p>'+ /* 대기 화면 맨 앞: 활동 종류 고르기(단어 구름·마인드맵·투표·퀴즈·한 줄) */
+  else if(!q)h+='<p class="qtext">휴대폰으로 QR을 찍고 들어오세요 📱</p><p class="count">① 무엇을 할지 고르고 → 질문을 쓰고 → "저장하고 띄우기"를 누르면 교육생 화면에 떠요.</p>'+ /* 대기 화면 맨 앞: 활동 종류 고르기(패들렛·마인드맵·투표·퀴즈·한 줄) */
     '<div class="kinds">'+Object.keys(TYPES).map(k=>'<button data-nt="'+k+'"><span>'+TICON[k]+'</span>'+TYPES[k]+'</button>').join('')+'</div>'+
     (H.qs.length?'<h3 style="margin-top:26px">② 저장해 둔 질문 바로 띄우기</h3><div class="pick">'+H.qs.map((x,i)=>'<button data-show="'+i+'"><small>'+(i+1)+'. '+(TICON[x.type]||'')+' '+TYPES[x.type]+'</small>'+esc(x.text)+'</button>').join('')+'</div>':'<p class="note">이 묶음엔 아직 질문이 없어요. 오른쪽 + 추가를 눌러요.</p>');
   else h+='<span class="soft">'+TYPES[q.type]+'</span><p class="qtext">'+esc(q.text)+'</p><div id="res">'+resInner(q,live)+'</div>';
