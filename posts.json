@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-22T03:56:00.918428+00:00",
+ "updated": "2026-12-22T11:33:01.299603+00:00",
  "posts": [
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "원망하고 불평하는 건 무엇 때문일까? | 창세기 3:11-13 #shorts",
+   "link": "https://www.youtube.com/watch?v=VGPc6Pd_ZAU",
+   "date": "2026-12-22T10:00:15+00:00",
+   "summary": "원망하지 말아야지, 불평하지 말아야지. 한두 번 한 다짐이 아닌데, 우리는 왜 매번 이 다짐 앞에 무너질까요? 사실 그것은 나 개인의 문제가 아니라 우리 모두의 …",
+   "image": "https://i.ytimg.com/vi/VGPc6Pd_ZAU/hqdefault.jpg"
+  },
   {
    "kind": "강의",
    "src": "naver",
@@ -1433,8 +1442,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "tistory: <urlopen error timed out>",
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
