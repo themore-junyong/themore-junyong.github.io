@@ -1,6 +1,25 @@
 {
- "updated": "2026-12-23T07:13:06.000571+00:00",
+ "updated": "2026-12-23T14:52:47.175913+00:00",
  "posts": [
+  {
+   "kind": "말씀",
+   "src": "tistory",
+   "title": "창세기 3장 6-10절 묵상, 숨은 사람과 찾아오신 하나님 | 창세기 강해 2026 ⑨",
+   "link": "https://changenavigator.tistory.com/entry/%EC%B0%BD%EC%84%B8%EA%B8%B0-3%EC%9E%A5-6-10%EC%A0%88-%EB%AC%B5%EC%83%81-%EC%88%A8%EC%9D%80-%EC%82%AC%EB%9E%8C%EA%B3%BC-%EC%B0%BE%EC%95%84%EC%98%A4%EC%8B%A0-%ED%95%98%EB%82%98%EB%8B%98-%EC%B0%BD%EC%84%B8%EA%B8%B0-%EA%B0%95%ED%95%B4-2026-%E2%91%A8",
+   "date": "2026-12-23T12:02:37+00:00",
+   "summary": "실수한 뒤 누군가의 연락을 피해 본 적 있으신가요? 늘 가던 자리도 괜히 돌아서 가게 되죠. 사람이 처음 죄를 지은 날도 그랬습니다. 창세기 3장 6-10절은 죄…",
+   "image": "https://blog.kakaocdn.net/dn/cR9IpZ/dJMcaclpAms/mJ74sBUSbmn50dbOMUSkek/img.png",
+   "cat": "설교&middot;묵상"
+  },
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "왜 해 보지도 않게 될까? | 학습된 무기력 · 마음은 왜 그럴까 ⑥ #shorts",
+   "link": "https://www.youtube.com/watch?v=206DaP8oEOk",
+   "date": "2026-12-23T11:52:46+00:00",
+   "summary": "올해도 작심삼일이었으니, 내년엔 아예 계획을 안 세우실 생각인가요? 심리학에서는 이것을 '학습된 무기력'이라고 부릅니다. 안 되는 일을 여러 번 겪으면, 할 수 …",
+   "image": "https://i.ytimg.com/vi/206DaP8oEOk/hqdefault.jpg"
+  },
   {
    "kind": "영상",
    "src": "youtube",
@@ -1442,7 +1461,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
