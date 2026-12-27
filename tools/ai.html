@@ -436,7 +436,7 @@ app.addEventListener('click',function(e){
   if(d.ex!=null){st.p.a=PEX[d.ex][0];st.p.b=PEX[d.ex][1];st.p.ra=st.p.rb=st.p.rc='';save();render();return}
   if(d.a==='runA'||d.a==='runB'||d.a==='coach'){readP();var P=st.p,txt=d.a==='runA'?P.a:P.b;if(!txt.trim()){note='부탁을 먼저 적어 주세요';render();return}
     lab({mode:d.a==='coach'?'coach':'run',prompt:txt}).then(function(r){if(d.a==='runA')P.ra=r.text;else if(d.a==='runB')P.rb=r.text;else P.rc=r.text;save()},function(er){note=er.message}).then(render);return}
-  if(d.s!=null){var L=st.lie;if(L.done[L.i])return;var sel=L.sel[L.i]||(L.sel[L.i]={});sel[d.s]=!sel[d.s];save();render();return}
+  if(d.s!=null){var L=st.lie;if(L.done[L.i])return;var sel=L.sel[L.i]||(L.sel[L.i]={});sel[d.s]=!sel[d.s];save();t.setAttribute('aria-pressed',String(!!sel[d.s]));return} // 누른 문장만 표시 바꿈(전체 다시 그리면 위 영상이 다시 불려 새로고침처럼 보임)
   if(d.a==='lieCheck'){var L2=st.lie,R=LIE[L2.i],sl=L2.sel[L2.i]||{};R.s.forEach(function(x,j){if(sl[j])L2.score+=x[1]?1:-1});L2.done[L2.i]=1;save();render();return}
   if(d.a==='lieNext'){st.lie.i++;save();render();window.scrollTo(0,0);return}
   if(d.a==='lieRe'){st.lie={i:0,sel:{},done:{},score:0};save();render();return}
