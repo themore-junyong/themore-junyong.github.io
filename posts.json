@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-27T00:44:10.565885+00:00",
+ "updated": "2026-12-27T07:11:13.994385+00:00",
  "posts": [
+  {
+   "kind": "봉사",
+   "src": "tistory",
+   "title": "놀이기구 앞에서, 누가 더 겁을 냈을까요? | 라온아띠 6월 한국민속촌 봉사 후기",
+   "link": "https://changenavigator.tistory.com/entry/%EB%86%80%EC%9D%B4%EA%B8%B0%EA%B5%AC-%EC%95%9E%EC%97%90%EC%84%9C-%EB%88%84%EA%B0%80-%EB%8D%94-%EA%B2%81%EC%9D%84-%EB%83%88%EC%9D%84%EA%B9%8C%EC%9A%94-%EB%9D%BC%EC%98%A8%EC%95%84%EB%9D%A0-6%EC%9B%94-%ED%95%9C%EA%B5%AD%EB%AF%BC%EC%86%8D%EC%B4%8C-%EB%B4%89%EC%82%AC-%ED%9B%84%EA%B8%B0",
+   "date": "2026-12-27T06:44:43+00:00",
+   "summary": "놀이기구 앞에서, 누가 더 겁을 냈을까요? 6월의 마지막 토요일, 라온아띠 아이들 다섯 명과 용인 한국민속촌에 다녀왔습니다. 어디부터 갈지는 아이들이 도착해서 조…",
+   "image": "https://blog.kakaocdn.net/dn/oGSmu/dJMcafQgWfP/iOyeBG2Hk2BtkjEAtcz6a1/img.jpg",
+   "cat": "봉사활동"
+  },
   {
    "kind": "말씀",
    "src": "tistory",
@@ -1472,6 +1482,6 @@
   }
  ],
  "errors": [
-  "tistory: <urlopen error timed out>"
+  "youtube: HTTP Error 503: Service Unavailable"
  ]
 }
