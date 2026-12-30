@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-30T06:19:15.526164+00:00",
+ "updated": "2026-12-30T15:05:21.527921+00:00",
  "posts": [
+  {
+   "kind": "영상",
+   "src": "youtube",
+   "title": "숨은 사람, 찾아온 하나님 | 창세기 3:6-10",
+   "link": "https://www.youtube.com/watch?v=f9SYht835TY",
+   "date": "2026-12-30T10:31:58+00:00",
+   "summary": "실수한 후, 누군가의 연락을 피해 본 적 있으신가요? 늘 가던 자리도 괜히 돌아서 가게 되죠. 사람이 처음 죄를 지은 날도 그랬습니다. 선악과를 먹으면 하나님처럼…",
+   "image": "https://i.ytimg.com/vi/f9SYht835TY/hqdefault.jpg"
+  },
   {
    "kind": "앱",
    "src": "tistory",
@@ -1501,7 +1510,5 @@
    "cat": "설교&middot;묵상"
   }
  ],
- "errors": [
-  "youtube: HTTP Error 503: Service Unavailable"
- ]
+ "errors": []
 }
